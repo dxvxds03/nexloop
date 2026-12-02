@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NEXLOOP · Recycling-Datenbank (Prototyp)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="proto-banner">Prototyp · alle Hersteller und Werte sind fiktive Beispieldaten</div>
+
+  <header class="topbar">
+    <a href="#/" class="logo" aria-label="NEXLOOP Start">
+      NEXL<span class="loop"><span class="dot"></span></span>P
+    </a>
+    <nav>
+      <a href="#/" data-nav="home">Wareneingang</a>
+      <a href="#/chargen" data-nav="chargen">Chargen</a>
+    </nav>
+    <div class="account">
+      <span id="recycler-name"></span>
+      <small id="recycler-site"></small>
+    </div>
+  </header>
+
+  <main id="app"></main>
+
+  <footer class="foot">
+    <span>NEXLOOP Prototyp v0.1</span>
+    <a href="#/test">Testleitfaden &amp; Klick-Log</a>
+  </footer>
+
+  <div id="modal" class="modal" hidden></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
