@@ -65,3 +65,40 @@ table.db a { color: inherit; font-weight: 700 }
 .app-foot { border-top: 1px solid var(--line); padding-block: 18px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px }
 body.app main.page { display: block; flex: 1 }
 table.db .id { white-space: nowrap }
+
+/* Scanner */
+.scanner { position: relative; margin-top: 20px; width: 100%; max-width: 520px; aspect-ratio: 3 / 4; border-radius: 24px; overflow: hidden; background: var(--ink) }
+.scanner video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0 }
+.scanner.live video { opacity: 1 }
+.scanner .frame { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none }
+.scanner .frame span { width: 62%; aspect-ratio: 1; border-radius: 22px; box-shadow: 0 0 0 999px rgba(20,38,28,.45); outline: 4px solid var(--lime); outline-offset: -2px; transition: outline-color .2s }
+.scanner:not(.live) .frame span { box-shadow: none; outline-style: dashed; opacity: .5 }
+.scanner.hit .frame span { outline-color: #fff; outline-width: 6px }
+.scanner .scan-start { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; padding: 24px; color: #EAF2E3 }
+.scanner .scan-start[hidden] { display: none }
+.btn.lime { background: var(--lime); border-color: var(--lime); color: var(--ink) }
+.btn.small { padding: 8px 14px; font-size: 14px; margin-left: 8px }
+.labels { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); margin-top: 24px }
+.label { display: grid; grid-template-columns: 120px 1fr; gap: 16px; align-items: center; border: 1px solid var(--line); border-radius: 18px; padding: 16px; background: #fff; color: var(--ink) }
+.label > div:last-child { display: flex; flex-direction: column; gap: 6px }
+.label .qr svg { width: 120px; height: 120px; display: block }
+.label .id { color: #0303B0 !important; background: rgba(3,3,176,.07) !important }
+@media print { .proto, .topbar, .app-foot, .tabbar, .page > p, .page > h1 { display: none !important } .label { break-inside: avoid } }
+
+/* Mobile: Tab-Leiste unten mit großem Scan-Knopf */
+.tabbar { display: none }
+@media (max-width: 720px) {
+  .topbar .nav { display: none }
+  .topbar { padding-block: 14px }
+  .topbar .wm { font-size: 26px }
+  body.app { padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px)) }
+  .page { padding-block: 24px 32px }
+  .tabbar { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; align-items: end; position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; background: var(--bg); border-top: 1px solid var(--line); padding: 8px 8px calc(8px + env(safe-area-inset-bottom, 0px)) }
+  .tabbar a { display: flex; flex-direction: column; align-items: center; gap: 4px; color: var(--muted); text-decoration: none; font-size: 12px; font-weight: 600; padding: 4px 0 }
+  .tabbar a svg { width: 24px; height: 24px }
+  .tabbar a[aria-current="page"] { color: var(--fg) }
+  .tabbar a.scan { color: var(--ink) }
+  .tabbar a.scan span.ring { width: 58px; height: 58px; border-radius: 50%; background: var(--lime); display: grid; place-items: center; margin-top: -26px; box-shadow: 0 6px 18px rgba(20,38,28,.25) }
+  .scanner { max-width: none; aspect-ratio: 3 / 4; border-radius: 20px }
+  .search .btn { flex: 1 }
+}

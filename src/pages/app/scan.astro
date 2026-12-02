@@ -1,0 +1,99 @@
+---
+import App from '../../layouts/App.astro';
+import { batteries } from '../../data/db';
+const ids = batteries.map((b) => b.id);
+---
+<App title="Scannen" section="scan">
+  <p class="eyebrow">Wareneingang · Scanner</p>
+  <h1>QR-Code scannen</h1>
+  <p class="muted">Kamera auf den Code an der Batterie halten. Das Bild bleibt auf dem Gerät, es wird nichts hochgeladen.</p>
+
+  <div class="scanner" id="scanner">
+    <video id="video" playsinline muted></video>
+    <div class="frame" aria-hidden="true"><span></span></div>
+    <div class="scan-start" id="start">
+      <button class="btn lime" id="startBtn" type="button">Kamera starten</button>
+      <p class="hint" id="camMsg"></p>
+    </div>
+  </div>
+  <canvas id="canvas" hidden></canvas>
+
+  <div class="notice" id="result" hidden></div>
+
+  <p class="hint muted" style="margin-top:18px">Keine Kamera zur Hand? <a href="/app/labels/" style="color:inherit">Test-Etiketten öffnen</a> und mit einem zweiten Gerät scannen, oder ID <a href="/app/" style="color:inherit">von Hand eingeben</a>.</p>
+
+  <script define:vars={{ ids }}>
+    window.__NX_IDS = ids;
+  </script>
+  <script>
+    import jsQR from 'jsqr';
+    const ids: string[] = (window as any).__NX_IDS;
+    const video = document.getElementById('video') as HTMLVideoElement;
+    const canvas = document.getElementById('canvas') as HTMLCanvasElement;
+    const ctx = canvas.getContext('2d', { willReadFrequently: true })!;
+    const start = document.getElementById('start')!;
+    const msg = document.getElementById('camMsg')!;
+    const result = document.getElementById('result')!;
+    const scanner = document.getElementById('scanner')!;
+    let stream: MediaStream | null = null;
+    let done = false;
+
+    const idFrom = (text: string) => {
+      const t = text.trim();
+      const m = t.match(/\/app\/batterie\/([^/?#]+)/i);
+      return (m ? decodeURIComponent(m[1]) : t).toUpperCase();
+    };
+
+    const stop = () => stream?.getTracks().forEach((t) => t.stop());
+
+    const handle = (text: string) => {
+      done = true;
+      const id = idFrom(text);
+      if (navigator.vibrate) navigator.vibrate(60);
+      scanner.classList.add('hit');
+      if (ids.includes(id)) {
+        result.innerHTML = `<b>Erkannt:</b> <span class="mono">${id}</span>. Steckbrief wird geöffnet …`;
+        result.hidden = false;
+        stop();
+        setTimeout(() => (location.href = `/app/batterie/${id}/`), 500);
+      } else {
+        result.innerHTML = `<b>Keine Daten für <span class="mono"></span>.</b> Die Batterie wird als Altbatterie ohne Pass behandelt. <button class="btn ghost small" id="again" type="button">Weiter scannen</button>`;
+        result.querySelector('.mono')!.textContent = id;
+        result.hidden = false;
+        result.querySelector('#again')!.addEventListener('click', () => {
+          result.hidden = true; scanner.classList.remove('hit'); done = false; requestAnimationFrame(tick);
+        });
+      }
+    };
+
+    const tick = () => {
+      if (done) return;
+      if (video.readyState === video.HAVE_ENOUGH_DATA) {
+        const w = video.videoWidth, h = video.videoHeight;
+        const s = Math.min(1, 720 / Math.max(w, h));
+        canvas.width = Math.round(w * s); canvas.height = Math.round(h * s);
+        ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+        const img = ctx.getImageData(0, 0, canvas.width, canvas.height);
+        const code = jsQR(img.data, img.width, img.height, { inversionAttempts: 'dontInvert' });
+        if (code?.data) return handle(code.data);
+      }
+      requestAnimationFrame(tick);
+    };
+
+    const startCam = async () => {
+      msg.textContent = '';
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' } }, audio: false });
+        video.srcObject = stream;
+        await video.play();
+        start.hidden = true;
+        scanner.classList.add('live');
+        requestAnimationFrame(tick);
+      } catch (e) {
+        msg.textContent = 'Kamera nicht verfügbar oder nicht erlaubt. Bitte Zugriff in den Browser-Einstellungen freigeben.';
+      }
+    };
+    document.getElementById('startBtn')!.addEventListener('click', startCam);
+    window.addEventListener('pagehide', stop);
+  </script>
+</App>

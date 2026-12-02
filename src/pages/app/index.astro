@@ -15,6 +15,7 @@ const ids = batteries.map((b) => b.id);
     <input id="bid" name="bid" placeholder="z. B. NXL-LFP-2027-04812" list="known" spellcheck="false">
     <datalist id="known">{ids.map((id) => <option value={id} />)}</datalist>
     <button class="btn" type="submit">Anzeigen</button>
+    <a class="btn ghost" href="/app/scan/">QR scannen</a>
     <button class="btn ghost" type="button" id="scan">Scan simulieren</button>
   </form>
   <p class="hint muted">Zum Ausprobieren: <span class="mono">ABC-123</span> zeigt, was ohne Daten passiert.</p>
