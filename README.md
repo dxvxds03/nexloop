@@ -25,7 +25,8 @@ npm run deploy   # Build + Deploy auf Cloudflare
 | `main` | Production | nexloop.eu |
 | `preview` | Vorschau für unveröffentlichte Änderungen | preview.nexloop.eu |
 
-Arbeiten: Änderungen auf `preview` pushen und auf preview.nexloop.eu ansehen. Veröffentlichen: `preview` nach `main` mergen.
+**Regel für alle:** Nie direkt auf `main` pushen (ist geschützt). Änderungen auf `preview` pushen (Standard-Branch) und auf preview.nexloop.eu ansehen. Veröffentlichen: Pull Request `preview` → `main` und mergen.
+Vorschauen sind für Suchmaschinen gesperrt (`noindex`, eigene robots.txt).
 Jeder weitere Branch bekommt über Cloudflare Previews automatisch eine eigene Vorschau unter `<branch>.nexloop.eu`.
 
 ## Cloudflare-Einstellungen (Workers Builds, Worker `nexloop`)
