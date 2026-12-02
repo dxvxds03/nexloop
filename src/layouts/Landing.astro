@@ -1,0 +1,49 @@
+---
+// Layout der Recycler-Landingpage (/recycler/…). Gleiche Tokens und Schriften wie die übrige Seite.
+import { isProduction } from '../lib/env';
+import '../styles/global.css';
+import '../styles/landing.css';
+import Wordmark from '../components/Wordmark.astro';
+interface Props { title: string; description: string; cta?: boolean }
+const { title, description, cta = true } = Astro.props;
+const canonical = new URL(Astro.url.pathname, 'https://nexloop.eu');
+const ogImage = 'https://nexloop.eu/og-image.png';
+---
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{title}</title>
+  <meta name="description" content={description}>
+  <meta name="theme-color" content="#14261C">
+  {!isProduction && <meta name="robots" content="noindex, nofollow">}
+  <link rel="canonical" href={canonical}>
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="NEXLOOP">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:title" content={title}>
+  <meta property="og:description" content={description}>
+  <meta property="og:url" content={canonical}>
+  <meta property="og:image" content={ogImage}>
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+</head>
+<body class="landing">
+  <header class="wrap lp-head">
+    <a href="/recycler/" class="lp-logo"><Wordmark /></a>
+    <div class="lp-head-right">
+      <span class="eyebrow lp-for">Für Recycler</span>
+      {cta && <a class="lp-btn lime" href="/recycler/anfrage/">Jetzt anfragen</a>}
+    </div>
+  </header>
+  <main class="lp-main"><slot /></main>
+  <footer class="wrap">
+    <span class="eyebrow">© 2026 NEXLOOP</span>
+    <span class="eyebrow">Ein Projekt der Universität Paderborn</span>
+  </footer>
+</body>
+</html>

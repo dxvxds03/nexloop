@@ -1,0 +1,55 @@
+---
+import App from '../../../layouts/App.astro';
+import Seal from '../../../components/Seal.astro';
+import { batteries, manufacturerById, recyclerById, levelOf, levelInfo, type Battery } from '../../../data/db';
+export function getStaticPaths() {
+  return batteries.map((b) => ({ params: { id: b.id }, props: { b } }));
+}
+const { b } = Astro.props as { b: Battery };
+const m = manufacturerById(b.manufacturerId);
+const r = recyclerById(b.recyclerId);
+const lvl = levelOf(b);
+const icon = { warn: '!', ok: '✓', info: 'i' };
+---
+<App title={b.model} section="recycler">
+  <a href="/app/" class="eyebrow" style="color:inherit">← Wareneingang</a>
+  <div class="row" style="justify-content:space-between;align-items:flex-start;margin-top:14px;gap:24px">
+    <div>
+      <span class="id">{b.id}</span>
+      <h1>{b.model}</h1>
+      <p class="muted">{m ? m.name : 'Hersteller unbekannt'} · {b.application} · {b.weightKg} kg · Status: {b.status}</p>
+    </div>
+    {lvl ? <Seal level={lvl} size={132} /> : <span class="tag">Ohne Siegel</span>}
+  </div>
+
+  <div class="split">
+    <section>
+      <h2 style="margin-top:0">So gehen Sie vor</h2>
+      <div class="actions">
+        {b.actions.map((a) => <div class={`action ${a.kind}`}><i aria-hidden="true">{icon[a.kind]}</i><span>{a.text}</span></div>)}
+      </div>
+      <h2>Demontage</h2>
+      <ol class="steps">{b.steps.map(([t, d]) => <li><span>{t}<small>{d}</small></span></li>)}</ol>
+    </section>
+    <section>
+      <h2 style="margin-top:0">Was drinsteckt</h2>
+      <dl class="facts">
+        <dt>Chemie</dt><dd>{b.chemistry}</dd>
+        <dt>Kathode</dt><dd>{b.cathode}</dd>
+        <dt>Binder</dt><dd>{b.binder}</dd>
+        <dt>Aufbau</dt><dd>{b.format}</dd>
+        <dt>Restladung</dt><dd>{b.soc === null ? 'unbekannt' : `${b.soc} %`}</dd>
+        <dt>Zustand</dt><dd>{b.swelling ? 'Schwellung gemeldet' : 'unauffällig'}</dd>
+        <dt>Datenquelle</dt><dd>{b.source}</dd>
+        {lvl && <><dt>Siegel</dt><dd>Level {lvl === 'R' ? 'Retrofit' : lvl} · {levelInfo[lvl].title}</dd></>}
+        {r && <><dt>Recycler</dt><dd>{r.name}</dd></>}
+      </dl>
+      <h2>An die Anlage</h2>
+      <div class="encrypted">
+        {r?.plantModule
+          ? <span><b>Verschlüsselt übertragen:</b> Prozessparameter für Route {b.route} liegen im Anlagenmodul. Die Rezeptur selbst ist für Menschen nicht lesbar.</span>
+          : <span><b>Kein Anlagenmodul angebunden:</b> Sie sehen die Handlungsanweisungen, Prozessparameter werden nicht übertragen.</span>}
+      </div>
+    </section>
+  </div>
+</App>

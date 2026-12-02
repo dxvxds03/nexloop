@@ -1,0 +1,41 @@
+---
+// Siegel „Build for Recycling“ nach Markenbuch (Ring je Stufe, große Ziffer vor Lime-Loop).
+interface Props { level: 1 | 2 | 3 | 'R'; size?: number }
+const { level, size = 120 } = Astro.props;
+const INK = '#14261C', LIME = '#B5E34B', LEAF = '#2E7D4F', W = '#FFFFFF';
+const cfg = {
+  1: { ring: LIME, txt: INK, sep: INK, num: '1', name: 'LEVEL 1 · RECYCLING DATA' },
+  2: { ring: LEAF, txt: W, sep: LIME, num: '2', name: 'LEVEL 2 · DATA + TAKE-BACK' },
+  3: { ring: INK, txt: W, sep: LIME, num: '3', name: 'LEVEL 3 · BUILD FOR RECYCLING' },
+  R: { ring: W, txt: INK, sep: INK, num: '+', name: 'RETROFIT CERTIFIED' },
+}[level];
+const id = 's' + Math.random().toString(36).slice(2, 8);
+const scallop = (cx: number, cy: number, r: number, amp: number, n: number) => {
+  let d = '';
+  for (let i = 0; i <= 360; i++) {
+    const a = (i / 360) * Math.PI * 2;
+    const rr = r + amp * Math.cos(a * n);
+    d += (i ? 'L' : 'M') + (cx + rr * Math.sin(a)).toFixed(2) + ' ' + (cy - rr * Math.cos(a)).toFixed(2);
+  }
+  return d + 'Z';
+};
+const arc = (r: number, top: boolean) =>
+  top ? `M ${150 - r} 150 A ${r} ${r} 0 0 1 ${150 + r} 150` : `M ${150 - r} 150 A ${r} ${r} 0 0 0 ${150 + r} 150`;
+const fs = 15, cap = fs * 0.7, mid = 124;
+const dashed = level === 'R';
+const LD = 'M100 50 C 84 22, 66 12, 50 12 C 26 12, 11 30, 11 50 C 11 70, 26 88, 50 88 C 66 88, 84 78, 100 50 C 116 22, 134 12, 150 12 C 174 12, 189 30, 189 50 C 189 70, 174 88, 150 88 C 134 88, 116 78, 100 50 Z';
+const svg = `<svg class="seal" width="${size}" height="${size}" viewBox="0 0 300 300" role="img" aria-label="Siegel Build for Recycling, ${cfg.name}">
+<defs><path id="${id}t" d="${arc(mid - cap / 2, true)}"/><path id="${id}b" d="${arc(mid + cap / 2, false)}"/></defs>
+<circle cx="150" cy="150" r="149.5" fill="${W}"/>
+<path d="${scallop(150, 150, 145, 1.4, 72)}" fill="${cfg.ring}" stroke="${INK}" stroke-width="${dashed ? 2.5 : 2}" ${dashed ? 'stroke-dasharray="6 5"' : ''}/>
+<circle cx="150" cy="150" r="140" fill="none" stroke="${cfg.txt}" stroke-width="1" opacity="0.7"/>
+<circle cx="150" cy="150" r="108" fill="${cfg.sep}"/><circle cx="150" cy="150" r="103" fill="${W}"/>
+<circle cx="150" cy="150" r="97" fill="none" stroke="${INK}" stroke-width="1"/>
+<text font-family="Bricolage Grotesque, Arial, sans-serif" font-weight="700" font-size="${fs}" letter-spacing="3.4" fill="${cfg.txt}" text-anchor="middle"><textPath href="#${id}t" startOffset="50%">BUILD FOR RECYCLING</textPath></text>
+<text font-family="Bricolage Grotesque, Arial, sans-serif" font-weight="700" font-size="${fs}" letter-spacing="${cfg.name.length > 22 ? 1.4 : 2.6}" fill="${cfg.txt}" text-anchor="middle"><textPath href="#${id}b" startOffset="50%">${cfg.name}</textPath></text>
+<circle cx="26" cy="150" r="3" fill="${cfg.txt}"/><circle cx="274" cy="150" r="3" fill="${cfg.txt}"/>
+<svg x="62" y="106" width="176" height="88" viewBox="0 0 200 100" overflow="visible"><path d="${LD}" fill="none" stroke="${LIME}" stroke-width="17" stroke-linejoin="round"/><circle cx="189" cy="50" r="11" fill="${INK}"/></svg>
+<text x="150" y="${dashed ? 204 : 200}" text-anchor="middle" font-family="Bricolage Grotesque, Arial, sans-serif" font-weight="800" font-size="${dashed ? 140 : 130}" fill="${INK}" stroke="${W}" stroke-width="10" paint-order="stroke" stroke-linejoin="round">${cfg.num}</text>
+</svg>`;
+---
+<Fragment set:html={svg} />

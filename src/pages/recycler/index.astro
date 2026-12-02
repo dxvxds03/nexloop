@@ -1,0 +1,71 @@
+---
+// Recycler-Landingpage, Stufe 1 des Trichters: /recycler/ → /recycler/mehr/ → /recycler/anfrage/
+// Gemessen wird über Seitenaufrufe je Stufe (Cloudflare Web Analytics, automatische Einrichtung).
+import Landing from '../../layouts/Landing.astro';
+import HeroBattery from '../../components/HeroBattery.astro';
+import StepsFlow from '../../components/StepsFlow.astro';
+import PhoneShot from '../../components/PhoneShot.astro';
+---
+<Landing
+  title="NEXLOOP für Recycler – die Batteriedaten, die im Pass fehlen"
+  description="NEXLOOP liefert Recyclern pro Charge, was der Batteriepass nicht verrät: Binder, Restladung, Zellaufbau und Öffnungshinweise."
+>
+  <section class="wrap lp-hero lp-hero-split">
+    <div>
+      <span class="eyebrow">Für Batterierecycler mit eigener Demontage</span>
+      <h1>Die Batteriedaten, die <b>im Pass fehlen.</b></h1>
+      <p class="lede">NEXLOOP liefert Ihnen pro Charge, was der Batteriepass nicht verrät: Binder, Restladung, Zellaufbau und wie Sie das Modul öffnen.</p>
+      <div class="lp-ctas">
+        <a class="lp-btn lime big" href="/recycler/anfrage/">Jetzt anfragen</a>
+        <a class="lp-btn ghost big" href="/recycler/mehr/">Mehr erfahren</a>
+      </div>
+    </div>
+    <HeroBattery />
+  </section>
+
+  <section class="wrap lp-section">
+    <span class="eyebrow">Kurz erklärt</span>
+    <h2>„LFP“ allein reicht nicht.</h2>
+    <div class="lp-grid">
+      <div class="lp-card">
+        <span class="lp-num">01 · Das Problem</span>
+        <h3>Jede Charge ist anders</h3>
+        <p>Binder, Dotierung und Zellaufbau unterscheiden sich je Hersteller und sogar je Batch. Wer raten muss, verliert Ausbeute, Chemikalien und Zeit.</p>
+      </div>
+      <div class="lp-card">
+        <span class="lp-num">02 · Was Sie bekommen</span>
+        <h3>Daten pro angelieferter Batterie</h3>
+        <p>Zellchemie, Bindertyp, Restladung, Öffnungsskizze und eine Empfehlung, mit welchen Batterien Sie die Charge bilden.</p>
+      </div>
+      <div class="lp-card">
+        <span class="lp-num">03 · Auch ohne Pass</span>
+        <h3>Für Altbatterien</h3>
+        <p>Der Batteriepass gilt erst für neue Batterien ab Februar 2027. Für ältere Batterien bündeln wir Erfahrungen aus Demontagen anderer Recycler.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap lp-section">
+    <span class="eyebrow">Ablauf</span>
+    <h2>Vom Wareneingang zur Charge</h2>
+    <StepsFlow />
+  </section>
+
+  <section class="wrap lp-section lp-show">
+    <PhoneShot src="/recycler/app-batterie.webp" alt="Beispielansicht der NEXLOOP-App: Batterie-Steckbrief mit Handlungsanweisungen" />
+    <div>
+      <span class="eyebrow">So sieht es aus</span>
+      <h2>Alles zur Batterie auf einen Blick</h2>
+      <ul class="lp-list">
+        <li><span><b>Handlungsanweisungen zuerst</b>: entladen ja oder nein, welche Route, worauf achten.</span></li>
+        <li><span><b>Was drinsteckt</b>: Chemie, Kathode, Binder, Aufbau und Zustand.</span></li>
+        <li><span><b>Demontageschritte</b> mit Werkzeug und Reihenfolge.</span></li>
+      </ul>
+      <p class="lp-caption">Beispielansicht aus unserem Prototyp mit fiktiven Daten.</p>
+      <div class="lp-more">
+        <a class="lp-btn big" href="/recycler/mehr/">Mehr anzeigen →</a>
+        <p>Welche Daten Sie sehen und wie Herstellerdaten geschützt bleiben.</p>
+      </div>
+    </div>
+  </section>
+</Landing>

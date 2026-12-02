@@ -1,0 +1,59 @@
+---
+// Hero-Illustration: Linienzeichnung eines Batteriemoduls mit Lime-Kreis dahinter (Bildsprache Markenbuch)
+// und Daten-Callouts in Blau (Blau = Daten). Werte sind Beispielwerte.
+const callouts = [
+  { k: 'Chemie', v: 'LFP, nicht dotiert', x: 8, y: 54, px: 214, py: 196 },
+  { k: 'Binder', v: 'CMC/SBR (wässrig)', x: 8, y: 356, px: 250, py: 300 },
+  { k: 'Restladung', v: '34 % · erst entladen', x: 342, y: 26, px: 388, py: 132 },
+  { k: 'Öffnen', v: '8× M6 · Torx T30', x: 342, y: 386, px: 444, py: 338 },
+];
+const cells = Array.from({ length: 8 }, (_, i) => 176 + i * 34);
+---
+<svg class="hero-ill" viewBox="0 0 560 460" role="img" aria-labelledby="hero-ill-t">
+  <title id="hero-ill-t">Batteriemodul mit den Daten, die NEXLOOP pro Charge liefert: Chemie, Binder, Restladung und Öffnungshinweise</title>
+  <circle cx="318" cy="236" r="168" class="ill-lime" />
+  <!-- Modulgehäuse -->
+  <rect x="150" y="152" width="308" height="200" rx="14" class="ill-body" />
+  <!-- Deckel / Pole -->
+  <rect x="150" y="132" width="308" height="28" rx="8" class="ill-body" />
+  <rect x="190" y="112" width="34" height="22" rx="4" class="ill-body" />
+  <rect x="384" y="112" width="34" height="22" rx="4" class="ill-body" />
+  <text x="207" y="128" class="ill-pole">−</text>
+  <text x="401" y="129" class="ill-pole">+</text>
+  <!-- Zellen -->
+  {cells.map((x) => <rect x={x} y="176" width="26" height="152" rx="4" class="ill-cell" />)}
+  <!-- Zellverbinder -->
+  {cells.slice(0, -1).map((x) => <line x1={x + 14} y1="188" x2={x + 46} y2="188" class="ill-bus" />)}
+  <!-- Schrauben -->
+  {[[164, 166], [444, 166], [164, 338], [444, 338]].map(([cx, cy]) => <circle cx={cx} cy={cy} r="5" class="ill-screw" />)}
+  <!-- Callouts -->
+  {callouts.map((c) => {
+    const lx = c.x < 200 ? c.x + 200 : c.x;
+    const ly = c.y + 23;
+    return (
+      <g class="ill-callout">
+        <line x1={lx} y1={ly} x2={c.px} y2={c.py} />
+        <circle cx={c.px} cy={c.py} r="6" />
+        <rect x={c.x} y={c.y} width="200" height="46" rx="10" />
+        <text x={c.x + 12} y={c.y + 18} class="k">{c.k.toUpperCase()}</text>
+        <text x={c.x + 12} y={c.y + 37} class="v">{c.v}</text>
+      </g>
+    );
+  })}
+</svg>
+
+<style>
+  .hero-ill { width: 100%; height: auto; display: block; overflow: visible }
+  .ill-lime { fill: var(--lime) }
+  .ill-body { fill: var(--bg); stroke: var(--fg); stroke-width: 3.5; stroke-linejoin: round }
+  .ill-cell { fill: var(--mist); stroke: var(--fg); stroke-width: 2 }
+  .ill-bus { stroke: var(--fg); stroke-width: 5; stroke-linecap: round }
+  .ill-screw { fill: var(--bg); stroke: var(--fg); stroke-width: 2.5 }
+  .ill-pole { font: 800 20px var(--f-display); fill: var(--fg); text-anchor: middle }
+  .ill-callout line { stroke: var(--data); stroke-width: 2; stroke-dasharray: 2 5; stroke-linecap: round }
+  .ill-callout circle { fill: var(--data); stroke: var(--bg); stroke-width: 3 }
+  .ill-callout rect { fill: var(--bg); stroke: var(--data); stroke-width: 2 }
+  .ill-callout .k { font: 500 12px var(--f-mono); letter-spacing: .08em; fill: var(--data) }
+  .ill-callout .v { font: 500 15px var(--f-mono); fill: var(--fg) }
+  @media (prefers-color-scheme: dark) { .ill-cell { fill: #1B2C22 } }
+</style>

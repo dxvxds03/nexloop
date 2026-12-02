@@ -1,0 +1,28 @@
+---
+import App from '../../layouts/App.astro';
+import QRCode from 'qrcode';
+import { batteries, manufacturerById } from '../../data/db';
+const labels = await Promise.all(
+  batteries.map(async (b) => ({
+    b,
+    svg: await QRCode.toString(`https://nexloop.eu/app/batterie/${b.id}/`, { type: 'svg', margin: 1, color: { dark: '#14261C', light: '#FFFFFF' } }),
+  })),
+);
+---
+<App title="Test-Etiketten" section="labels">
+  <p class="eyebrow">Zum Ausdrucken oder Abscannen vom Bildschirm</p>
+  <h1>Test-Etiketten</h1>
+  <p class="muted" style="max-width:60ch">Jeder Code enthält den Link zum Steckbrief. Er funktioniert mit dem NEXLOOP-Scanner und auch mit der normalen Handy-Kamera.</p>
+  <div class="labels">
+    {labels.map(({ b, svg }) => (
+      <div class="label">
+        <div class="qr" set:html={svg} />
+        <div>
+          <span class="id">{b.id}</span>
+          <b>{b.model}</b>
+          <span class="muted">{manufacturerById(b.manufacturerId)?.name ?? 'Hersteller unbekannt'}</span>
+        </div>
+      </div>
+    ))}
+  </div>
+</App>
