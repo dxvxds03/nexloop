@@ -2,25 +2,25 @@
 // Recycler-Landingpage, Stufe 1 des Trichters: /recycler/ → /recycler/mehr/ → /recycler/anfrage/
 // Gemessen wird über Seitenaufrufe je Stufe (Cloudflare Web Analytics, automatische Einrichtung).
 import Landing from '../../layouts/Landing.astro';
+import HeroBattery from '../../components/HeroBattery.astro';
+import StepsFlow from '../../components/StepsFlow.astro';
+import PhoneShot from '../../components/PhoneShot.astro';
 ---
 <Landing
-  title="NEXLOOP für Recycler – Batteriedaten pro Charge"
-  description="NEXLOOP liefert Recyclern zu jeder angelieferten Batterie die Daten, die im Batteriepass fehlen: Binder, Zellaufbau, Restladung und Demontagehinweise."
+  title="NEXLOOP für Recycler – die Batteriedaten, die im Pass fehlen"
+  description="NEXLOOP liefert Recyclern pro Charge, was der Batteriepass nicht verrät: Binder, Restladung, Zellaufbau und Öffnungshinweise."
 >
-  <section class="wrap lp-hero">
-    <span class="eyebrow">Für Batterierecycler mit eigener Demontage</span>
-    <h1>Sie wissen, was reinkommt, <b>bevor Sie es öffnen.</b></h1>
-    <p class="lede">NEXLOOP liefert zu jeder angelieferten Batterie die Daten, die im Batteriepass fehlen: Binder, Zellaufbau, Restladung und Demontagehinweise. Als klare Handlungsanweisung für Ihre Charge.</p>
-    <div class="lp-ctas">
-      <a class="lp-btn lime big" href="/recycler/anfrage/">Jetzt anfragen</a>
-      <a class="lp-btn ghost big" href="/recycler/mehr/">Mehr erfahren</a>
+  <section class="wrap lp-hero lp-hero-split">
+    <div>
+      <span class="eyebrow">Für Batterierecycler mit eigener Demontage</span>
+      <h1>Die Batteriedaten, die <b>im Pass fehlen.</b></h1>
+      <p class="lede">NEXLOOP liefert Ihnen pro Charge, was der Batteriepass nicht verrät: Binder, Restladung, Zellaufbau und wie Sie das Modul öffnen.</p>
+      <div class="lp-ctas">
+        <a class="lp-btn lime big" href="/recycler/anfrage/">Jetzt anfragen</a>
+        <a class="lp-btn ghost big" href="/recycler/mehr/">Mehr erfahren</a>
+      </div>
     </div>
-
-    <div class="lp-sample" aria-label="Beispiel einer Handlungsanweisung">
-      <span class="id">NXL-LFP-2027-04812 · Beispiel</span>
-      <p><i class="warn">!</i>Restladung hoch: vor dem Schreddern entladen.</p>
-      <p><i class="ok">✓</i>Wässrige Ablösung möglich: Binder CMC/SBR.</p>
-    </div>
+    <HeroBattery />
   </section>
 
   <section class="wrap lp-section">
@@ -43,10 +43,29 @@ import Landing from '../../layouts/Landing.astro';
         <p>Der Batteriepass gilt erst für neue Batterien ab Februar 2027. Für ältere Batterien bündeln wir Erfahrungen aus Demontagen anderer Recycler.</p>
       </div>
     </div>
+  </section>
 
-    <div class="lp-more">
-      <a class="lp-btn big" href="/recycler/mehr/">Mehr anzeigen →</a>
-      <p>Wie es funktioniert, welche Daten Sie sehen und wie Herstellerdaten geschützt bleiben.</p>
+  <section class="wrap lp-section">
+    <span class="eyebrow">Ablauf</span>
+    <h2>Vom Wareneingang zur Charge</h2>
+    <StepsFlow />
+  </section>
+
+  <section class="wrap lp-section lp-show">
+    <PhoneShot src="/recycler/app-batterie.webp" alt="Beispielansicht der NEXLOOP-App: Batterie-Steckbrief mit Handlungsanweisungen" />
+    <div>
+      <span class="eyebrow">So sieht es aus</span>
+      <h2>Alles zur Batterie auf einen Blick</h2>
+      <ul class="lp-list">
+        <li><span><b>Handlungsanweisungen zuerst</b>: entladen ja oder nein, welche Route, worauf achten.</span></li>
+        <li><span><b>Was drinsteckt</b>: Chemie, Kathode, Binder, Aufbau und Zustand.</span></li>
+        <li><span><b>Demontageschritte</b> mit Werkzeug und Reihenfolge.</span></li>
+      </ul>
+      <p class="lp-caption">Beispielansicht aus unserem Prototyp mit fiktiven Daten.</p>
+      <div class="lp-more">
+        <a class="lp-btn big" href="/recycler/mehr/">Mehr anzeigen →</a>
+        <p>Welche Daten Sie sehen und wie Herstellerdaten geschützt bleiben.</p>
+      </div>
     </div>
   </section>
 </Landing>
