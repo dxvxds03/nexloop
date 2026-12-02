@@ -16,9 +16,7 @@ const ids = batteries.map((b) => b.id);
     <datalist id="known">{ids.map((id) => <option value={id} />)}</datalist>
     <button class="btn" type="submit">Anzeigen</button>
     <a class="btn ghost" href="/app/scan/">QR scannen</a>
-    <button class="btn ghost" type="button" id="scan">Scan simulieren</button>
   </form>
-  <p class="hint muted">Zum Ausprobieren: <span class="mono">ABC-123</span> zeigt, was ohne Daten passiert.</p>
   <div class="notice" id="nodata" hidden>
     <b>Für diese ID liegen keine Daten vor.</b> Die Batterie wird als Altbatterie ohne Pass behandelt. Ihre Rückmeldungen aus der Demontage helfen dem nächsten Recycler.
   </div>
@@ -54,10 +52,6 @@ const ids = batteries.map((b) => b.id);
       else nodata.hidden = false;
     };
     form.addEventListener('submit', (e) => { e.preventDefault(); go(input.value); });
-    document.getElementById('scan').addEventListener('click', () => {
-      const id = ids[Math.floor(Math.random() * ids.length)];
-      input.value = id; setTimeout(() => go(id), 400);
-    });
     input.addEventListener('input', () => { nodata.hidden = true; });
   </script>
 </App>
