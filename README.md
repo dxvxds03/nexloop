@@ -1,39 +1,25 @@
-# NEXLOOP · Prototyp Recycling-Datenbank
+# NEXLOOP Website
 
-Klickbarer Prototyp (Interaction Prototype) für Kundeninterviews mit Recyclern.
-Er zeigt die Sicht eines Recyclers mit eigener Demontage: Batterie-ID eingeben und sofort sehen, was drinsteckt und wie man vorgeht.
+Smoketest-Website für NEXLOOP (Uni-Projekt Corporate Entrepreneurship II, Universität Paderborn).
+Aktuell: „Diese Website entsteht gerade“-Seite im NEXLOOP-CI.
 
-**Alle Hersteller, Modelle und Werte sind fiktiv.** Die Datenfelder orientieren sich an den Interviews (v. a. A15, A10, A2).
+- Astro (statischer Build nach `dist/`), Seiten in `src/pages/`, Layout in `src/layouts/Base.astro`. Schriften selbst gehostet in `public/fonts/` (keine Google-Fonts-Abrufe, keine Cookies, kein Tracking).
+- Hosting: Cloudflare Workers (Static Assets), Worker `nexloop` (Account NEXLOOP), Domains `nexloop.eu` und `www.nexloop.eu` (sobald die Zone aktiv ist).
 
-## Starten
+## Deploy
 
-Kein Build nötig. `index.html` im Browser öffnen (Doppelklick).
-Zum Teilen per Link: im Repo unter *Settings → Pages* GitHub Pages auf den Branch `main` setzen.
+```sh
+npm install
+npm run dev      # lokal
+npm run deploy   # Build + Deploy auf Cloudflare
+```
 
-## Was drin ist
+## Weitere Inhalte
 
-| Ansicht | Zweck im Test |
-| --- | --- |
-| Wareneingang | ID eingeben, Scan simulieren, Liste der heutigen Anlieferungen |
-| Batterie-Steckbrief | Handlungsanweisungen oben, darunter Zusammensetzung, Zustand, Demontage mit Öffnungsskizze, Datenquelle |
-| Chargenbildung | Vorschlag, welche Anlieferungen zusammen verarbeitet werden (nach Binder/Chemie) |
-| Keine Daten | z. B. `ABC-123` eingeben: was passiert ohne Daten? |
-| Daten melden | Recycler melden fehlende oder falsche Angaben (Co-Creation) |
-| Testleitfaden (`#/test`, Link im Footer) | Aufgaben, Fragen, Klick-Log mit Zeitstempeln zum Kopieren |
+- `prototyp/`: klickbarer Prototyp der Recycling-Datenbank (für Kundeninterviews), eigene Anleitung in `prototyp/README.md`. Wird nicht mit der Website ausgeliefert.
 
-Die vier Beispielbatterien decken bewusst verschiedene Fälle ab:
-Herstellerdaten mit hoher Restladung (LFP, wässriger Binder), PVDF/LMFP mit geblähter Zelle,
-Altbatterie ohne Pass (nur Rückmeldungen anderer Recycler) und Natrium-Ionen (kein Wasserkontakt).
+## Cloudflare-Einstellungen (Workers Builds)
 
-## Dateien
-
-- `index.html`: Grundgerüst
-- `styles.css`: Gestaltung nach Markenbuch (Tiefgrün, Lime, Nebel, Blau für Daten; Bricolage Grotesque, IBM Plex Mono)
-- `data.js`: Beispieldaten, hier Batterien ergänzen oder ändern
-- `app.js`: Ansichten, Navigation, Klick-Log
-
-## Offene Punkte
-
-- Bewusst offen: Wie viel sieht der Mensch am Bildschirm, wie viel geht nur in die Anlage? Der Prototyp zeigt Materialklassen (z. B. Binder) und Handlungsanweisungen. Genau das im Interview fragen.
-- Die Herstellerseite (Siegel, Rücklauf) ist nicht abgebildet, bis das Team entschieden hat, ob sie zum Kern gehört.
-- Das Klick-Log liegt nur im Browser (localStorage) des Testgeräts.
+- Build command: `npm run build`
+- Deploy command: `npx wrangler deploy`
+- Root directory: `/`

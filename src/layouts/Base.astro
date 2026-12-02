@@ -1,0 +1,31 @@
+---
+import '../styles/global.css';
+interface Props { title?: string; description?: string }
+const {
+  title = 'NEXLOOP – Build for Recycling',
+  description = 'NEXLOOP: das Siegel „Build for Recycling“ für Batteriehersteller und der Datenzugang für Recycler.',
+} = Astro.props;
+---
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{title}</title>
+  <meta name="description" content={description}>
+  <meta name="theme-color" content="#14261C">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+</head>
+<body>
+  <header class="wrap">
+    <span class="eyebrow">Build for Recycling</span>
+    <span class="pill eyebrow"><i aria-hidden="true"></i>In Arbeit</span>
+  </header>
+  <main class="wrap"><slot /></main>
+  <footer class="wrap">
+    <span class="eyebrow">© 2026 NEXLOOP</span>
+    <span class="eyebrow">Ein Projekt der Universität Paderborn</span>
+  </footer>
+</body>
+</html>

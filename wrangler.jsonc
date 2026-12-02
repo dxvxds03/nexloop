@@ -1,0 +1,7 @@
+{
+  "name": "nexloop",
+  "compatibility_date": "2026-11-01",
+  "assets": { "directory": "./dist", "not_found_handling": "404-page" }
+  // Domains nexloop.eu und www.nexloop.eu werden als Custom Domains ergänzt, sobald die Zone aktiv ist:
+  // "routes": [ { "pattern": "nexloop.eu", "custom_domain": true }, { "pattern": "www.nexloop.eu", "custom_domain": true } ]
+}
