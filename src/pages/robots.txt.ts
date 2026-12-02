@@ -1,7 +1,6 @@
 import type { APIRoute } from 'astro';
 
-// Vorschau-Builds (jeder Branch außer main) sperren Suchmaschinen komplett aus.
-const isProduction = (process.env.WORKERS_CI_BRANCH ?? 'main') === 'main';
+import { isProduction } from '../lib/env';
 
 export const GET: APIRoute = () =>
   new Response(

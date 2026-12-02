@@ -20,16 +20,13 @@ npm run deploy   # Build + Deploy auf Cloudflare
 
 ## Branches und Umgebungen
 
-| Branch | Umgebung | Domain |
-| --- | --- | --- |
-| `main` | Production | nexloop.eu |
-| `preview` | Vorschau für unveröffentlichte Änderungen | preview.nexloop.eu |
+`preview` ist der Live-Branch: jeder Push auf `preview` geht direkt auf nexloop.eu (und zusätzlich auf preview.nexloop.eu).
+Jeder andere Branch bekommt über Cloudflare Previews eine eigene Vorschau unter `<branch>.nexloop.eu`, die für Suchmaschinen gesperrt ist.
+Für größere Änderungen also einen eigenen Branch anlegen, auf `<branch>.nexloop.eu` prüfen und dann nach `preview` mergen.
 
-**Regel für alle:** Nie direkt auf `main` pushen (ist geschützt). Änderungen auf `preview` pushen (Standard-Branch) und auf preview.nexloop.eu ansehen. Veröffentlichen: Pull Request `preview` → `main` und mergen.
-Vorschauen sind für Suchmaschinen gesperrt (`noindex`, eigene robots.txt).
-Jeder weitere Branch bekommt über Cloudflare Previews automatisch eine eigene Vorschau unter `<branch>.nexloop.eu`.
+Ob ein Build Production ist, steuert die Build-Variable `NEXLOOP_ENV=production` (nur im Produktions-Build gesetzt, siehe `src/lib/env.ts`).
 
 ## Cloudflare-Einstellungen (Workers Builds, Worker `nexloop`)
 
-- Production (Branch `main`): Build `npm run build`, Deploy `npx wrangler deploy`
+- Production (Branch `preview`, Build-Variable `NEXLOOP_ENV=production`): Build `npm run build`, Deploy `npx wrangler deploy`
 - Previews (alle anderen Branches): Build `npm run build`, Deploy `npx wrangler preview`

@@ -1,12 +1,11 @@
 ---
+import { isProduction } from '../lib/env';
 import '../styles/global.css';
 interface Props { title?: string; description?: string }
 const {
   title = 'NEXLOOP – Build for Recycling',
   description = 'NEXLOOP: das Siegel „Build for Recycling“ für Batteriehersteller und der Datenzugang für Recycler.',
 } = Astro.props;
-// Workers Builds setzt WORKERS_CI_BRANCH; alles außer main ist Vorschau und wird nicht indexiert.
-const isProduction = (process.env.WORKERS_CI_BRANCH ?? 'main') === 'main';
 const canonical = new URL(Astro.url.pathname, 'https://nexloop.eu');
 const ogImage = 'https://nexloop.eu/og-image.png';
 ---

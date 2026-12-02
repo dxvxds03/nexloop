@@ -1,10 +1,10 @@
 ---
+import { isProduction } from '../lib/env';
 import '../styles/global.css';
 import '../styles/app.css';
 import Wordmark from '../components/Wordmark.astro';
 interface Props { title: string; section: 'recycler' | 'hersteller' | 'datenbank' }
 const { title, section } = Astro.props;
-const isProduction = (process.env.WORKERS_CI_BRANCH ?? 'main') === 'main';
 const nav = [
   { key: 'recycler', href: '/app/', label: 'Wareneingang' },
   { key: 'hersteller', href: '/app/hersteller/', label: 'Hersteller & Siegel' },
