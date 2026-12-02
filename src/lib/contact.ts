@@ -1,4 +1,4 @@
 // Kontakt für Anfragen über die Recycler-Landingpage (/recycler/anfrage/).
-// Muss vor dem Veröffentlichen gesetzt werden: Der Produktions-Build bricht sonst bewusst ab,
-// damit nie ein Anfrage-Button ohne funktionierende Adresse live geht.
+// Leer: Die Anfrage-Seite zeigt nur „Danke für Ihr Interesse“ (Fake-Door-Test, gezählt wird der Seitenaufruf).
+// Mit Adresse: Die Seite zeigt einen Button, der eine vorausgefüllte E-Mail an diese Adresse öffnet.
 export const CONTACT_EMAIL = '';
