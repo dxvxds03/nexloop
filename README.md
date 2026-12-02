@@ -18,8 +18,21 @@ npm run deploy   # Build + Deploy auf Cloudflare
 
 - `prototyp/`: klickbarer Prototyp der Recycling-Datenbank (für Kundeninterviews), eigene Anleitung in `prototyp/README.md`. Wird nicht mit der Website ausgeliefert.
 
+## Branches und Umgebungen
+
+| Branch | Umgebung | Worker | Domain |
+| --- | --- | --- | --- |
+| `main` | Production | `nexloop` | nexloop.eu, www.nexloop.eu |
+| `preview` | Vorschau für unveröffentlichte Änderungen | `nexloop-preview` | preview.nexloop.eu |
+
+Arbeiten: Änderungen auf `preview` pushen und auf preview.nexloop.eu ansehen. Veröffentlichen: `preview` nach `main` mergen.
+
 ## Cloudflare-Einstellungen (Workers Builds)
 
+Worker `nexloop` (Production branch `main`):
 - Build command: `npm run build`
 - Deploy command: `npx wrangler deploy`
-- Root directory: `/`
+
+Worker `nexloop-preview` (gleiches Repo, Production branch `preview`):
+- Build command: `npm run build`
+- Deploy command: `npx wrangler deploy --name nexloop-preview`
