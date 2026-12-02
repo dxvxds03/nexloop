@@ -1,0 +1,52 @@
+---
+// Recycler-Landingpage, Stufe 1 des Trichters: /recycler/ → /recycler/mehr/ → /recycler/anfrage/
+// Gemessen wird über Seitenaufrufe je Stufe (Cloudflare Web Analytics, automatische Einrichtung).
+import Landing from '../../layouts/Landing.astro';
+---
+<Landing
+  title="NEXLOOP für Recycler – Batteriedaten pro Charge"
+  description="NEXLOOP liefert Recyclern zu jeder angelieferten Batterie die Daten, die im Batteriepass fehlen: Binder, Zellaufbau, Restladung und Demontagehinweise."
+>
+  <section class="wrap lp-hero">
+    <span class="eyebrow">Für Batterierecycler mit eigener Demontage</span>
+    <h1>Sie wissen, was reinkommt, <b>bevor Sie es öffnen.</b></h1>
+    <p class="lede">NEXLOOP liefert zu jeder angelieferten Batterie die Daten, die im Batteriepass fehlen: Binder, Zellaufbau, Restladung und Demontagehinweise. Als klare Handlungsanweisung für Ihre Charge.</p>
+    <div class="lp-ctas">
+      <a class="lp-btn lime big" href="/recycler/anfrage/">Jetzt anfragen</a>
+      <a class="lp-btn ghost big" href="/recycler/mehr/">Mehr erfahren</a>
+    </div>
+
+    <div class="lp-sample" aria-label="Beispiel einer Handlungsanweisung">
+      <span class="id">NXL-LFP-2027-04812 · Beispiel</span>
+      <p><i class="warn">!</i>Restladung hoch: vor dem Schreddern entladen.</p>
+      <p><i class="ok">✓</i>Wässrige Ablösung möglich: Binder CMC/SBR.</p>
+    </div>
+  </section>
+
+  <section class="wrap lp-section">
+    <span class="eyebrow">Kurz erklärt</span>
+    <h2>„LFP“ allein reicht nicht.</h2>
+    <div class="lp-grid">
+      <div class="lp-card">
+        <span class="lp-num">01 · Das Problem</span>
+        <h3>Jede Charge ist anders</h3>
+        <p>Binder, Dotierung und Zellaufbau unterscheiden sich je Hersteller und sogar je Batch. Wer raten muss, verliert Ausbeute, Chemikalien und Zeit.</p>
+      </div>
+      <div class="lp-card">
+        <span class="lp-num">02 · Was Sie bekommen</span>
+        <h3>Daten pro angelieferter Batterie</h3>
+        <p>Zellchemie, Bindertyp, Restladung, Öffnungsskizze und eine Empfehlung, mit welchen Batterien Sie die Charge bilden.</p>
+      </div>
+      <div class="lp-card">
+        <span class="lp-num">03 · Auch ohne Pass</span>
+        <h3>Für Altbatterien</h3>
+        <p>Der Batteriepass gilt erst für neue Batterien ab Februar 2027. Für ältere Batterien bündeln wir Erfahrungen aus Demontagen anderer Recycler.</p>
+      </div>
+    </div>
+
+    <div class="lp-more">
+      <a class="lp-btn big" href="/recycler/mehr/">Mehr anzeigen →</a>
+      <p>Wie es funktioniert, welche Daten Sie sehen und wie Herstellerdaten geschützt bleiben.</p>
+    </div>
+  </section>
+</Landing>

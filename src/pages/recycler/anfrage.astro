@@ -1,0 +1,50 @@
+---
+// Stufe 3 des Trichters: Aufruf dieser Seite = Klick auf „Jetzt anfragen“.
+// Die eigentliche Anfrage kommt per E-Mail an CONTACT_EMAIL.
+import Landing from '../../layouts/Landing.astro';
+import { CONTACT_EMAIL } from '../../lib/contact';
+import { isProduction } from '../../lib/env';
+
+if (!CONTACT_EMAIL && isProduction) {
+  throw new Error('CONTACT_EMAIL in src/lib/contact.ts ist leer. Bitte vor dem Veröffentlichen eine echte Adresse eintragen.');
+}
+const email = CONTACT_EMAIL || 'kontakt@example.org';
+const subject = 'Anfrage Pilot NEXLOOP';
+const body = [
+  'Guten Tag,',
+  '',
+  'wir interessieren uns für NEXLOOP.',
+  '',
+  'Unternehmen:',
+  'Standort:',
+  'Verarbeitete Batterien (Chemie, ungefähre Menge pro Jahr):',
+  'Ansprechpartner und Telefon:',
+  '',
+  'Viele Grüße',
+].join('\n');
+const mailto = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+---
+<Landing
+  title="Anfrage – NEXLOOP für Recycler"
+  description="Als Recycler bei NEXLOOP anfragen und Pilotpartner werden."
+  cta={false}
+>
+  <section class="wrap lp-hero">
+    <span class="eyebrow">Jetzt anfragen</span>
+    <h1>Werden Sie <b>Pilotpartner.</b></h1>
+    <p class="lede">Schreiben Sie uns kurz, welche Batterien Sie verarbeiten. Wir melden uns persönlich und zeigen Ihnen den aktuellen Stand.</p>
+    <div class="lp-ctas">
+      <a class="lp-btn lime big" href={mailto}>E-Mail schreiben</a>
+      <a class="lp-btn ghost big" href="/recycler/mehr/">Erst mehr erfahren</a>
+    </div>
+    <div class="lp-form-hint">
+      <b>Hilfreich für uns</b>
+      <ul>
+        <li>Unternehmen und Standort</li>
+        <li>Welche Batterien Sie verarbeiten (Chemie, ungefähre Menge)</li>
+        <li>Ansprechpartner</li>
+      </ul>
+    </div>
+    <p class="lp-mail">Oder direkt an <a href={`mailto:${email}`}>{email}</a></p>
+  </section>
+</Landing>
