@@ -1,6 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import Wordmark from '../components/Wordmark.astro';
+// Link zum App-Prototyp nur in Vorschau-Builds, nicht auf nexloop.eu
+const isProduction = (process.env.WORKERS_CI_BRANCH ?? 'main') === 'main';
 ---
 <Base description="NEXLOOP: das Siegel „Build for Recycling“ für Batteriehersteller und der Datenzugang für Recycler. Die Website entsteht gerade.">
   <section class="hero">
@@ -9,7 +11,7 @@ import Wordmark from '../components/Wordmark.astro';
     <p class="lede">NEXLOOP vergibt das Siegel „Build for Recycling“ an Batteriehersteller und öffnet Recyclern den Zugang zu den Daten, die sie für sauberes Recycling brauchen.</p>
     <div class="status">
       <h1>Diese Website entsteht gerade.</h1>
-      <span class="eyebrow">Bald mehr hier</span>
+      {isProduction ? <span class="eyebrow">Bald mehr hier</span> : <a class="eyebrow" href="/app/" style="color:inherit">Prototyp ansehen →</a>}
     </div>
   </section>
 </Base>

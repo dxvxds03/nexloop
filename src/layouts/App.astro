@@ -1,0 +1,42 @@
+---
+import '../styles/global.css';
+import '../styles/app.css';
+import Wordmark from '../components/Wordmark.astro';
+interface Props { title: string; section: 'recycler' | 'hersteller' | 'datenbank' }
+const { title, section } = Astro.props;
+const isProduction = (process.env.WORKERS_CI_BRANCH ?? 'main') === 'main';
+const nav = [
+  { key: 'recycler', href: '/app/', label: 'Wareneingang' },
+  { key: 'hersteller', href: '/app/hersteller/', label: 'Hersteller & Siegel' },
+  { key: 'datenbank', href: '/app/datenbank/', label: 'Datenbank' },
+];
+---
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{title} – NEXLOOP Prototyp</title>
+  <meta name="robots" content="noindex, nofollow">
+  {!isProduction && <meta name="nexloop-env" content="preview">}
+  <meta name="theme-color" content="#14261C">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+</head>
+<body class="app">
+  <div class="proto">Prototyp · alle Hersteller, Recycler und Werte sind fiktive Beispieldaten</div>
+  <div class="wrap topbar">
+    <a href="/app/"><Wordmark /></a>
+    <nav class="nav" aria-label="App">
+      {nav.map((n) => <a href={n.href} aria-current={n.key === section ? 'page' : undefined}>{n.label}</a>)}
+    </nav>
+  </div>
+  <main class="wrap page"><slot /></main>
+  <footer class="wrap app-foot">
+    <span class="eyebrow">NEXLOOP Prototyp v0.2</span>
+    <a class="eyebrow" href="/" style="color:inherit">nexloop.eu</a>
+  </footer>
+</body>
+</html>
