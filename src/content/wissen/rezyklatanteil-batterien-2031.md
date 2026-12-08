@@ -56,6 +56,8 @@ sources:
     publisher: "Rat der Europäischen Union"
     url: "https://data.consilium.europa.eu/doc/document/ST-13060-2026-INIT/en/pdf"
     date: "2026-09-11"
+image: "/bilder/fotos/tagebau-luftbild-1600.webp"
+imageAlt: "Luftaufnahme eines großen Tagebaus mit terrassierten Abbaustufen und schweren Maschinen."
 ---
 
 Die EU-Batterieverordnung macht Recycling zur Einkaufsfrage. Ab dem **18. August 2031** dürfen bestimmte Batterien nur noch in Verkehr gebracht werden, wenn ihre aktiven Materialien einen Mindestanteil an zurückgewonnenem Kobalt, Lithium, Nickel und Blei enthalten [1]. Für Batteriehersteller und OEMs heißt das: Sie brauchen in wenigen Jahren verlässlich Rezyklat, und zwar in einem Markt, in dem es knapp sein wird.

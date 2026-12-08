@@ -52,6 +52,8 @@ sources:
     publisher: "DPP Hero"
     url: "https://dpphero.com/en/battery-passport-implementation-status"
     date: "2026-12-03"
+image: "/bilder/fotos/e-auto-batteriekomponenten-1600.webp"
+imageAlt: "Geöffneter Motorraum eines Elektroautos mit Verkabelung und Batteriekomponenten."
 ---
 
 Am **18. Februar 2027** startet in der EU der digitale Batteriepass. Ab diesem Tag braucht jede neu in Verkehr gebrachte Batterie für Elektrofahrzeuge, jede LV-Batterie (etwa ein E-Bike-Akku) und jede Industriebatterie mit mehr als 2 kWh einen eigenen elektronischen Datensatz, erreichbar über einen QR-Code [1][2]. Für Hersteller ist das vor allem eine Compliance-Aufgabe. Für Recycler ist es die erste Chance, systematisch an Daten über die Batterien zu kommen, die bei ihnen ankommen. Ob der Pass diese Chance einlöst, ist offen.
