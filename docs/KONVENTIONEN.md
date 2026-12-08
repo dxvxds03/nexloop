@@ -18,6 +18,7 @@ Plan: https://claude.ai/artifact/QgESXQrZVc2miNgffiiwZv
 | `src/content/wissen/`, `src/pages/blog/` (URL /blog/) | Paket 5 |
 | `src/pages/impressum/`, `datenschutz/`, `ueber-uns/`, `kontakt/` | Paket 6 |
 | `docs/utm.csv`, `docs/social/` | Paket 7 |
+| `public/bilder/`, `public/img/illus/`, `public/img/wissen/`, `src/bildwelt/`, `scripts/bildwelt/`, `docs/bildwelt/` | Bildwelt (Regeln in `docs/bildwelt/README.md`) |
 
 Seitenspezifische Komponenten dürfen im eigenen Seitenordner liegen (z. B. `src/pages/hersteller/_Tarife.astro`, Unterstrich = keine Route). Änderungen an gemeinsamen Dateien als Wunsch an Paket 1.
 

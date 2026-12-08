@@ -11,6 +11,8 @@ keywords:
 date: "2026-12-21"
 updated: "2026-12-21"
 author: "Yasin Güzel"
+image: "/img/wissen/lithium-recycling-quote.webp"
+imageAlt: "Illustration: Eine Recyclinganlage mit Zentrifuge auf einem hellgrünen Kreis, daneben ein Haufen Schwarzmasse und ein Lithium-Brocken."
 readingMinutes: 7
 teaser: "Ab Ende 2027 gilt die erste Lithium-Rückgewinnungsquote. Viele Anlagen in der EU gewinnen Lithium bisher nur im Pilotmaßstab zurück."
 related: ["lfp-batterien-recycling", "batteriepass-2027", "rezyklatanteil-batterien-2031"]

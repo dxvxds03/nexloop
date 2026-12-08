@@ -11,6 +11,8 @@ keywords:
 date: "2026-12-21"
 updated: "2026-12-21"
 author: "Thierry-Lionel Tchokotheu Tchankam"
+image: "/img/wissen/e-bike-akku-entsorgen.webp"
+imageAlt: "Illustration: Ein Haufen alter Akkus auf einem hellgrünen Kreis, daneben ein Warnzeichen und das Recyclingsymbol."
 readingMinutes: 5
 teaser: "Dein E-Bike-Akku gehört nicht in den Müll, sondern zum Händler oder auf den Wertstoffhof. Was danach mit ihm passiert und woran du einen recyclingfreundlichen Akku erkennen kannst."
 related: ["built-for-recycling-siegel", "batteriepass-2027"]

@@ -11,6 +11,8 @@ keywords:
 date: "2026-12-21"
 updated: "2026-12-21"
 author: "David Schander"
+image: "/img/wissen/rezyklatanteil-batterien-2031.webp"
+imageAlt: "Illustration: Ein Haufen gebrauchter Batterien auf einem hellgrünen Kreis, daneben eine Sanduhr und ein Lithium-Brocken als Sinnbild für die kommenden Rezyklatquoten."
 readingMinutes: 7
 teaser: "Ab August 2031 schreibt die EU Mindestanteile an recyceltem Kobalt, Lithium und Nickel vor. Wer das Material dann sicher haben will, muss den Rückweg seiner Batterien heute organisieren."
 related: ["batteriepass-2027", "lithium-recycling-quote", "built-for-recycling-siegel"]
