@@ -51,3 +51,8 @@ Varianten in `src/experiments/index.ts` (t1, t2, t3). Seite setzt `experiment="t
 ## Inhalte
 - Keine erfundenen Kundenlogos, Zitate, Zertifikate, Kennzahlen. Fakten zur Batterieverordnung mit Quelle.
 - Marke nur NEXLOOP. Siegel-Texte englisch auf dem Siegel, sonst Deutsch, Sie-Form im B2B, Du-Form im Akku-Check.
+
+## Design v2 (Dezember 2026)
+Ausrichtung nach Davids Referenzen: Vollflächen-Foto im Hero (`PhotoHero`, auf der Startseite mit großer Wortmarke), viel Weißraum, ruhige große Aussagen mit grauem Nachsatz (`<span class="soft">`), Mono-Labels mit Lime-Quadrat (`.eyebrow`), abgerundete Panels (`.section.bg-mist/.bg-ink/.bg-lime`), Bildkarten (`.pcard`), Kennzahlen (`.stat-n`, nur echte, belegte Zahlen), nummerierte Kreise (`.n-circle`), Pillen-Buttons mit Pfeil-Kreis (`Cta`).
+Abschnittsköpfe direkt in `<div class="wrap">` stehen ab 900 px automatisch zweispaltig (Label links, Aussage rechts); sonst `.section-head.split`.
+Fotos über `<Foto name="…">` aus `public/bilder/fotos/` (siehe QUELLEN.md dort).

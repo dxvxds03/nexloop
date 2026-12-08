@@ -50,6 +50,8 @@ sources:
     publisher: "Rat der Europäischen Union"
     url: "https://data.consilium.europa.eu/doc/document/ST-13060-2026-INIT/en/pdf"
     date: "2026-09-11"
+image: "/bilder/fotos/rundzellen-nah-1600.webp"
+imageAlt: "Nahaufnahme dicht gepackter runder Batteriezellen mit metallischen Polen."
 ---
 
 Lithium-Eisenphosphat-Batterien (LFP) sind günstig, langlebig und sicher. Deshalb setzen sich durch: 2025 machten sie laut Internationaler Energieagentur **mehr als 55 %** der weltweit in Elektrofahrzeugen eingesetzten Batterien aus, nach knapp 50 % im Jahr 2024 [1]. In der EU liegt der Anteil bisher bei etwas mehr als 10 % [1]. Was sie in der Herstellung attraktiv macht, macht sie im Recycling schwierig: Es steckt wenig Wertvolles drin.

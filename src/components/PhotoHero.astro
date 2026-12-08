@@ -1,0 +1,71 @@
+---
+// Vollflächiger Bild-Hero: Foto über die ganze Breite (abgerundet), optional riesige Wortmarke oben,
+// Text unten links, Faktenkarten unten rechts (Slot "facts"). Text steht immer auf dunklem Verlauf.
+import Foto from './Foto.astro';
+interface Props { image: string; alt?: string; wordmark?: boolean; size?: 'xl' | 'l' | 'm' }
+const { image, alt = '', wordmark = false, size = 'l' } = Astro.props;
+const hasFacts = Astro.slots.has('facts');
+---
+<section class:list={['ph', `ph-${size}`, { 'ph-wm': wordmark }]}>
+  <div class="ph-frame on-dark">
+    <Foto name={image} alt={alt} class="ph-img" eager />
+    <div class="ph-shade" aria-hidden="true"></div>
+    {wordmark && (
+      <p class="ph-mark" aria-hidden="true">NEXL<svg class="oo" viewBox="-4 -4 212 108"><path d="M100 50 C 84 22, 66 12, 50 12 C 26 12, 11 30, 11 50 C 11 70, 26 88, 50 88 C 66 88, 84 78, 100 50 C 116 22, 134 12, 150 12 C 174 12, 189 30, 189 50 C 189 70, 174 88, 150 88 C 134 88, 116 78, 100 50 Z"/><circle cx="189" cy="50" r="12.5"/></svg>P</p>
+    )}
+    <div class:list={['ph-body', { 'has-facts': hasFacts }]}>
+      <div class="ph-copy"><slot /></div>
+      {hasFacts && <div class="ph-facts"><slot name="facts" /></div>}
+    </div>
+  </div>
+</section>
+<style>
+  .ph { padding: var(--gutter) var(--gutter) 0 }
+  .ph-frame { position: relative; isolation: isolate; overflow: hidden; border-radius: var(--r-xl); color: var(--white); display: grid; align-content: end; min-height: min(86vh, 820px) }
+  .ph-l .ph-frame { min-height: min(78vh, 720px) }
+  .ph-m .ph-frame { min-height: min(60vh, 560px) }
+  .ph-frame :global(.ph-img) { position: absolute; inset: 0; height: 100%; z-index: -2 }
+  .ph-shade { position: absolute; inset: 0; z-index: -1; background:
+    linear-gradient(180deg, rgba(20,38,28,.30) 0%, rgba(20,38,28,0) 28%, rgba(20,38,28,0) 42%, rgba(20,38,28,.78) 100%),
+    linear-gradient(90deg, rgba(20,38,28,.45) 0%, rgba(20,38,28,0) 60%) }
+  .ph-mark { position: absolute; top: clamp(18px, 3vw, 40px); left: 0; right: 0; text-align: center; margin: 0; font-weight: 700; letter-spacing: -0.055em; line-height: .8; font-size: clamp(64px, 16.5vw, 250px); color: var(--white); display: flex; justify-content: center; align-items: baseline; white-space: nowrap; opacity: .96 }
+  .ph-mark .oo { display: inline-block; height: .74em; width: 1.5em; margin: 0 .04em; overflow: visible }
+  .ph-mark .oo path { fill: none; stroke: currentColor; stroke-width: 20; stroke-linejoin: round }
+  .ph-mark .oo circle { fill: var(--lime) }
+  .ph-body { display: grid; gap: 28px; align-items: end; padding-block: clamp(28px, 4vw, 56px); padding-inline: max(var(--pad), calc((100% - var(--w)) / 2 + var(--pad))) }
+  .ph-body.has-facts { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) }
+  .ph-copy { display: grid; gap: 22px; max-width: 760px }
+  .ph-copy :global(h1) { color: var(--white); font-size: clamp(38px, 5.4vw, 78px) }
+  .ph-copy :global(.lede) { color: rgba(255,255,255,.86); max-width: 56ch }
+  .ph-copy :global(.eyebrow) { color: var(--white) }
+  .ph-copy :global(.small) { color: rgba(255,255,255,.75) }
+  .ph-copy :global(.mark) { text-decoration-color: var(--lime) }
+  .ph-facts { display: flex; gap: 12px; justify-content: flex-end; flex-wrap: wrap }
+  .ph-facts :global(.fact) { width: min(220px, 100%); display: grid; gap: 8px; align-content: start; padding: 18px 18px 20px; border-radius: 22px; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.28); backdrop-filter: blur(14px) saturate(1.2); -webkit-backdrop-filter: blur(14px) saturate(1.2) }
+  .ph-facts :global(.fact b) { font-size: clamp(28px, 2.6vw, 38px); font-weight: 500; letter-spacing: -0.04em; line-height: 1 }
+  .ph-facts :global(.fact span) { font-size: 13.5px; line-height: 1.4; color: rgba(255,255,255,.85) }
+  .ph-wm .ph-frame { padding-top: clamp(110px, 20vw, 300px) }
+  @media (max-width: 900px) {
+    .ph-body.has-facts { grid-template-columns: 1fr }
+    .ph-facts { justify-content: flex-start }
+    .ph-frame, .ph-l .ph-frame, .ph-m .ph-frame { min-height: 0; padding-top: 42vh }
+    .ph-m .ph-frame { padding-top: 26vh }
+    .ph-wm .ph-frame { padding-top: 46vh }
+  }
+  @media (max-width: 640px) {
+    .ph-frame, .ph-l .ph-frame { padding-top: 30vh }
+    .ph-m .ph-frame { padding-top: 18vh }
+    .ph-wm .ph-frame { padding-top: 34vh }
+    .ph-mark { font-size: 19.5vw; top: 22px; letter-spacing: -0.06em }
+    .ph-shade { background: linear-gradient(180deg, rgba(20,38,28,.35) 0%, rgba(20,38,28,0) 22%, rgba(20,38,28,.55) 45%, rgba(20,38,28,.88) 100%) }
+    .ph-body { padding-block: 20px 20px; gap: 18px }
+    .ph-copy { gap: 14px }
+    .ph-copy :global(h1) { font-size: clamp(31px, 9vw, 38px) }
+    .ph-copy :global(.lede) { font-size: 15.5px; line-height: 1.5 }
+    .ph-copy :global(.actions) { gap: 8px; margin-top: 4px }
+    .ph-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px }
+    .ph-facts :global(.fact) { width: auto; padding: 12px 14px; border-radius: 16px; gap: 4px }
+    .ph-facts :global(.fact b) { font-size: 22px }
+    .ph-facts :global(.fact span) { font-size: 12px; line-height: 1.35 }
+  }
+</style>

@@ -1,14 +1,16 @@
 ---
 import Site from '../layouts/Site.astro';
 import Seal from '../components/Seal.astro';
+import Foto from '../components/Foto.astro';
+import PhotoHero from '../components/PhotoHero.astro';
 import Cta from '../components/Cta.astro';
 import NewsletterForm from '../components/NewsletterForm.astro';
 import { SITE } from '../lib/site';
 
 const entries = [
-  { id: 'hersteller', href: '/hersteller/', kicker: 'Batteriehersteller, OEMs, Verbauer', title: 'Ich stelle Batterien her', text: 'Zeigen Sie mit dem Siegel, dass Ihre Batterien recyclinggerecht dokumentiert und gebaut sind, und holen Sie Ihr Material zurück.' },
-  { id: 'recycler', href: '/recycler/', kicker: 'Recycler und Vorbehandler', title: 'Ich recycle Batterien', text: 'Erhalten Sie die Zelldaten, die im Batteriepass fehlen: pro Charge, direkt an Ihre Anlage.' },
-  { id: 'endkunde', href: '/akku-check/', kicker: 'Verbraucherinnen und Verbraucher', title: 'Ich kaufe Produkte mit Akku', text: 'Finden Sie heraus, woran Sie einen Akku erkennen, der am Ende seines Lebens wieder zu Rohstoff wird.' },
+  { id: 'hersteller', img: 'karte-modul', href: '/hersteller/', kicker: 'Batteriehersteller, OEMs, Verbauer', title: 'Ich stelle Batterien her', text: 'Zeigen Sie mit dem Siegel, dass Ihre Batterien recyclinggerecht dokumentiert und gebaut sind, und holen Sie Ihr Material zurück.' },
+  { id: 'recycler', img: 'karte-scan', href: '/recycler/', kicker: 'Recycler und Vorbehandler', title: 'Ich recycle Batterien', text: 'Erhalten Sie die Zelldaten, die im Batteriepass fehlen: pro Charge, direkt an Ihre Anlage.' },
+  { id: 'endkunde', img: 'hero-akku-check', href: '/akku-check/', kicker: 'Verbraucherinnen und Verbraucher', title: 'Ich kaufe Produkte mit Akku', text: 'Finden Sie heraus, woran Sie einen Akku erkennen, der am Ende seines Lebens wieder zu Rohstoff wird.' },
 ];
 
 const steps = [
@@ -16,6 +18,13 @@ const steps = [
   { n: '02', t: 'Batterie trägt das Siegel', d: 'Das Siegel mit QR-Code zeigt die Stufe und verknüpft jede Batterie mit ihrem Datensatz.' },
   { n: '03', t: 'Recycler scannt im Wareneingang', d: 'Die Daten gehen verschlüsselt direkt an die Anlage, nur für die angelieferte Charge.' },
   { n: '04', t: 'Rezyklat fließt zurück', d: 'Zurückgewonnenes Material kann gezielt an Hersteller im Netzwerk zurückgehen.' },
+];
+
+const stats = [
+  { n: '18.02.2027', l: 'Batteriepass', d: 'Pflicht für E-Auto-, Industrie- (über 2 kWh) und LMT-Batterien.' },
+  { n: '16 %', l: 'Kobalt aus Recycling', d: 'Mindestanteil in neuen Industrie-, E-Auto- und SLI-Batterien ab 2031. Lithium und Nickel je 6 %.' },
+  { n: '80 %', l: 'Lithium-Rückgewinnung', d: 'Zielquote für Recycler bis Ende 2031, vorher 50 % bis Ende 2027.' },
+  { n: '2036', l: 'Quoten steigen', d: '26 % Kobalt, 12 % Lithium und 15 % Nickel aus Recycling.' },
 ];
 
 const timeline = [
@@ -26,38 +35,43 @@ const timeline = [
 ];
 ---
 <Site title={SITE.name} description={SITE.description}>
-  <!-- Hero -->
-  <section class="hero">
-    <div class="wrap hero-grid">
-      <div class="hero-copy">
-        <p class="eyebrow">Built for Recycling</p>
-        <h1>Jede Batterie kennt ihren <span class="mark">Weg zurück.</span></h1>
-        <p class="lede">NEXLOOP verbindet Batteriehersteller und Recycler. Hersteller belegen mit unserem Siegel, dass ihre Batterien recyclinggerecht dokumentiert sind. Recycler bekommen die Zelldaten, die sie für hohe Ausbeuten brauchen.</p>
-        <div class="actions">
-          <Cta href="#einstieg" id="home-hero-einstieg" pos="hero">Lösung für mich finden</Cta>
-          <Cta href="/siegel/" id="home-hero-siegel" pos="hero" variant="ghost" arrow={false}>Das Siegel ansehen</Cta>
-        </div>
-      </div>
-      <div class="hero-visual" aria-hidden="true">
-        <div class="disc"></div>
-        <div class="seal-main"><Seal level={3} size={340} /></div>
-        <div class="seal-a"><Seal level={1} size={120} /></div>
-        <div class="seal-b"><Seal level={2} size={150} /></div>
-        <span class="data-pill tag">LFP · Binder PVDF · Charge 2027-04812</span>
+  <PhotoHero image="hero-start" alt="" wordmark size="xl">
+    <h1>Jede Batterie kennt ihren Weg zurück.</h1>
+    <p class="lede">Das Siegel für recyclinggerechte Batterien. NEXLOOP verbindet Batteriehersteller und Recycler über die Zelldaten, die im Batteriepass fehlen.</p>
+    <div class="actions">
+      <Cta href="#einstieg" id="home-hero-einstieg" pos="hero">Lösung für mich finden</Cta>
+      <Cta href="/siegel/" id="home-hero-siegel" pos="hero" variant="ghost" arrow={false}>Das Siegel ansehen</Cta>
+    </div>
+    <Fragment slot="facts">
+      <div class="fact"><b>18.02.2027</b><span>Batteriepass wird in der EU Pflicht.</span></div>
+      <div class="fact"><b>16 %</b><span>Kobalt aus Recycling in neuen Batterien ab 2031.</span></div>
+    </Fragment>
+  </PhotoHero>
+
+  <!-- Intro -->
+  <section class="section">
+    <div class="wrap intro">
+      <p class="eyebrow">Was NEXLOOP macht</p>
+      <div class="intro-copy">
+        <p class="statement wide">Hersteller belegen mit unserem Siegel, dass ihre Batterien recyclinggerecht dokumentiert sind. <span class="soft">Recycler bekommen pro Charge die Zelldaten, die sie für hohe Ausbeuten brauchen. Vertraulich, herstellerunabhängig, nur für das, was wirklich angeliefert wird.</span></p>
+        <div class="actions"><Cta href="/siegel/" id="home-intro-siegel" pos="intro" variant="dark" size="md">So funktioniert das Siegel</Cta></div>
       </div>
     </div>
   </section>
 
   <!-- Einstieg je Zielgruppe -->
-  <section id="einstieg" class="section-tight">
+  <section id="einstieg" class="section-tight entry-sec">
     <div class="wrap">
       <div class="grid g3">
         {entries.map((e) => (
-          <a class="card card-link entry" href={e.href} data-cta={`home-einstieg-${e.id}`} data-cta-pos="einstieg">
-            <span class="eyebrow">{e.kicker}</span>
-            <h2 class="h3">{e.title}</h2>
-            <p>{e.text}</p>
-            <span class="go" aria-hidden="true">→</span>
+          <a class="pcard stack entry" href={e.href} data-cta={`home-einstieg-${e.id}`} data-cta-pos="einstieg">
+            <Foto name={e.img} />
+            <div class="pcard-body">
+              <span class="eyebrow">{e.kicker}</span>
+              <h2 class="h3">{e.title}</h2>
+              <p>{e.text}</p>
+              <span class="go" aria-hidden="true">→</span>
+            </div>
           </a>
         ))}
       </div>
@@ -66,24 +80,24 @@ const timeline = [
 
   <!-- Problem -->
   <section class="section bg-mist">
-    <div class="wrap problem">
+    <div class="wrap">
       <div class="section-head">
         <p class="eyebrow">Das Problem</p>
-        <h2>Der Batteriepass sagt, was drin ist. Nicht, wie es wieder herauskommt.</h2>
+        <h2>Der Batteriepass sagt, was drin ist. <span class="soft">Nicht, wie es wieder herauskommt.</span></h2>
       </div>
       <div class="grid g3">
         <div class="card">
-          <span class="num">Recycler</span>
+          <span class="num">01 · Recycler</span>
           <h3>Blind im Wareneingang</h3>
           <p>„LFP“ auf dem Etikett reicht nicht. Ohne Angaben zu Binder, Dotierung und Zellaufbau wird nach Erfahrung sortiert, und wertvolles Material geht verloren.</p>
         </div>
         <div class="card">
-          <span class="num">Hersteller</span>
+          <span class="num">02 · Hersteller</span>
           <h3>Rezyklat wird knapp</h3>
           <p>Ab 2031 müssen neue Batterien Mindestanteile an recyceltem Kobalt, Lithium und Nickel enthalten. Wer sein Material nicht zurückbekommt, kauft es teuer am Markt.</p>
         </div>
         <div class="card">
-          <span class="num">Beide</span>
+          <span class="num">03 · Beide</span>
           <h3>Keine gemeinsame Sprache</h3>
           <p>Hersteller und Recycler tauschen kaum Daten aus, weil Rezepturen vertraulich sind. Es fehlt ein neutraler, sicherer Weg dazwischen.</p>
         </div>
@@ -96,15 +110,15 @@ const timeline = [
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow">So funktioniert NEXLOOP</p>
-        <h2>Ein Kreislauf aus Daten und Material.</h2>
-        <p class="lede">Hersteller geben genau die Daten frei, die Recycler brauchen. Nicht mehr, und nur für die Batterien, die tatsächlich angeliefert werden.</p>
+        <h2>Ein Kreislauf aus Daten und Material. <span class="soft">Hersteller geben genau die Daten frei, die Recycler brauchen.</span></h2>
       </div>
-      <ol class="steps">
-        {steps.map((s) => (
-          <li>
-            <span class="step-n mono">{s.n}</span>
+      <ol class="rows">
+        {steps.map((s, i) => (
+          <li class:list={{ hl: i === 2 }}>
+            <span class="n-circle">{s.n}</span>
             <h3>{s.t}</h3>
             <p>{s.d}</p>
+            {i === 2 && <Foto name="karte-scan" class="row-img" />}
           </li>
         ))}
       </ol>
@@ -114,9 +128,9 @@ const timeline = [
   <!-- Siegelstufen -->
   <section class="section bg-ink">
     <div class="wrap">
-      <div class="section-head">
+      <div class="section-head split">
         <p class="eyebrow">Das Siegel</p>
-        <h2>Vier Stufen. Ein klares Versprechen.</h2>
+        <h2>Vier Stufen. <span class="soft">Ein klares Versprechen.</span></h2>
         <p class="lede">Vom Bereitstellen der Recyclingdaten bis zur Batterie, die von Anfang an für das Recycling konstruiert ist.</p>
       </div>
       <div class="grid g4 seals">
@@ -125,7 +139,7 @@ const timeline = [
         <div class="seal-card"><Seal level={3} size={150} /><h3>Built for Recycling</h3><p class="small">Die Batterie ist so gebaut, dass sie sich sicher zerlegen und sortenrein trennen lässt.</p></div>
         <div class="seal-card"><Seal level="R" size={150} /><h3>Retrofit</h3><p class="small">Für Batterien, die schon im Markt sind: Daten werden nachträglich ergänzt.</p></div>
       </div>
-      <div class="actions" style="margin-top:40px">
+      <div class="actions" style="margin-top:44px">
         <Cta href="/siegel/" id="home-siegel-mehr" pos="siegel">Alle Kriterien ansehen</Cta>
       </div>
     </div>
@@ -136,47 +150,61 @@ const timeline = [
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow">EU-Batterieverordnung 2023/1542</p>
-        <h2>Die Fristen stehen fest.</h2>
+        <h2>Die Fristen stehen fest. <span class="soft">Wer jetzt Daten und Rücklauf aufbaut, erfüllt sie ohne Zukauf.</span></h2>
       </div>
-      <ol class="timeline">
-        {timeline.map((t) => (
-          <li>
-            <span class="t-date mono">{t.date}</span>
-            <h3>{t.title}</h3>
-            <p>{t.text}</p>
-          </li>
+      <div class="stats">
+        {stats.map((s, i) => (
+          <div class:list={['stat', { 'stat-img': i === 1 }]}>
+            {i === 1 && <Foto name="karte-zelle" class="stat-foto" />}
+            <div class="stat-txt">
+              <span class="stat-n">{s.n}</span>
+              <span class="stat-l">{s.l}</span>
+              <p>{s.d}</p>
+            </div>
+          </div>
         ))}
-      </ol>
-      <p class="small" style="margin-top:28px">Quelle: Verordnung (EU) 2023/1542 über Batterien und Altbatterien, Art. 8 und Art. 77.</p>
+      </div>
+      <p class="src" style="margin-top:20px">Quelle: Verordnung (EU) 2023/1542 über Batterien und Altbatterien, Art. 8, Art. 77 und Anhang XII.</p>
     </div>
   </section>
 
   <!-- Zielgruppen -->
   <section class="section bg-mist">
-    <div class="wrap grid g2">
-      <div class="card audience">
-        <div class="ill"><img src="/img/hersteller.webp" alt="" width="900" height="864" loading="lazy"></div>
-        <p class="eyebrow">Für Hersteller</p>
-        <h3>Siegel tragen. Material zurückholen.</h3>
-        <p>Machen Sie Recyclingfähigkeit sichtbar und sichern Sie sich den Zugriff auf Ihr eigenes Rezyklat.</p>
-        <div class="actions"><Cta href="/hersteller/" id="home-zielgruppe-hersteller" pos="zielgruppe" variant="dark">Für Hersteller</Cta></div>
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Zwei Seiten, ein Kreislauf</p>
+        <h2>Hersteller tragen das Siegel. <span class="soft">Recycler nutzen die Daten.</span></h2>
       </div>
-      <div class="card audience">
-        <div class="ill"><img src="/img/recycler.webp" alt="" width="900" height="783" loading="lazy"></div>
-        <p class="eyebrow">Für Recycler</p>
-        <h3>Wissen, was in der Charge steckt.</h3>
-        <p>Zelldaten pro Charge, verschlüsselt direkt an Ihre Anlage, herstellerunabhängig.</p>
-        <div class="actions"><Cta href="/recycler/" id="home-zielgruppe-recycler" pos="zielgruppe" variant="dark">Für Recycler</Cta></div>
+      <div class="grid g2">
+        <div class="pcard stack audience">
+          <Foto name="hero-hersteller" />
+          <div class="pcard-body">
+            <p class="eyebrow">Für Hersteller</p>
+            <h3>Siegel tragen. Material zurückholen.</h3>
+            <p>Machen Sie Recyclingfähigkeit sichtbar und sichern Sie sich den Zugriff auf Ihr eigenes Rezyklat.</p>
+            <div class="actions"><Cta href="/hersteller/" id="home-zielgruppe-hersteller" pos="zielgruppe" variant="dark" size="md">Für Hersteller</Cta></div>
+          </div>
+        </div>
+        <div class="pcard stack audience">
+          <Foto name="hero-recycler" />
+          <div class="pcard-body">
+            <p class="eyebrow">Für Recycler</p>
+            <h3>Wissen, was in der Charge steckt.</h3>
+            <p>Zelldaten pro Charge, verschlüsselt direkt an Ihre Anlage, herstellerunabhängig.</p>
+            <div class="actions"><Cta href="/recycler/" id="home-zielgruppe-recycler" pos="zielgruppe" variant="dark" size="md">Für Recycler</Cta></div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- Newsletter -->
-  <section class="section-tight bg-lime">
+  <section class="section bg-lime">
     <div class="wrap nl-band">
       <div>
+        <p class="eyebrow">Start 2027</p>
         <h2>Bleiben Sie informiert.</h2>
-        <p>Wir melden uns, wenn NEXLOOP startet.</p>
+        <p class="nl-sub">Wir melden uns, wenn NEXLOOP startet.</p>
       </div>
       <NewsletterForm source="home-band" />
     </div>
@@ -184,45 +212,53 @@ const timeline = [
 </Site>
 
 <style>
-  .hero { padding-block: clamp(48px, 7vw, 96px) clamp(40px, 5vw, 64px); overflow: hidden }
-  .hero-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(32px, 5vw, 64px); align-items: center }
-  .hero-copy { display: grid; gap: 24px }
-  .hero-visual { position: relative; aspect-ratio: 1; max-width: 520px; width: 100%; justify-self: center }
-  .disc { position: absolute; inset: 6%; border-radius: 50%; background: var(--lime) }
-  .seal-main { position: absolute; inset: 17% 17% 17% 17%; display: grid; place-items: center; filter: drop-shadow(0 18px 30px rgba(20,38,28,.18)) }
-  .seal-main :global(svg) { width: 100%; height: auto }
-  .seal-a { position: absolute; left: 0; bottom: 8%; transform: rotate(-10deg) }
-  .seal-b { position: absolute; right: -2%; top: 2%; transform: rotate(8deg) }
-  .tag { position: absolute; left: 8%; top: 10%; box-shadow: var(--shadow) }
-  @media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr } .hero-visual { max-width: 380px } }
+  .intro { display: grid; grid-template-columns: minmax(200px, 1fr) 2.4fr; column-gap: clamp(32px, 5vw, 80px); align-items: start }
+  .intro .eyebrow { padding-top: .9em }
+  .intro-copy { display: grid; gap: 32px }
+  @media (max-width: 900px) { .intro { grid-template-columns: 1fr; row-gap: 20px } .intro .eyebrow { padding-top: 0 } }
 
-  .entry { position: relative; padding-bottom: 56px }
-  .entry .h3 { font-size: clamp(22px, 2vw, 26px); font-weight: 800; letter-spacing: -0.02em }
-  .entry .go { position: absolute; right: 24px; bottom: 20px; width: 40px; height: 40px; border-radius: 50%; background: var(--lime); display: grid; place-items: center; font-weight: 800 }
+  .entry-sec { padding-top: 0 }
+  .entry { position: relative }
+  .entry .h3 { font-size: clamp(22px, 2vw, 27px); font-weight: 600; letter-spacing: -0.025em }
+  .entry .pcard-body { padding-bottom: 64px }
+  @media (max-width: 640px) { .entry .pcard-body { padding-bottom: 58px } .entry :global(.foto) { aspect-ratio: 16 / 9 } .rows li { padding: 20px 0 } }
+  .entry .go { position: absolute; right: 22px; bottom: 22px; width: 42px; height: 42px; border-radius: 50%; background: var(--ink); color: var(--lime); display: grid; place-items: center; font-weight: 700; transition: transform .2s }
+  .entry:hover .go { transform: rotate(-45deg) }
 
-  .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border-top: 2px solid var(--ink) }
-  .steps li { padding: 24px 24px 8px 0; display: grid; gap: 10px; align-content: start; position: relative }
-  .steps li::before { content: ""; position: absolute; top: -8px; left: 0; width: 14px; height: 14px; border-radius: 50%; background: var(--lime); border: 2px solid var(--ink) }
-  .steps p { color: var(--muted) }
-  .step-n { color: var(--leaf); font-size: 13px }
-  @media (max-width: 900px) { .steps { grid-template-columns: 1fr 1fr; row-gap: 28px } }
-  @media (max-width: 560px) { .steps { grid-template-columns: 1fr } }
+  .rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line) }
+  .rows li { display: grid; grid-template-columns: minmax(200px, 1fr) 1.1fr 1.3fr; column-gap: clamp(32px, 5vw, 80px); align-items: start; padding: 28px 0; border-bottom: 1px solid var(--line) }
+  .rows h3 { font-size: clamp(19px, 1.7vw, 22px) }
+  .rows p { color: var(--muted) }
+  .rows li.hl { background: var(--mist); border-radius: 28px; border-bottom-color: transparent; padding: 28px; margin-inline: -28px; row-gap: 20px }
+  .rows :global(.row-img) { grid-column: 2 / 4; border-radius: 20px; aspect-ratio: 21 / 8 }
+  @media (max-width: 860px) {
+    .rows li { grid-template-columns: 56px 1fr; row-gap: 8px }
+    .rows li p { grid-column: 2 }
+    .rows :global(.row-img) { grid-column: 1 / -1; aspect-ratio: 16 / 9 }
+    .rows li.hl { margin-inline: -16px; padding: 22px 16px }
+  }
 
   .seals { align-items: start }
-  .seal-card { display: grid; gap: 12px; justify-items: start }
+  @media (max-width: 560px) { .seals { grid-template-columns: 1fr 1fr; gap: 8px } .seal-card { padding: 14px; gap: 8px } .seal-card h3 { font-size: 14px } .seal-card .small { font-size: 13px; line-height: 1.45 } }
+  .seal-card { display: grid; gap: 12px; justify-items: start; padding: 24px; border-radius: 24px; background: rgba(255,255,255,.05) }
 
-  .timeline { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px }
-  .timeline li { border: 1px solid var(--line); border-radius: var(--r-m); padding: 24px; display: grid; gap: 10px; align-content: start }
-  .timeline li:nth-child(3) { background: var(--ink); color: var(--white); border-color: var(--ink) }
-  .timeline li:nth-child(3) p { color: #B9C7BC }
-  .timeline p { color: var(--muted) }
-  .t-date { font-size: 15px; background: var(--lime); color: var(--ink); justify-self: start; padding: 3px 10px; border-radius: 6px }
-  @media (max-width: 900px) { .timeline { grid-template-columns: 1fr 1fr } }
-  @media (max-width: 560px) { .timeline { grid-template-columns: 1fr } }
+  .stats { display: grid; grid-template-columns: 1fr 2fr 1fr; grid-template-rows: auto auto; gap: 12px }
+  .stat { background: var(--mist); border-radius: 24px; padding: 24px; display: grid }
+  .stat-txt { display: grid; gap: 10px; align-content: start }
+  .stat p { color: var(--muted); font-size: 15px }
+  .stat-img { grid-row: span 2; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; padding: 10px }
+  .stat-img .stat-txt { padding: 14px 14px 14px 0; align-content: end }
+  .stat-img :global(.stat-foto) { border-radius: 18px; height: 100%; min-height: 280px }
+  @media (max-width: 900px) { .stats { grid-template-columns: 1fr 1fr } .stat-img { grid-column: 1 / -1; grid-row: auto } }
+  @media (max-width: 560px) { .stats { grid-template-columns: 1fr } .stat-img { grid-template-columns: 1fr } .stat-img .stat-txt { padding: 6px 14px 14px } .stat-foto { min-height: 200px } }
 
-  .audience { gap: 14px }
-  .audience .ill { max-width: 280px; margin-bottom: 8px }
-  .nl-band { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: center }
+  .audience h3 { font-size: clamp(22px, 2vw, 28px); letter-spacing: -0.025em }
+  .audience :global(.foto) { aspect-ratio: 16 / 9 }
+  .audience .pcard-body { gap: 14px; padding: 18px 18px 22px }
+
+  .nl-band { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: end }
+  .nl-band > div { display: grid; gap: 14px }
+  .nl-band h2 { font-size: clamp(36px, 5vw, 64px); letter-spacing: -0.04em }
   .nl-band :global(.consent), .nl-band :global(.consent a) { color: var(--ink) }
   .nl-band :global(input) { border-color: var(--ink) }
   .nl-band :global(.btn-primary) { background: var(--ink); color: var(--white) }
