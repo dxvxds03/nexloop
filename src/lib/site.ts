@@ -27,6 +27,7 @@ export const SITEMAP_PAGES = [
   '/recycler/',
   '/recycler/preise/',
   '/verbraucher/',
+  '/recyclingfaehigkeit-pruefen/',
   '/blog/',
   '/kontakt/',
   '/impressum/',
