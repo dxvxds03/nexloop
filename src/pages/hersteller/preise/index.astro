@@ -1,8 +1,152 @@
 ---
-// Gerüst aus dem Fundament. Ausbau im Arbeitspaket: Hersteller-Seiten
+// Preise für Hersteller (Hypothese A3). Klick auf einen Tarif → plan_click, weiter zur Pilotanfrage mit vorgewähltem Tarif.
+// Preisanker: src/pages/hersteller/_tarife.ts (von David am 08.12.2026 festgelegt).
 import Site from '../../../layouts/Site.astro';
-import PagePending from '../../../components/PagePending.astro';
+import Seal from '../../../components/Seal.astro';
+import Cta from '../../../components/Cta.astro';
+import Variante from '../_Variante.astro';
+import { PLANS, eur } from '../_tarife';
+
+const compare: { label: string; has: Record<string, boolean | string> }[] = [
+  { label: 'Recyclingdaten je Batteriemodell', has: { 'stufe-1': true, 'stufe-2': true, 'stufe-3': true, retrofit: true } },
+  { label: 'Siegel mit QR-Code', has: { 'stufe-1': 'Level 1', 'stufe-2': 'Level 2', 'stufe-3': 'Level 3', retrofit: 'Retrofit' } },
+  { label: 'Verschlüsselte Übertragung an Recycler', has: { 'stufe-1': true, 'stufe-2': true, 'stufe-3': true, retrofit: true } },
+  { label: 'Vereinbarter Rücklaufweg', has: { 'stufe-2': true, 'stufe-3': true } },
+  { label: 'Zuordnung von Rezyklat', has: { 'stufe-2': true, 'stufe-3': true } },
+  { label: 'Nachweisunterlagen Rezyklatquote', has: { 'stufe-2': true, 'stufe-3': true } },
+  { label: 'Prüfung der Zerlegbarkeit', has: { 'stufe-3': true } },
+  { label: 'Zerlegeanleitung für Recycler', has: { 'stufe-3': true } },
+  { label: 'Für Batterien im Bestand', has: { retrofit: true } },
+];
+
+const faq = [
+  { q: 'Was heißt „je Batteriemodell“?', a: 'Abgerechnet wird je Modell oder Baureihe, nicht je produzierter Batterie. Ein Modell mit 10.000 oder 1 Million Einheiten kostet gleich viel.' },
+  { q: 'Warum ist Level 1 kostenlos?', a: 'Je mehr Batterien Recyclingdaten tragen, desto mehr nützt das Netzwerk allen. Level 1 ist deshalb zum Start kostenlos.' },
+  { q: 'Kann ich die Stufe wechseln?', a: 'Ja, jederzeit nach oben. Ein Wechsel nach unten ist zum Ende der Laufzeit möglich.' },
+  { q: 'Gibt es Konditionen für mehrere Modelle?', a: 'Ab mehreren Batteriemodellen sprechen wir individuelle Konditionen ab. Nennen Sie uns die Anzahl in der Pilotanfrage.' },
+];
 ---
-<Site title="Preise für Hersteller" segment="hersteller">
-  <PagePending title="Preise für Hersteller" paket="Hersteller-Seiten" />
+<Site
+  title="Preise für Hersteller"
+  description="Preise für das Siegel „Build for Recycling“: Level 1 kostenlos, Level 2 und 3 je Batteriemodell und Jahr, Retrofit einmalig für Bestandsbatterien."
+  segment="hersteller"
+  headerCta={{ href: '/hersteller/pilot/', label: 'Pilotplatz anfragen', id: 'hersteller-preise-header-pilot' }}
+>
+  <Variante slot="head" />
+  <section class="section-tight head">
+    <div class="wrap"><div class="section-head">
+      <p class="eyebrow">Preise für Hersteller</p>
+      <h1>Ein Siegel. Vier Stufen. <span class="mark">Klare Preise.</span></h1>
+      <p class="lede">Abgerechnet wird je Batteriemodell, nicht je Batterie. Alle Preise netto zuzüglich Umsatzsteuer.</p>
+    </div></div>
+  </section>
+
+  <section class="section-tight" data-track-view="pricing_view" data-props='{"bereich":"hersteller-preise"}'>
+    <div class="wrap tiers">
+      {PLANS.map((p) => (
+        <article class:list={['tier', { featured: p.featured }]}>
+          {p.featured && <span class="badge mono">Empfohlen</span>}
+          <Seal level={p.level} size={88} />
+          <h2 class="h3">{p.name}</h2>
+          <p class="tagline">{p.tagline}</p>
+          <p class="price">
+            <strong>{eur(p.price)}</strong>
+            <span class="small">{p.unit}</span>
+          </p>
+          <a class:list={['btn', p.featured ? 'btn-primary' : 'btn-dark']} href={`/hersteller/pilot/?plan=${p.id}`} data-plan={p.id} data-props='{"quelle":"hersteller-preise"}'>
+            {p.price === 0 ? 'Kostenlos starten' : 'Diese Stufe anfragen'}
+          </a>
+          <ul class="feat">{p.features.map((f) => <li>{f}</li>)}</ul>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="wrap">
+      <h2 class="h3 tbl-title">Leistungen im Vergleich</h2>
+      <div class="tbl-scroll">
+        <table class="cmp">
+          <thead>
+            <tr><th scope="col"><span class="sr-only">Leistung</span></th>{PLANS.map((p) => <th scope="col">{p.name}</th>)}</tr>
+          </thead>
+          <tbody>
+            {compare.map((row) => (
+              <tr>
+                <th scope="row">{row.label}</th>
+                {PLANS.map((p) => {
+                  const v = row.has[p.id];
+                  return <td>{v === true ? <span class="yes" aria-label="enthalten">●</span> : v ? <span class="mono">{v}</span> : <span class="no" aria-label="nicht enthalten">–</span>}</td>;
+                })}
+              </tr>
+            ))}
+            <tr class="sum">
+              <th scope="row">Preis</th>
+              {PLANS.map((p) => <td><strong>{eur(p.price)}</strong></td>)}
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-mist">
+    <div class="wrap faq-wrap">
+      <div class="section-head">
+        <p class="eyebrow">Fragen zu den Preisen</p>
+        <h2>Gut zu wissen.</h2>
+        <div class="actions">
+          <Cta href="/hersteller/pilot/" id="hersteller-preise-faq-pilot" pos="faq" variant="dark">Individuelles Angebot anfragen</Cta>
+        </div>
+      </div>
+      <div class="faq">
+        {faq.map((f, i) => (
+          <details>
+            <summary data-event="faq_open" data-props={JSON.stringify({ frage: `hersteller-preise-${i + 1}` })}>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
 </Site>
+
+<style>
+  .head { padding-bottom: 0 }
+  .head .section-head { margin-bottom: 0 }
+  .tiers { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; align-items: stretch }
+  .tier { position: relative; border: 1px solid var(--line); border-radius: var(--r-m); padding: 28px 24px; display: flex; flex-direction: column; gap: 14px; background: var(--white) }
+  .tier.featured { border: 2px solid var(--ink); box-shadow: var(--shadow) }
+  .badge { position: absolute; top: -13px; left: 24px; background: var(--lime); color: var(--ink); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px }
+  .tier h2, .tbl-title { font-size: clamp(22px, 2vw, 26px); font-weight: 800 }
+  .tagline { color: var(--muted); min-height: 3.2em }
+  .price { display: grid; gap: 2px; border-top: 1px solid var(--line); padding-top: 14px }
+  .price strong { font-size: clamp(30px, 3vw, 38px); font-weight: 800; letter-spacing: -0.03em; color: var(--leaf); line-height: 1.1 }
+  .tier .btn { width: 100% }
+  .feat { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 15px }
+  .feat li { padding-left: 24px; position: relative }
+  .feat li::before { content: ""; position: absolute; left: 0; top: 7px; width: 12px; height: 12px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 0 1.5px var(--ink) }
+  @media (max-width: 1080px) { .tiers { grid-template-columns: 1fr 1fr; row-gap: 28px } }
+  @media (max-width: 600px) { .tiers { grid-template-columns: 1fr } .tagline { min-height: 0 } }
+
+  .tbl-title { margin-bottom: 16px }
+  .tbl-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--r-m) }
+  .cmp { width: 100%; border-collapse: collapse; min-width: 720px; font-size: 15px }
+  .cmp th, .cmp td { padding: 14px 16px; border-bottom: 1px solid var(--line); text-align: center }
+  .cmp th[scope=row] { text-align: left; font-weight: 600 }
+  .cmp thead th { font-weight: 800; background: var(--mist) }
+  .cmp tr:last-child th, .cmp tr:last-child td { border-bottom: 0 }
+  .yes { color: var(--leaf); font-size: 18px }
+  .no { color: var(--line-strong) }
+  .sum td strong { color: var(--leaf) }
+
+  .faq-wrap { display: grid; grid-template-columns: 1fr 1.6fr; gap: clamp(24px, 5vw, 64px); align-items: start }
+  .faq { border-top: 1.5px solid var(--ink) }
+  .faq details { border-bottom: 1px solid var(--line-strong) }
+  .faq summary { cursor: pointer; list-style: none; font-weight: 700; font-size: 18px; padding: 20px 40px 20px 0; position: relative }
+  .faq summary::-webkit-details-marker { display: none }
+  .faq summary::after { content: "+"; position: absolute; right: 4px; top: 14px; width: 30px; height: 30px; border-radius: 50%; background: var(--white); display: grid; place-items: center; font-weight: 800 }
+  .faq details[open] summary::after { content: "–"; background: var(--lime) }
+  .faq details p { color: var(--muted); padding-bottom: 20px; max-width: 64ch }
+  @media (max-width: 860px) { .faq-wrap { grid-template-columns: 1fr } }
+</style>

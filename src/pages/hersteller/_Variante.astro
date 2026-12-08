@@ -1,0 +1,12 @@
+---
+// Folgeseiten des Hersteller-Trichters (/preise, /pilot) zeigen keine Variante, sollen aber die
+// T1-Variante aus der URL (?v=t1-…) in plan_click und lead_submit mitschicken.
+// Anders als <Site experiment="t1"> wird hier NICHT neu zugeteilt: Wer direkt kommt, bleibt ohne Variante,
+// damit die Zuordnung zur Hero-Variante sauber bleibt.
+---
+<script is:inline>
+  (function () {
+    var v = new URLSearchParams(location.search).get('v');
+    if (v === 't1-a' || v === 't1-b' || v === 't1-c') window.__nxv = v;
+  })();
+</script>

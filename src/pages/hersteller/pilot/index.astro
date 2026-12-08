@@ -1,8 +1,237 @@
 ---
-// Gerüst aus dem Fundament. Ausbau im Arbeitspaket: Hersteller-Seiten
+// Pilotanfrage Hersteller (Hypothesen A1, A2, A3). Landet in D1 (form=pilot-hersteller), Ende auf /danke/.
+// lead_submit trägt motive, plan, wtp_given und company_type als Eigenschaften (Messplan).
+// Van Westendorp: vier freiwillige Preisfragen nach Kursvorgabe (Validation Workshop 03).
 import Site from '../../../layouts/Site.astro';
-import PagePending from '../../../components/PagePending.astro';
+import Variante from '../_Variante.astro';
+import { PLANS, eur } from '../_tarife';
+
+const companyTypes = [
+  { v: 'oem-fahrzeug', l: 'Fahrzeughersteller (OEM)' },
+  { v: 'zell-batteriehersteller', l: 'Zell- oder Batteriehersteller' },
+  { v: 'verbauer', l: 'Verbauer: Batterien in eigenen Produkten (z. B. E-Bike, Werkzeug, Speicher)' },
+  { v: 'zulieferer', l: 'Zulieferer oder Dienstleister' },
+  { v: 'sonstiges', l: 'Sonstiges' },
+];
+
+const roles = ['Geschäftsführung', 'Nachhaltigkeit / ESG', 'Einkauf / Rohstoffe', 'Entwicklung / Engineering', 'Qualität / Compliance', 'Vertrieb / Produktmanagement', 'Sonstiges'];
+
+// Motive (A2). Reihenfolge wird im Browser gemischt, damit keine Option durch ihre Position bevorzugt wird.
+const motives = [
+  { v: 'rezyklat', l: 'Eigenes Material zurückbekommen', d: 'Lithium, Nickel und Kobalt aus unseren Altbatterien sichern' },
+  { v: 'kosten', l: 'Rohstoffkosten senken', d: 'Weniger teures Rezyklat oder Primärmaterial zukaufen' },
+  { v: 'regulierung', l: 'Pflichten erfüllen', d: 'Rezyklatquote 2031 und Batteriepass sicher vorbereiten' },
+  { v: 'nachhaltigkeit', l: 'Nachhaltigkeit belegen', d: 'Recyclingfähigkeit für Kunden, Handel und Berichte nachweisbar machen' },
+  { v: 'kundenwunsch', l: 'Kunden oder Handel fordern es', d: 'Anfragen aus Ausschreibungen, Einkauf oder Handel' },
+];
+
+const models = ['1', '2 bis 5', '6 bis 20', 'mehr als 20'];
+
+const wtp = [
+  { k: 'wtp_zu_billig', q: 'Ab welchem Preis wäre es so günstig, dass Sie an der Qualität zweifeln würden?', s: 'zu günstig' },
+  { k: 'wtp_guenstig', q: 'Ab welchem Preis wäre es ein gutes Angebot, ein echtes Schnäppchen?', s: 'günstig' },
+  { k: 'wtp_teuer', q: 'Ab welchem Preis wird es teuer, Sie würden aber noch darüber nachdenken?', s: 'teuer' },
+  { k: 'wtp_zu_teuer', q: 'Ab welchem Preis wäre es so teuer, dass Sie es nicht mehr in Betracht ziehen?', s: 'zu teuer' },
+];
 ---
-<Site title="Pilotanfrage Hersteller" segment="hersteller" noindex>
-  <PagePending title="Pilotanfrage Hersteller" paket="Hersteller-Seiten" />
+<Site
+  title="Pilotplatz anfragen"
+  description="Pilotplatz für das Siegel „Build for Recycling“ anfragen: unverbindlich, für Batteriehersteller, OEMs und Verbauer."
+  segment="hersteller"
+  noindex
+  headerCta={{ href: '/hersteller/preise/', label: 'Preise ansehen', id: 'hersteller-pilot-header-preise' }}
+>
+  <Variante slot="head" />
+  <section class="section-tight">
+    <div class="wrap layout">
+      <aside class="intro">
+        <p class="eyebrow">Pilotprogramm 2027</p>
+        <h1>Pilotplatz <span class="mark">anfragen.</span></h1>
+        <p class="lede">Erproben Sie das Siegel mit einem ersten Batteriemodell. Die Anfrage ist unverbindlich und dauert etwa zwei Minuten.</p>
+        <ol class="next">
+          <li><strong>Anfrage senden</strong><span>Sie sagen uns, was Sie vorhaben und was Ihnen wichtig ist.</span></li>
+          <li><strong>Kurzes Gespräch</strong><span>Wenn Sie Rückfragen erlauben, melden wir uns für ein Gespräch von etwa 20 Minuten.</span></li>
+          <li><strong>Pilot planen</strong><span>Gemeinsam wählen wir ein Batteriemodell und die passende Stufe.</span></li>
+        </ol>
+        <p class="small">Keine Zahlungsdaten, keine Verpflichtung.</p>
+      </aside>
+
+      <form class="form card" data-form="pilot-hersteller" data-lead data-next="/danke/?von=hersteller"
+            data-track-fields="motive,plan,wtp_given,company_type" novalidate>
+        <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <input type="hidden" name="wtp_given" value="nein">
+
+        <h2 class="h3">Ihr Unternehmen</h2>
+        <label class="field"><span>Unternehmen *</span>
+          <input type="text" name="company" required autocomplete="organization" maxlength="120">
+        </label>
+        <label class="field"><span>Art des Unternehmens *</span>
+          <select name="company_type" required>
+            <option value="" selected disabled>Bitte wählen</option>
+            {companyTypes.map((c) => <option value={c.v}>{c.l}</option>)}
+          </select>
+        </label>
+        <div class="two">
+          <label class="field"><span>Ihr Name</span>
+            <input type="text" name="name" autocomplete="name" maxlength="120">
+          </label>
+          <label class="field"><span>Ihre Funktion *</span>
+            <select name="role" required>
+              <option value="" selected disabled>Bitte wählen</option>
+              {roles.map((r) => <option>{r}</option>)}
+            </select>
+          </label>
+        </div>
+        <label class="field"><span>Geschäftliche E-Mail *</span>
+          <input type="email" name="email" required autocomplete="email" maxlength="160" placeholder="name@unternehmen.de">
+        </label>
+
+        <h2 class="h3 sep">Ihr Vorhaben</h2>
+        <fieldset class="field">
+          <legend>Welche Stufe interessiert Sie? *</legend>
+          <div class="plans">
+            {PLANS.map((p) => (
+              <label class="choice"><input type="radio" name="plan" value={p.id} required data-name={p.name}>
+                <span><strong>{p.name}</strong><br><span class="small">{eur(p.price)} {p.unit}</span></span>
+              </label>
+            ))}
+            <label class="choice"><input type="radio" name="plan" value="unsicher" data-name="">
+              <span><strong>Noch unsicher</strong><br><span class="small">Wir beraten Sie im Gespräch</span></span>
+            </label>
+          </div>
+        </fieldset>
+        <label class="field"><span>Wie viele Batteriemodelle kämen in Frage?</span>
+          <select name="models">
+            <option value="" selected>Keine Angabe</option>
+            {models.map((m) => <option>{m}</option>)}
+          </select>
+        </label>
+        <fieldset class="field">
+          <legend>Was ist für Sie der wichtigste Grund? * <span class="hint">Bitte eine Antwort.</span></legend>
+          <div class="motives" data-shuffle>
+            {motives.map((m) => (
+              <label class="choice"><input type="radio" name="motive" value={m.v} required>
+                <span><strong>{m.l}</strong><br><span class="small">{m.d}</span></span>
+              </label>
+            ))}
+          </div>
+          <label class="choice other"><input type="radio" name="motive" value="sonstiges">
+            <span><strong>Anderer Grund</strong></span>
+          </label>
+          <label class="field other-text" hidden><span class="sr-only">Anderer Grund</span>
+            <input type="text" name="motive_other" maxlength="200" placeholder="Welcher?">
+          </label>
+        </fieldset>
+
+        <details class="wtp">
+          <summary data-event="wtp_open">
+            <span><strong>Optional: vier kurze Preisfragen</strong><br><span class="small">Hilft uns, faire Preise festzulegen. Etwa eine Minute.</span></span>
+          </summary>
+          <div class="wtp-body">
+            <p class="small">Denken Sie an <strong data-wtp-plan>die Stufe, die Sie oben gewählt haben</strong>, für <strong>ein Batteriemodell und ein Jahr</strong>. Geben Sie jeweils einen Betrag in Euro netto an.</p>
+            {wtp.map((w, i) => (
+              <label class="field"><span>{i + 1}. {w.q}</span>
+                <span class="eur"><input type="number" name={w.k} min="0" max="10000000" step="1" inputmode="numeric" data-wtp placeholder="z. B. 3000"><span class="mono">€</span></span>
+              </label>
+            ))}
+            <p class="form-error wtp-warn" role="status" hidden>Die Beträge sollten von Frage 1 bis 4 ansteigen. Bitte prüfen Sie Ihre Angaben.</p>
+          </div>
+        </details>
+
+        <label class="field"><span>Was müsste NEXLOOP für Sie leisten?</span>
+          <textarea name="message" maxlength="2000" rows="4" placeholder="Optional"></textarea>
+        </label>
+
+        <label class="choice consent-box"><input type="checkbox" name="contact_ok" value="ja">
+          <span>Sie dürfen mich für Rückfragen und ein kurzes Gespräch kontaktieren.</span>
+        </label>
+        <p class="consent">Wir verwenden Ihre Angaben nur zur Bearbeitung dieser Anfrage. Details in der <a href="/datenschutz/">Datenschutzerklärung</a>.</p>
+        <button class="btn btn-primary btn-lg" type="submit">Anfrage senden <span class="arr" aria-hidden="true">→</span></button>
+      </form>
+    </div>
+  </section>
 </Site>
+
+<script>
+  // Formular-Hilfen (kein Tracking): Tarif aus ?plan= vorwählen, Motive mischen, Van-Westendorp-Felder prüfen.
+  const form = document.querySelector<HTMLFormElement>('form[data-form="pilot-hersteller"]')!;
+
+  const plan = new URLSearchParams(location.search).get('plan');
+  const planInput = plan ? form.querySelector<HTMLInputElement>(`input[name=plan][value="${CSS.escape(plan)}"]`) : null;
+  if (planInput) planInput.checked = true;
+
+  const box = form.querySelector<HTMLElement>('[data-shuffle]')!;
+  const items = Array.from(box.children);
+  for (let i = items.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [items[i], items[j]] = [items[j], items[i]];
+  }
+  box.replaceChildren(...items);
+
+  const planLabel = form.querySelector<HTMLElement>('[data-wtp-plan]')!;
+  const updatePlan = () => {
+    const sel = form.querySelector<HTMLInputElement>('input[name=plan]:checked');
+    planLabel.textContent = sel?.dataset.name ? `die Stufe „${sel.dataset.name}“` : 'die Stufe, die Sie oben gewählt haben';
+  };
+  updatePlan();
+  form.addEventListener('change', (e) => {
+    const t = e.target as HTMLInputElement;
+    if (t.name === 'plan') updatePlan();
+    if (t.name === 'motive') {
+      const other = form.querySelector<HTMLElement>('.other-text')!;
+      other.hidden = t.value !== 'sonstiges';
+    }
+  });
+
+  const wtpInputs = Array.from(form.querySelectorAll<HTMLInputElement>('[data-wtp]'));
+  const given = form.querySelector<HTMLInputElement>('input[name=wtp_given]')!;
+  const warn = form.querySelector<HTMLElement>('.wtp-warn')!;
+  const checkWtp = () => {
+    const vals = wtpInputs.map((i) => (i.value === '' ? null : Number(i.value)));
+    const filled = vals.filter((v) => v !== null).length;
+    given.value = filled === 4 ? 'ja' : filled > 0 ? 'teilweise' : 'nein';
+    const nums = vals.filter((v): v is number => v !== null);
+    const ordered = nums.every((v, i) => i === 0 || v >= nums[i - 1]);
+    warn.hidden = ordered;
+  };
+  wtpInputs.forEach((i) => i.addEventListener('input', checkWtp));
+
+  // Browser-Validierung mit Hinweis statt stiller Sperre (Formular ist novalidate wegen eigener Fehlermeldung).
+  form.addEventListener('submit', () => form.classList.add('tried'), { capture: true });
+</script>
+
+<style>
+  .layout { display: grid; grid-template-columns: 1fr 1.35fr; gap: clamp(28px, 5vw, 72px); align-items: start }
+  .intro { position: sticky; top: 104px; display: grid; gap: 20px }
+  .next { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 16px; counter-reset: n }
+  .next li { counter-increment: n; display: grid; gap: 2px; padding-left: 52px; position: relative }
+  .next li::before { content: counter(n); position: absolute; left: 0; top: 0; width: 36px; height: 36px; border-radius: 50%; background: var(--lime); display: grid; place-items: center; font-weight: 800 }
+  .next span { color: var(--muted) }
+  @media (max-width: 900px) { .layout { grid-template-columns: 1fr } .intro { position: static } }
+
+  .form.card { gap: 18px }
+  .sep { margin-top: 12px; padding-top: 24px; border-top: 1px solid var(--line) }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px }
+  @media (max-width: 600px) { .two { grid-template-columns: 1fr } }
+  .plans { display: grid; grid-template-columns: 1fr 1fr; gap: 10px }
+  @media (max-width: 600px) { .plans { grid-template-columns: 1fr } }
+  .motives { display: grid; gap: 10px }
+  .choice strong { color: var(--ink) }
+  .choice .small { line-height: 1.4 }
+
+  .wtp { border: 1.5px dashed var(--line-strong); border-radius: var(--r-s); padding: 14px 16px }
+  .wtp[open] { border-style: solid; border-color: var(--ink); background: var(--mist) }
+  .wtp summary { cursor: pointer; list-style: none; padding-right: 36px; position: relative }
+  .wtp summary::-webkit-details-marker { display: none }
+  .wtp summary::after { content: "+"; position: absolute; right: 0; top: 4px; width: 28px; height: 28px; border-radius: 50%; background: var(--lime); display: grid; place-items: center; font-weight: 800 }
+  .wtp[open] summary::after { content: "–" }
+  .wtp-body { display: grid; gap: 16px; margin-top: 16px }
+  .wtp .field > span { font-weight: 600 }
+  .eur { display: flex; align-items: center; gap: 10px; max-width: 260px }
+  .eur input { background: var(--white) }
+
+  .other-text[hidden], .wtp-warn[hidden] { display: none }
+  .consent-box { border-style: solid }
+  .form :global(button[type=submit]) { justify-self: start }
+  .form.tried :invalid { border-color: #8A1C1C }
+</style>
