@@ -353,3 +353,10 @@ html { scroll-padding-top: 88px }
 
 /* Startseite: Header kommt erst beim Scrollen, der Hero füllt den ersten Bildschirm */
 html.hdr-auto .ph-xl .ph-frame { min-height: calc(100svh - 2 * var(--gutter)); max-height: none }
+
+/* Startseite: Loop zeichnet sich einmal beim Laden (wie auf app.nexloop.eu) */
+.ph-mark .loopline { stroke-dasharray: 560; stroke-dashoffset: 560; animation: nx-draw 1.7s cubic-bezier(.6,.1,.2,1) .25s forwards }
+.ph-mark .loopdot { transform-box: view-box; transform-origin: 189px 50px; transform: scale(0); animation: nx-pop .5s cubic-bezier(.3,1.6,.5,1) 1.8s forwards }
+@keyframes nx-draw { to { stroke-dashoffset: 0 } }
+@keyframes nx-pop { to { transform: scale(1) } }
+@media (prefers-reduced-motion: reduce) { .ph-mark .loopline { animation: none; stroke-dashoffset: 0 } .ph-mark .loopdot { animation: none; transform: none } }
