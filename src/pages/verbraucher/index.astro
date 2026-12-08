@@ -267,14 +267,14 @@ const chemien = [
   .wz-top { display: flex; justify-content: space-between; align-items: center }
   .wz-count { font-weight: 700; font-size: 14px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted) }
   .wz-back { background: none; border: 0; font: inherit; font-weight: 700; cursor: pointer; color: var(--ink); padding: 4px 0 }
-  .wz-bar { height: 6px; border-radius: 999px; background: var(--mist); overflow: hidden }
-  .wz-bar span { display: block; height: 100%; width: 33%; background: var(--lime); border-radius: 999px; transition: width .3s ease }
+  .wz-bar { height: 6px; border-radius: 999px; corner-shape: round; background: var(--mist); overflow: hidden }
+  .wz-bar span { display: block; height: 100%; width: 33%; background: var(--lime); border-radius: 999px; corner-shape: round; transition: width .3s ease }
   .wz-step { border: 0; margin: 0; padding: 0; display: grid; gap: 18px; animation: wz-in .3s ease }
   .wz-step[hidden] { display: none }
   .wz-step legend { font-size: clamp(22px, 2.4vw, 30px); font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; padding: 8px 0 18px }
   .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px }
   .tile { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 76px; padding: 18px 20px 18px 22px; border: 1.5px solid transparent; border-radius: 20px; background: var(--mist); cursor: pointer; font-weight: 650; font-size: 16.5px; line-height: 1.3; transition: background .2s, border-color .2s, transform .2s, box-shadow .2s }
-  .tile::after { content: ""; flex: none; width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--line-strong); background: var(--white); transition: all .2s }
+  .tile::after { content: ""; flex: none; width: 22px; height: 22px; border-radius: 50%; corner-shape: round; border: 2px solid var(--line-strong); background: var(--white); transition: all .2s }
   .tile:hover { border-color: var(--ink); transform: translateY(-2px); box-shadow: 0 10px 24px -14px rgba(20,38,28,.35) }
   .tile:has(input:checked)::after { border-color: var(--ink); background: var(--ink); box-shadow: inset 0 0 0 4px var(--lime) }
   .tile input { position: absolute; opacity: 0; pointer-events: none }
@@ -285,7 +285,7 @@ const chemien = [
   .res-k { margin: 0; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; font-size: 13px; color: var(--muted) }
   .result h3 { margin: 0; font-size: clamp(22px, 2.4vw, 30px) }
   .meter { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px }
-  .meter span { height: 12px; border-radius: 999px; background: var(--mist) }
+  .meter span { height: 12px; border-radius: 999px; corner-shape: round; background: var(--mist) }
   .meter[data-level="1"] span:nth-child(-n+1), .meter[data-level="2"] span:nth-child(-n+2), .meter[data-level="3"] span { background: var(--lime) }
   .res-list { margin: 0; padding-left: 20px; display: grid; gap: 10px }
   .result .actions { display: flex; gap: 10px; flex-wrap: wrap }
