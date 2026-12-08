@@ -18,7 +18,7 @@ const year = new Date().getFullYear();
       <div>
         <p class="eyebrow">Lösungen</p>
         <ul>
-          <li><a href="/hersteller/">Für Batteriehersteller</a></li>
+          <li><a href="/hersteller/">Für Hersteller</a></li>
           <li><a href="/recycler/">Für Recycler</a></li>
           <li><a href="/akku-check/">Für Verbraucher</a></li>
           <li><a href="/siegel/">Das Siegel</a></li>
@@ -54,7 +54,7 @@ const year = new Date().getFullYear();
   .nlbox { display: grid; gap: 10px; margin-top: 12px }
   .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px }
   .cols ul { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 10px }
-  .cols a { text-decoration: none; color: var(--white) }
+  .cols a { text-decoration: none; color: var(--white); white-space: nowrap; line-height: 1.35 }
   .cols a:hover { text-decoration: underline; text-decoration-color: var(--lime); text-underline-offset: 4px }
   .bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; border-top: 1px solid rgba(255,255,255,.12); margin-top: 56px; padding-block: 24px }
   @media (max-width: 860px) { .top { grid-template-columns: 1fr } .cols { grid-template-columns: repeat(2, 1fr) } }
