@@ -8,8 +8,8 @@ hypotheses: ["A1", "A4"]
 keywords:
   primary: "EU-Batterieverordnung"
   secondary: ["Batterieverordnung 2023/1542", "Batterieverordnung Fristen", "Batterieverordnung Pflichten Hersteller", "Batterieverordnung Zeitplan", "BattDG", "Batterieverordnung Sorgfaltspflichten 2027"]
-date: "2026-12-21"
-updated: "2026-12-21"
+date: "2026-12-08"
+updated: "2026-12-08"
 author: "Arthur Dittenbier"
 readingMinutes: 8
 image: "/bilder/fotos/lager-scan-1600.webp"

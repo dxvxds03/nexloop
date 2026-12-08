@@ -8,8 +8,8 @@ hypotheses: ["A1", "A4"]
 keywords:
   primary: "Design for Recycling Batterie"
   secondary: ["recyclinggerechte Konstruktion Batterie", "Batterie Demontage", "Cell-to-Pack Recycling", "austauschbare Akkus 2027", "Design for Disassembly Batterie", "Batterie recyclingfähig"]
-date: "2026-12-21"
-updated: "2026-12-21"
+date: "2026-12-08"
+updated: "2026-12-08"
 author: "David Schander"
 readingMinutes: 6
 image: "/bilder/fotos/fertigung-maschine-1600.webp"

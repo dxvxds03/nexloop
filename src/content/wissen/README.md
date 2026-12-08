@@ -26,7 +26,7 @@ Startartikel (sechs ab 08.12., vier SEO-Artikel ab 08.12. abends) für den Blog-
 | `segment` | ja | `hersteller`, `recycler`, `endkunde` oder `allgemein`; geht als Eigenschaft `segment` in die Events |
 | `hypotheses` | ja | IDs aus dem Messplan, nur für die Auswertung, wird nicht angezeigt |
 | `keywords.primary` / `keywords.secondary` | ja | Suchbegriffe; nicht als Meta-Keywords ausgeben, nur intern und im JSON-LD |
-| `date` / `updated` | ja | ISO-Datum. `date` ist der geplante Start des Tests (21.12.2026) |
+| `date` / `updated` | ja | ISO-Datum. `date` ist das echte Veröffentlichungsdatum (nie in der Zukunft) |
 | `author` | ja | ein Teammitglied, Schreibweise wie in `src/pages/impressum/_angaben.ts`; erscheint unter der H1 und im JSON-LD als `Person` |
 | `image` / `imageAlt` | nein | Artikelbild unter `public/`, z. B. `/img/wissen/<slug>.webp`, 16:9, mind. 1600 px breit; `imageAlt` ist Pflicht, sobald `image` gesetzt ist. Wird Titelbild, Kartenbild, `og:image` und JSON-LD-`image` |
 | `readingMinutes` | ja | Lesezeit, gerundet |

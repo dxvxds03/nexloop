@@ -8,8 +8,8 @@ hypotheses: ["C1", "C4"]
 keywords:
   primary: "E-Bike-Akku entsorgen"
   secondary: ["E-Bike-Akku recycling", "E-Bike-Akku recycelbar", "E-Bike-Akku Wertstoffhof", "E-Bike-Akku Händler Rücknahme", "Akku entsorgen kostenlos"]
-date: "2026-12-21"
-updated: "2026-12-21"
+date: "2026-12-08"
+updated: "2026-12-08"
 author: "Thierry-Lionel Tchokotheu Tchankam"
 readingMinutes: 5
 teaser: "Dein E-Bike-Akku gehört nicht in den Müll, sondern zum Händler oder auf den Wertstoffhof. Was danach mit ihm passiert und woran du einen recyclingfreundlichen Akku erkennen kannst."

@@ -8,8 +8,8 @@ hypotheses: ["A4", "A2"]
 keywords:
   primary: "Rezyklatanteil Batterien"
   secondary: ["Rezyklatquote Batterieverordnung", "Mindestrezyklatanteil 2031", "recycled content Batterie", "Batterieverordnung Artikel 8", "Rezyklat Lithium Kobalt Nickel"]
-date: "2026-12-21"
-updated: "2026-12-21"
+date: "2026-12-08"
+updated: "2026-12-08"
 author: "David Schander"
 readingMinutes: 7
 teaser: "Ab August 2031 schreibt die EU Mindestanteile an recyceltem Kobalt, Lithium und Nickel vor. Wer das Material dann sicher haben will, muss den Rückweg seiner Batterien heute organisieren."

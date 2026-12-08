@@ -8,8 +8,8 @@ hypotheses: ["B1", "C1"]
 keywords:
   primary: "Batterierecycling"
   secondary: ["Lithium-Ionen-Batterien Recycling", "Batterierecycling Verfahren", "Hydrometallurgie Batterie", "Pyrometallurgie Batterie", "direktes Recycling Batterie", "Akku Recycling wie funktioniert"]
-date: "2026-12-21"
-updated: "2026-12-21"
+date: "2026-12-08"
+updated: "2026-12-08"
 author: "Jarne van Doorn"
 readingMinutes: 7
 image: "/bilder/fotos/foerderband-arbeiter-1600.webp"

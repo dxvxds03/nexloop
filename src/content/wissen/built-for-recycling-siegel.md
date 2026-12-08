@@ -8,8 +8,8 @@ hypotheses: ["A1", "B1", "C2"]
 keywords:
   primary: "Recycling-Siegel Batterie"
   secondary: ["Built for Recycling", "Siegel recyclingfähige Batterie", "Batterie Recyclingfähigkeit", "Design for Recycling Batterie", "recyclinggerechte Batterie"]
-date: "2026-12-21"
-updated: "2026-12-21"
+date: "2026-12-08"
+updated: "2026-12-08"
 author: "David Schander"
 readingMinutes: 6
 teaser: "Ein Siegel in vier Stufen, das zeigt, ob eine Batterie fürs Recycling dokumentiert, in einen Rücklauf eingebunden oder sogar dafür gebaut ist."

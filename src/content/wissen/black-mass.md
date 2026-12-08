@@ -8,8 +8,8 @@ hypotheses: ["B1", "B2"]
 keywords:
   primary: "Black Mass"
   secondary: ["Schwarzmasse", "Black Mass Batterie", "Black Mass Preis", "Schwarzmasse Lithium", "Black Mass Recycling", "Black Mass Zusammensetzung"]
-date: "2026-12-21"
-updated: "2026-12-21"
+date: "2026-12-08"
+updated: "2026-12-08"
 author: "Yasin Güzel"
 readingMinutes: 6
 image: "/bilder/fotos/schrott-container-1600.webp"

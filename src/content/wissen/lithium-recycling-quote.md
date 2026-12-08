@@ -8,8 +8,8 @@ hypotheses: ["B1", "B2"]
 keywords:
   primary: "Lithium Recycling Quote"
   secondary: ["Lithium Rückgewinnung Batterieverordnung", "stoffliche Verwertung Lithium 80 Prozent", "Recyclingeffizienz Lithium-Ionen-Batterien", "Anhang XII Batterieverordnung", "Batterierecycling Quoten"]
-date: "2026-12-21"
-updated: "2026-12-21"
+date: "2026-12-08"
+updated: "2026-12-08"
 author: "Yasin Güzel"
 readingMinutes: 7
 teaser: "Ab Ende 2027 gilt die erste Lithium-Rückgewinnungsquote. Viele Anlagen in der EU gewinnen Lithium bisher nur im Pilotmaßstab zurück."
