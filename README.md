@@ -4,7 +4,7 @@ Smoke-Test-Website für NEXLOOP (fiktives Projekt). Neubau auf Branch `relaunch`
 
 - Astro (statisch, `dist/`) + Cloudflare Worker `nexloop` (`worker/index.ts`): liefert die Seite aus, `/api/lead` speichert Formulare in D1 `nexloop-leads` (EU).
 - Plausible nur im Produktions-Build (`NEXLOOP_ENV=production`), Vorschauen loggen Events in die Konsole.
-- `preview` ist der Live-Branch (nexloop.eu). Andere Branches: Vorschau unter `<branch>.nexloop.eu`, noindex.
+- `main` ist der Live-Branch (nexloop.eu). Branch-Vorschauen sind abgeschaltet, nur nexloop.eu und app.nexloop.eu.
 
 ```sh
 npm install

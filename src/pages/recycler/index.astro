@@ -4,23 +4,24 @@
 import Site from '../../layouts/Site.astro';
 import Cta from '../../components/Cta.astro';
 import PhotoHero from '../../components/PhotoHero.astro';
+import Foto from '../../components/Foto.astro';
 import Seal from '../../components/Seal.astro';
 import NewsletterForm from '../../components/NewsletterForm.astro';
 import { SITE } from '../../lib/site';
 
 const benefits = [
   {
-    id: 'ausbeute', kicker: 'Ausbeute', title: 'Chargen nach Chemie statt nach Gefühl',
+    id: 'ausbeute', img: 'schrott-greifer', kicker: 'Ausbeute', title: 'Chargen nach Chemie statt nach Gefühl',
     text: 'Wer weiß, ob NMC 622 oder NMC 811 angeliefert wird und welcher Binder die Aktivmasse hält, bildet sortenreine Chargen und fährt die Rückgewinnung passend.',
     more: ['Genaue Kathodenvariante statt „NMC“ oder „LFP“ auf dem Etikett', 'Binder und Elektrolyt für die richtige Vorbehandlung', 'Empfehlung, welche Batterien zusammen in eine Charge gehören'],
   },
   {
-    id: 'sicherheit', kicker: 'Sicherheit', title: 'Weniger Risiko in Annahme und Zerlegung',
+    id: 'sicherheit', img: 'lager-scan', kicker: 'Sicherheit', title: 'Weniger Risiko in Annahme und Zerlegung',
     text: 'Bauform, Verbindungstechnik und Sicherheitshinweise liegen vor, bevor jemand das Gehäuse öffnet. Abweichungen vom Lieferschein fallen bei der Annahme auf, nicht im Schredder.',
     more: ['Sicherheitshinweise je Batteriemodell beim Scan', 'Zerlegehinweise: Verschraubung, Verklebung, Reihenfolge', 'Abgleich mit der Deklaration direkt im Wareneingang'],
   },
   {
-    id: 'compliance', kicker: 'Quoten', title: 'Rückgewinnungsquoten belegen',
+    id: 'compliance', img: 'recyclinghof-luftbild', kicker: 'Quoten', title: 'Rückgewinnungsquoten belegen',
     text: 'Die EU-Batterieverordnung verlangt steigende Recyclingeffizienz und Rückgewinnungsquoten. Saubere Chargendaten sind die Grundlage für den Nachweis.',
     more: ['Dokumentation je Charge: was kam an, was wurde verarbeitet', 'Export für Ihre Berichte und Audits', 'Grundlage für die Zuordnung von Rezyklat an Hersteller'],
   },
@@ -63,7 +64,7 @@ const serviceLd = {
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(serviceLd)} />
 
   <!-- Hero (T2) -->
-  <PhotoHero image="hero-recycler">
+  <PhotoHero image="industriebatterien-pruefung" pos="60% 50%">
     <div data-only="t2-a" class="hero-text">
       <h1>Mehr Ausbeute <span class="mark">pro Charge.</span></h1>
       <p class="lede">NEXLOOP liefert Ihnen die Zelldaten der Hersteller für jede angelieferte Batterie: genaue Chemie, Binder und Aufbau. So bilden Sie sortenreine Chargen und holen mehr Material heraus.</p>
@@ -95,27 +96,18 @@ const serviceLd = {
       <div class="section-head">
         <p class="eyebrow">Das Problem</p>
         <h2>Jede Batterie kommt ohne Beipackzettel.</h2>
-        <p class="lede">In unseren Gesprächen mit Recyclern und Forschungseinrichtungen hörten wir immer wieder dieselben Lücken. Wer sie mit Erfahrung füllen muss, verliert Zeit, Material und Sicherheit.</p>
+        <p class="lede">Diese Lücken hörten wir in unseren Gesprächen mit Recyclern immer wieder.</p>
       </div>
-      <div class="grid g3">
-        <div class="card">
-          <span class="num">01</span>
-          <h3>„NMC“ ist keine Rezeptur</h3>
-          <p>Auf dem Etikett steht die Chemiefamilie, nicht die Variante. Ob 622 oder 811, welcher Binder, welche Dotierung: Das entscheidet über Vorbehandlung und Ausbeute.</p>
-        </div>
-        <div class="card">
-          <span class="num">02</span>
-          <h3>Aufbau und Klebstoffe unbekannt</h3>
-          <p>Wie Zellen und Module verbunden sind, zeigt sich oft erst beim Öffnen. Die Zerlegung läuft nach Erfahrung, BMS-Daten sind häufig verschlüsselt.</p>
-        </div>
-        <div class="card">
-          <span class="num">03</span>
-          <h3>Abweichungen fallen spät auf</h3>
-          <p>Material, das nicht zur Deklaration passt, darf je nach Genehmigung nicht verarbeitet werden. Wird es erst spät erkannt, kostet das Nacharbeit oder die ganze Lieferung.</p>
-        </div>
+      <div class="problem">
+        <Foto name="foerderband-arbeiter" class="problem-img" />
+        <ol class="prob-list">
+          <li><span class="n-circle">01</span><div><h3>„NMC“ ist keine Rezeptur</h3><p>Auf dem Etikett steht die Chemiefamilie, nicht die Variante. Ob 622 oder 811, welcher Binder, welche Dotierung: Das entscheidet über Vorbehandlung und Ausbeute.</p></div></li>
+          <li><span class="n-circle">02</span><div><h3>Aufbau und Klebstoffe unbekannt</h3><p>Wie Zellen und Module verbunden sind, zeigt sich oft erst beim Öffnen. Die Zerlegung läuft nach Erfahrung.</p></div></li>
+          <li><span class="n-circle">03</span><div><h3>Abweichungen fallen spät auf</h3><p>Material, das nicht zur Deklaration passt, fällt oft erst in der Anlage auf. Das kostet Nacharbeit oder die ganze Lieferung.</p></div></li>
+        </ol>
       </div>
       <div class="pass card">
-        <p><strong>Und der Batteriepass?</strong> Er wird ab dem 18. Februar 2027 Pflicht, aber nur für neu in Verkehr gebrachte E-Auto-, Industrie- und LV-Batterien. Die Batterien, die heute bei Ihnen ankommen, haben keinen. NEXLOOP schließt diese Lücke und liefert die Daten je Charge direkt an Ihre Anlage.</p>
+        <p><strong>Und der Batteriepass?</strong> Er gilt ab 18.02.2027 nur für neu in Verkehr gebrachte Batterien. Was heute bei Ihnen ankommt, hat keinen.</p>
         <p class="small">Quelle: Verordnung (EU) 2023/1542, Art. 77.</p>
       </div>
     </div>
@@ -133,6 +125,7 @@ const serviceLd = {
         {benefits.map((b) => (
           <details class="card benefit" id={`nutzen-${b.id}`}>
             <summary data-cta={`recycler-nutzen-${b.id}`} data-cta-pos="nutzen">
+              <Foto name={b.img} class="benefit-img" />
               <span class="eyebrow">{b.kicker}</span>
               <h3>{b.title}</h3>
               <p>{b.text}</p>
@@ -185,7 +178,7 @@ const serviceLd = {
           <div class="actions"><Cta href="/recycler/preise/#daten" id="recycler-angebot-daten" pos="angebot" variant="dark">Datenzugang vergleichen</Cta></div>
         </div>
         <div class="card offer offer-modul">
-          <div class="ill"><img src="/img/recycler.webp" alt="Illustration: Anlage mit verschlossener Datenbox" width="900" height="783" loading="lazy"></div>
+          <Foto name="platine-nah" class="offer-img" />
           <span class="eyebrow">Anlagenmodule</span>
           <h3>Daten direkt in die Steuerung</h3>
           <p>Wareneingangs-Station und Prozess-Schnittstelle für Ihre bestehende Anlage, herstellerunabhängig. Vor dem Kauf testen wir mit Ihrem Material.</p>
@@ -218,7 +211,7 @@ const serviceLd = {
       <div class="section-head" style="margin-bottom:0">
         <p class="eyebrow">Vertraulichkeit</p>
         <h2>Herstellerdaten bleiben geschützt.</h2>
-        <p class="lede">Hersteller teilen ihre Rezepturen nur, wenn sie sicher sein können, dass sie nicht in falsche Hände geraten. Deshalb ist NEXLOOP so gebaut:</p>
+        <p class="lede">Hersteller teilen Rezepturen nur, wenn sie sicher sind. Deshalb ist NEXLOOP so gebaut:</p>
       </div>
       <ul class="checks big">
         <li><strong>Nur für angelieferte Chargen.</strong> Daten werden erst freigegeben, wenn die Batterie bei Ihnen gescannt wurde.</li>
@@ -269,6 +262,17 @@ const serviceLd = {
 </Site>
 
 <style>
+  .problem { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: clamp(24px, 4vw, 56px); align-items: stretch; margin-bottom: 16px }
+  .problem :global(.problem-img) { border-radius: 28px; min-height: 380px; height: 100% }
+  .prob-list { list-style: none; margin: 0; padding: 0; display: grid; align-content: center }
+  .prob-list li { display: grid; grid-template-columns: 56px 1fr; gap: 16px; padding: 22px 0; border-bottom: 1px solid var(--line-strong) }
+  .prob-list li:first-child { border-top: 1px solid var(--line-strong) }
+  .prob-list h3 { margin-bottom: 6px }
+  .prob-list p { color: var(--muted) }
+  @media (max-width: 860px) { .problem { grid-template-columns: 1fr } .problem :global(.problem-img) { min-height: 0; aspect-ratio: 16 / 10 } }
+  .benefit :global(.benefit-img) { border-radius: 16px; aspect-ratio: 16 / 10; margin-bottom: 6px }
+  .offer :global(.offer-img) { border-radius: 16px; aspect-ratio: 16 / 9 }
+
   .scanfact dl { margin: 0; display: grid; gap: 6px }
   .scanfact dl div { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px solid rgba(255,255,255,.22); padding-bottom: 6px }
   .scanfact dt { font-size: 13px; color: rgba(255,255,255,.75) }

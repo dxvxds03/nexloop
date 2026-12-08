@@ -3,17 +3,14 @@ import Rechtsseite from './_Rechtsseite.astro';
 import { TEAM, ANSCHRIFT, MAIL, KURS } from './_angaben';
 import fs from 'node:fs';
 import path from 'node:path';
-import plaetze from '../../data/foto-plaetze.json';
 import fotos from '../../data/fotos.json';
-// Bildnachweise: nur Fotos, deren Bildplatz tatsächlich in public/bilder/fotos liegt.
-const dir = path.join(process.cwd(), 'public', 'bilder', 'fotos');
-const genutzt = new Set(plaetze.filter((p) => ['webp', 'jpg'].some((e) => fs.existsSync(path.join(dir, `${p.name}.${e}`)))).map((p) => p.foto));
-// dazu Titelbilder der Blogartikel (image: "/bilder/fotos/<foto>-1600.webp")
-const wissen = path.join(process.cwd(), 'src', 'content', 'wissen');
-for (const f of fs.readdirSync(wissen).filter((f) => f.endsWith('.md'))) {
-  const m = fs.readFileSync(path.join(wissen, f), 'utf8').match(/^image:\s*"\/bilder\/fotos\/([a-z0-9-]+?)(?:-\d+)?\.\w+"/m);
-  if (m) genutzt.add(m[1]);
-}
+// Bildnachweise: alle Fotos aus src/data/fotos.json, die im Quelltext (Seiten, Komponenten, Blogartikel) vorkommen.
+const quelltext: string[] = [];
+const lies = (d: string) => { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, e.name); if (e.isDirectory()) lies(p); else if (/\.(astro|md|ts)$/.test(e.name)) quelltext.push(fs.readFileSync(p, 'utf8')); } };
+lies(path.join(process.cwd(), 'src', 'pages'));
+lies(path.join(process.cwd(), 'src', 'content'));
+const alles = quelltext.join('\n');
+const genutzt = new Set(fotos.map((f) => f.datei).filter((d) => new RegExp(`['"/]${d}(-\\d+\\.webp)?['"]`).test(alles)));
 const nachweise = fotos.filter((f) => genutzt.has(f.datei));
 ---
 <Rechtsseite title="Impressum" eyebrow="Anbieterkennzeichnung" description="Impressum von nexloop.eu: Angaben nach § 5 DDG und § 18 Abs. 2 MStV zum studentischen Projekt NEXLOOP an der Universität Paderborn.">

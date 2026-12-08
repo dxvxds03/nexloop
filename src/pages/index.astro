@@ -8,9 +8,9 @@ import NewsletterForm from '../components/NewsletterForm.astro';
 import { SITE } from '../lib/site';
 
 const entries = [
-  { id: 'hersteller', img: 'karte-modul', href: '/hersteller/', kicker: 'Batteriehersteller, OEMs, Verbauer', title: 'Ich stelle Batterien her', text: 'Zeigen Sie mit dem Siegel, dass Ihre Batterien recyclinggerecht dokumentiert und gebaut sind, und holen Sie Ihr Material zurück.' },
-  { id: 'recycler', img: 'karte-scan', href: '/recycler/', kicker: 'Recycler und Vorbehandler', title: 'Ich recycle Batterien', text: 'Erhalten Sie die Zelldaten, die im Batteriepass fehlen: pro Charge, direkt an Ihre Anlage.' },
-  { id: 'endkunde', img: 'hero-akku-check', href: '/akku-check/', kicker: 'Verbraucherinnen und Verbraucher', title: 'Ich kaufe Produkte mit Akku', text: 'Finden Sie heraus, woran Sie einen Akku erkennen, der am Ende seines Lebens wieder zu Rohstoff wird.' },
+  { id: 'hersteller', img: 'fertigung-maschine', href: '/hersteller/', kicker: 'Batteriehersteller, OEMs, Verbauer', title: 'Ich stelle Batterien her', text: 'Zeigen Sie mit dem Siegel, dass Ihre Batterien recyclinggerecht dokumentiert und gebaut sind, und holen Sie Ihr Material zurück.' },
+  { id: 'recycler', img: 'lager-scan', href: '/recycler/', kicker: 'Recycler und Vorbehandler', title: 'Ich recycle Batterien', text: 'Erhalten Sie die Zelldaten, die im Batteriepass fehlen: pro Charge, direkt an Ihre Anlage.' },
+  { id: 'endkunde', img: 'e-auto-laden', href: '/akku-check/', kicker: 'Verbraucherinnen und Verbraucher', title: 'Ich kaufe Produkte mit Akku', text: 'Finden Sie heraus, woran Sie einen Akku erkennen, der am Ende seines Lebens wieder zu Rohstoff wird.' },
 ];
 
 const steps = [
@@ -35,7 +35,7 @@ const timeline = [
 ];
 ---
 <Site title={SITE.name} description={SITE.description}>
-  <PhotoHero image="hero-start" alt="" wordmark size="xl">
+  <PhotoHero image="schrott-halle" alt="" wordmark size="xl" pos="50% 40%">
     <h1>Jede Batterie kennt ihren Weg zurück.</h1>
     <p class="lede">Das Siegel für recyclinggerechte Batterien. NEXLOOP verbindet Batteriehersteller und Recycler über die Zelldaten, die im Batteriepass fehlen.</p>
     <div class="actions">
@@ -114,11 +114,10 @@ const timeline = [
       </div>
       <ol class="rows">
         {steps.map((s, i) => (
-          <li class:list={{ hl: i === 2 }}>
+          <li >
             <span class="n-circle">{s.n}</span>
             <h3>{s.t}</h3>
             <p>{s.d}</p>
-            {i === 2 && <Foto name="karte-scan" class="row-img" />}
           </li>
         ))}
       </ol>
@@ -155,7 +154,7 @@ const timeline = [
       <div class="stats">
         {stats.map((s, i) => (
           <div class:list={['stat', { 'stat-img': i === 1 }]}>
-            {i === 1 && <Foto name="karte-zelle" class="stat-foto" />}
+            {i === 1 && <Foto name="tagebau-luftbild" class="stat-foto" />}
             <div class="stat-txt">
               <span class="stat-n">{s.n}</span>
               <span class="stat-l">{s.l}</span>
@@ -177,7 +176,7 @@ const timeline = [
       </div>
       <div class="grid g2">
         <div class="pcard stack audience">
-          <Foto name="hero-hersteller" />
+          <Foto name="labor-laptop" />
           <div class="pcard-body">
             <p class="eyebrow">Für Hersteller</p>
             <h3>Siegel tragen. Material zurückholen.</h3>
@@ -186,7 +185,7 @@ const timeline = [
           </div>
         </div>
         <div class="pcard stack audience">
-          <Foto name="hero-recycler" />
+          <Foto name="schrott-greifer" />
           <div class="pcard-body">
             <p class="eyebrow">Für Recycler</p>
             <h3>Wissen, was in der Charge steckt.</h3>
