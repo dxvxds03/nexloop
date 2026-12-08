@@ -349,3 +349,4 @@ main > section:last-child { margin-bottom: 0 }
 
 /* Sprungziele: Platz für den klebenden Header lassen */
 html { scroll-padding-top: 88px }
+.ph .ph-poster { animation: none !important }

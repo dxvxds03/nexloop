@@ -8,7 +8,9 @@ const hasFacts = Astro.slots.has('facts');
 ---
 <section class:list={['ph', `ph-${size}`, { 'ph-wm': wordmark }]}>
   <div class="ph-frame on-dark">
-    <Foto name={image} alt={alt} class="ph-img" eager sizes="100vw" pos={pos} />
+    {video
+      ? <img class="ph-img ph-poster" src={`/videos/${video}.jpg`} alt={alt} fetchpriority="high" decoding="async" />
+      : <Foto name={image} alt={alt} class="ph-img" eager sizes="100vw" pos={pos} />}
     {video && (
       <video class="ph-vid" poster={`/videos/${video}.jpg`} autoplay muted loop playsinline disablepictureinpicture preload="auto" aria-hidden="true" tabindex="-1">
         <source src={`/videos/${video}-1080.mp4`} type="video/mp4" media="(min-width: 900px)" />
@@ -26,13 +28,29 @@ const hasFacts = Astro.slots.has('facts');
   </div>
 </section>
 <script>
-  // Autoplay absichern: play() per JS versuchen. Blockiert der Browser (z. B. Safari im Stromsparmodus),
-  // bleibt das Standbild stehen, ohne Play-Knopf. Bei der ersten echten Interaktion erneut versuchen.
+  // Hero-Videos. Darunter liegt immer das erste Videobild (Poster), damit beim Wechsel nichts springt.
+  // Safari: Video als bewegtes Bild (<img src="….mp4">). Das spielt Safari immer ab, auch im Stromsparmodus.
+  // Andere Browser: <video> mit Autoplay, Neustart bei erster Interaktion, falls blockiert.
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const ua = navigator.userAgent;
+  const safari = /Safari\//.test(ua) && !/Chrome|Chromium|CriOS|FxiOS|EdgiOS|Edg\/|OPR\/|Android/.test(ua);
   const vids = [...document.querySelectorAll<HTMLVideoElement>('video.ph-vid')];
-  const start = () => vids.forEach((v) => { v.muted = true; v.play().then(() => v.classList.add('is-playing')).catch(() => {}); });
-  if (still) vids.forEach((v) => { v.pause(); v.removeAttribute('autoplay'); });
-  else {
+  if (still) vids.forEach((v) => v.remove());
+  else if (safari) {
+    const gross = matchMedia('(min-width: 900px)').matches;
+    vids.forEach((v) => {
+      const srcs = [...v.querySelectorAll('source')].map((s) => s.getAttribute('src') || '');
+      const src = (gross ? srcs[0] : srcs[1]) || srcs[0];
+      const img = document.createElement('img');
+      img.className = 'ph-vid';
+      img.alt = '';
+      img.setAttribute('aria-hidden', 'true');
+      img.onerror = () => img.remove();
+      img.src = src;
+      v.replaceWith(img);
+    });
+  } else {
+    const start = () => vids.forEach((v) => { v.muted = true; v.play().catch(() => {}); });
     start();
     const again = () => { start(); ['pointerdown', 'keydown', 'touchend'].forEach((e) => removeEventListener(e, again)); };
     ['pointerdown', 'keydown', 'touchend'].forEach((e) => addEventListener(e, again, { passive: true }));
@@ -46,7 +64,7 @@ const hasFacts = Astro.slots.has('facts');
   .ph-m .ph-frame { min-height: min(60vh, 560px) }
   .ph-frame :global(.ph-img) { position: absolute; inset: 0; height: 100%; z-index: -2 }
   .ph-vid { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; pointer-events: none }
-  @media (prefers-reduced-motion: reduce) { .ph-vid { display: none } }
+  .ph-frame :global(.ph-poster) { object-fit: cover; width: 100% }
   .ph-vid::-webkit-media-controls, .ph-vid::-webkit-media-controls-start-playback-button, .ph-vid::-webkit-media-controls-overlay-play-button { display: none !important; -webkit-appearance: none; opacity: 0 }
   .ph-shade { position: absolute; inset: 0; z-index: -1; background:
     linear-gradient(180deg, rgba(20,38,28,.30) 0%, rgba(20,38,28,0) 28%, rgba(20,38,28,0) 42%, rgba(20,38,28,.78) 100%),
