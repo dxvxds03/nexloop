@@ -14,7 +14,7 @@ const byGroup = (g: Plan['group']) => PLANS.filter((p) => p.group === g);
 
 const faq = [
   { q: 'Sind die Preise netto?', a: 'Ja. Alle Preise verstehen sich zuzüglich der gesetzlichen Umsatzsteuer.' },
-  { q: 'Was kostet die Pilotphase?', a: 'Nichts. Pilotpartner nutzen den Datenzugang Prozess in der Pilotphase 2027 kostenfrei und geben uns dafür regelmäßig Rückmeldung.' },
+  { q: 'Kann ich vor dem Kauf testen?', a: 'Ja. Vor einem Vertrag testen wir mit Ihrem eigenen Material, welche Daten bei Ihnen den größten Unterschied machen.' },
   { q: 'Kann ich mit dem Datenzugang anfangen und Module später ergänzen?', a: 'Ja. Die meisten Recycler starten mit dem Datenzugang. Die Anlagenmodule bauen darauf auf und lassen sich jederzeit ergänzen.' },
   { q: 'Wie teste ich, ob sich die Prozess-Schnittstelle lohnt?', a: 'Vor der Kaufentscheidung fahren wir mit Ihrem eigenen Material einen Testlauf und werten gemeinsam aus, was die Daten in Ihrem Prozess verändern.' },
 ];
@@ -27,7 +27,7 @@ const offerLd = {
   title="Preise für Recycler"
   description="Preise für NEXLOOP-Datenzugang und Anlagenmodule: Recyclingdaten je Standort im Jahresabo, Wareneingangs-Station und Prozess-Schnittstelle für Ihre Anlage."
   segment="recycler"
-  headerCta={{ href: '/recycler/pilot/', label: 'Pilotplatz anfragen', id: 'recycler-preise-header-pilot' }}
+  headerCta={{ href: '/recycler/pilot/', label: 'Jetzt anfragen', id: 'recycler-preise-header-pilot' }}
   jsonLd={offerLd}
 >
   <script slot="head" is:inline>
@@ -36,9 +36,8 @@ const offerLd = {
   </script>
   <section class="section-tight head">
     <div class="wrap section-head" style="margin-bottom:0">
-      <p class="eyebrow">Preise für Recycler</p>
       <h1>Bezahlen Sie für Daten, <span class="mark">die Sie nutzen.</span></h1>
-      <p class="lede">Zwei Wege zu NEXLOOP: der Datenzugang für Ihren Standort und Module, die Ihre Anlage direkt anbinden. Wählen Sie, was Sie interessiert. In der Pilotphase 2027 ist die Teilnahme kostenfrei.</p>
+      <p class="lede">Zwei Wege zu NEXLOOP: der Datenzugang für Ihren Standort und Module, die Ihre Anlage direkt anbinden. Wählen Sie, was Sie interessiert.</p>
     </div>
   </section>
 
@@ -55,7 +54,6 @@ const offerLd = {
             {byGroup(g.id).map((p) => (
               <article class:list={['card', 'plan', { hl: p.highlight }]}>
                 {p.highlight && <span class="badge mono">Empfohlen</span>}
-                <span class="eyebrow">{p.kicker}</span>
                 <h3>{p.name}</h3>
                 <p>{p.pitch}</p>
                 <p class="price"><strong>{p.price}</strong><span>{p.unit}</span></p>
@@ -79,7 +77,7 @@ const offerLd = {
           <h2 class="h3">Noch unsicher, was zu Ihnen passt?</h2>
           <p>Schildern Sie uns kurz Ihre Anlage und Ihr Material. Wir schlagen Ihnen einen Einstieg vor.</p>
         </div>
-        <Cta href="/recycler/pilot/" id="recycler-preise-beratung-pilot" pos="beratung">Pilotplatz anfragen</Cta>
+        <Cta href="/recycler/pilot/" id="recycler-preise-beratung-pilot" pos="beratung">Jetzt anfragen</Cta>
       </div>
       <p class="small" style="margin-top:16px">Alle Preise netto zzgl. USt. Keine Einrichtungsgebühr für den Datenzugang.</p>
     </div>
@@ -87,7 +85,7 @@ const offerLd = {
 
   <section class="section bg-mist">
     <div class="wrap faq-wrap">
-      <div class="section-head"><p class="eyebrow">Fragen zu den Preisen</p><h2>Kurz erklärt.</h2></div>
+      <div class="section-head"><h2>Kurz erklärt.</h2></div>
       <div class="faq">
         {faq.map((f) => (<details class="faq-item"><summary>{f.q}</summary><p>{f.a}</p></details>))}
       </div>
@@ -110,7 +108,7 @@ const offerLd = {
   .plan .checks { margin-bottom: 12px }
   .checks { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 8px; align-content: start }
   .checks li { padding-left: 34px; position: relative; color: var(--ink) }
-  .checks li::before { content: ""; position: absolute; left: 0; top: 5px; width: 16px; height: 16px; border-radius: 50%; background: var(--white); border: 4.5px solid var(--lime); box-shadow: 0 0 0 1.5px var(--ink) }
+  .checks li::before { content: "✓"; position: absolute; left: 0; top: .1em; width: 24px; height: 24px; border-radius: 50%; background: var(--lime); color: var(--ink); display: grid; place-items: center; font-size: 13px; font-weight: 800; line-height: 1 }
   .unsure { grid-template-columns: 1fr auto; align-items: center; gap: 24px; background: var(--lime); border-color: var(--lime) }
   .unsure p { color: var(--ink) }
   .unsure .h3 { font-size: clamp(22px, 2vw, 26px) }

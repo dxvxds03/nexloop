@@ -77,7 +77,6 @@ const iso = (date: Date) => date.toISOString().slice(0, 10);
   {d.cta && (
     <section class="section bg-lime">
       <div class="wrap section-head cta-box">
-        <p class="eyebrow">{d.cta.eyebrow}</p>
         <h2>{d.cta.heading}</h2>
         <p class="lede">{d.cta.text}</p>
         <div class="actions"><Cta href={d.cta.href} id={d.cta.id} pos="artikel-ende" variant="dark">{d.cta.label}</Cta></div>
@@ -89,7 +88,7 @@ const iso = (date: Date) => date.toISOString().slice(0, 10);
   {related.length > 0 && (
     <section class="section">
       <div class="wrap">
-        <div class="section-head"><p class="eyebrow">Weiterlesen</p></div>
+        <div class="section-head"></div>
         <div class="grid g3">
           {related.map((p) => (
             <a class="card card-link" href={`/blog/${p!.id}/`} data-cta={`wissen-weiterlesen-${p!.id}`} data-cta-pos="weiterlesen">

@@ -1,6 +1,5 @@
 ---
 import Logo from './Logo.astro';
-import NewsletterForm from './NewsletterForm.astro';
 import { SITE } from '../lib/site';
 const year = new Date().getFullYear();
 ---
@@ -10,8 +9,7 @@ const year = new Date().getFullYear();
       <Logo size={30} light />
       <p class="claim">{SITE.claim}</p>
       <div class="nlbox">
-        <p class="eyebrow">Start nicht verpassen</p>
-        <NewsletterForm source="footer" dark />
+        <a class="btn btn-primary btn-lg" href="/kontakt/" data-cta="footer-anfragen" data-cta-pos="footer">Jetzt anfragen<span class="arr" aria-hidden="true">→</span></a>
       </div>
     </div>
     <nav class="cols" aria-label="Fußzeile">
@@ -20,7 +18,7 @@ const year = new Date().getFullYear();
         <ul>
           <li><a href="/hersteller/">Für Hersteller</a></li>
           <li><a href="/recycler/">Für Recycler</a></li>
-          <li><a href="/akku-check/">Für Verbraucher</a></li>
+          <li><a href="/verbraucher/">Für Verbraucher</a></li>
           <li><a href="/siegel/">Das Siegel</a></li>
         </ul>
       </div>
@@ -28,7 +26,6 @@ const year = new Date().getFullYear();
         <p class="eyebrow">NEXLOOP</p>
         <ul>
           <li><a href="/blog/">Blog</a></li>
-          <li><a href="/ueber-uns/">Über uns</a></li>
           <li><a href="/kontakt/">Kontakt</a></li>
         </ul>
       </div>
@@ -43,15 +40,15 @@ const year = new Date().getFullYear();
   </div>
   <div class="wrap bottom">
     <span class="small">© {year} NEXLOOP</span>
-    <span class="small">Ohne Cookies. Ohne Tracking-Banner.</span>
+    <span class="small">Wir verwenden keine Cookies.</span>
   </div>
 </footer>
 <style>
   .site-footer { padding-top: clamp(56px, 7vw, 88px) }
   .top { display: grid; grid-template-columns: 1.2fr 1fr; gap: 48px }
   .brand { display: grid; gap: 18px; align-content: start }
-  .claim { font-size: 22px; font-weight: 700; max-width: 22ch; line-height: 1.25 }
-  .nlbox { display: grid; gap: 10px; margin-top: 12px }
+  .claim { font-size: 22px; font-weight: 700; line-height: 1.25; margin: 0 }
+  .nlbox { margin-top: 12px }
   .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px }
   .cols ul { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 10px }
   .cols a { text-decoration: none; color: var(--white); white-space: nowrap; line-height: 1.35 }

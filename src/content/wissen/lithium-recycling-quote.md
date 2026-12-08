@@ -52,8 +52,8 @@ sources:
     publisher: "Battery Pass Consortium"
     url: "https://thebatterypass.eu/assets/images/content-guidance/pdf/2023_Battery_Passport_Content_Guidance_Executive_Summary.pdf"
     date: "2023-12"
-image: "/bilder/fotos/recyclinganlage-foerderband-1600.webp"
-imageAlt: "Eine Industrieanlage mit Förderbändern und aufgeschütteten Materialhaufen."
+image: "/bilder/fotos/recyclinghof-luftbild-1600.webp"
+imageAlt: "Luftbild eines Recyclinghofs mit sortierten Haufen aus Metallschrott, Maschinen und Containern."
 ---
 
 Mit der EU-Batterieverordnung bekommt Lithium zum ersten Mal eine eigene Rückgewinnungsquote. Bis zum **31. Dezember 2027** müssen Recycler mindestens **50 %** des Lithiums aus Altbatterien zurückgewinnen, bis zum **31. Dezember 2031** mindestens **80 %** [1]. Die EU-Kommission hat die Ziele im September 2026 überprüft und lässt sie unverändert [1]. Für Recycler ist damit klar, wohin die Anlage in fünf Jahren kommen muss.

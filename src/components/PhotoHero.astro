@@ -2,13 +2,13 @@
 // Vollflächiger Bild-Hero: Foto über die ganze Breite (abgerundet), optional riesige Wortmarke oben,
 // Text unten links, Faktenkarten unten rechts (Slot "facts"). Text steht immer auf dunklem Verlauf.
 import Foto from './Foto.astro';
-interface Props { image: string; alt?: string; wordmark?: boolean; size?: 'xl' | 'l' | 'm' }
-const { image, alt = '', wordmark = false, size = 'l' } = Astro.props;
+interface Props { image: string; alt?: string; wordmark?: boolean; size?: 'xl' | 'l' | 'm'; pos?: string }
+const { image, alt = '', wordmark = false, size = 'l', pos } = Astro.props;
 const hasFacts = Astro.slots.has('facts');
 ---
 <section class:list={['ph', `ph-${size}`, { 'ph-wm': wordmark }]}>
   <div class="ph-frame on-dark">
-    <Foto name={image} alt={alt} class="ph-img" eager />
+    <Foto name={image} alt={alt} class="ph-img" eager sizes="100vw" pos={pos} />
     <div class="ph-shade" aria-hidden="true"></div>
     {wordmark && (
       <p class="ph-mark" aria-hidden="true">NEXL<svg class="oo" viewBox="-4 -4 212 108"><path d="M100 50 C 84 22, 66 12, 50 12 C 26 12, 11 30, 11 50 C 11 70, 26 88, 50 88 C 66 88, 84 78, 100 50 C 116 22, 134 12, 150 12 C 174 12, 189 30, 189 50 C 189 70, 174 88, 150 88 C 134 88, 116 78, 100 50 Z"/><circle cx="189" cy="50" r="12.5"/></svg>P</p>
@@ -34,7 +34,7 @@ const hasFacts = Astro.slots.has('facts');
   .ph-mark .oo circle { fill: var(--lime) }
   .ph-body { display: grid; gap: 28px; align-items: end; padding-block: clamp(28px, 4vw, 56px); padding-inline: max(var(--pad), calc((100% - var(--w)) / 2 + var(--pad))) }
   .ph-body.has-facts { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) }
-  .ph-copy { display: grid; gap: 22px; max-width: 760px }
+  .ph-copy { display: grid; gap: 22px; max-width: 860px }
   .ph-copy :global(h1) { color: var(--white); font-size: clamp(38px, 5.4vw, 78px) }
   .ph-copy :global(.lede) { color: rgba(255,255,255,.86); max-width: 56ch }
   .ph-copy :global(.eyebrow) { color: var(--white) }

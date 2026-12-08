@@ -12,7 +12,5 @@
   "d1_databases": [
     { "binding": "DB", "database_name": "nexloop-leads", "database_id": "019662e5-9a7a-4c58-9be8-a88718c7dfc5", "migrations_dir": "migrations" }
   ],
-  "observability": { "enabled": true },
-  // Cloudflare Previews: jeder Branch außer dem Produktions-Branch bekommt <branch>.nexloop.eu
-  "previews": {}
+  "observability": { "enabled": true }
 }

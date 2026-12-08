@@ -1,0 +1,302 @@
+---
+// Für Verbraucher (David, 08.12. abends): informieren, dann große CTAs.
+// Gemessen: consumer_care („Mir ist Recycling wichtig“, Hauptkennzahl) und check_submit (Batterie-Check).
+// Nichts geht an D1, nur anonyme Plausible-Events.
+import Site from '../../layouts/Site.astro';
+import PhotoHero from '../../components/PhotoHero.astro';
+import Foto from '../../components/Foto.astro';
+import Seal from '../../components/Seal.astro';
+
+const gruende = [
+  { n: '01', t: 'Wertvolle Rohstoffe', d: 'In jedem Lithium-Akku stecken Lithium und oft Kobalt und Nickel. Ihr Abbau ist aufwendig. Recycelt kommen sie in neue Batterien zurück.' },
+  { n: '02', t: 'Brandgefahr im Restmüll', d: 'Falsch entsorgte Akkus können in Müllwagen und Sortieranlagen Brände auslösen. Alte Akkus gehören in den Handel oder auf den Wertstoffhof.' },
+  { n: '03', t: 'Recycling braucht Daten', d: 'Recycler wissen oft nicht genau, was in einem Akku steckt. Ohne diese Angaben geht wertvolles Material verloren.' },
+];
+
+const geraete = [
+  { v: 'e-bike', l: 'E-Bike oder E-Scooter' },
+  { v: 'handy', l: 'Handy, Tablet oder Laptop' },
+  { v: 'werkzeug', l: 'Akkuwerkzeug oder Gartengerät' },
+  { v: 'e-auto', l: 'Elektroauto' },
+  { v: 'speicher', l: 'Heimspeicher' },
+];
+const chemien = [
+  { v: 'unbekannt', l: 'Weiß ich nicht' },
+  { v: 'nmc', l: 'NMC oder NCA (Nickel, Kobalt)' },
+  { v: 'lfp', l: 'LFP (Lithium-Eisenphosphat)' },
+];
+---
+<Site
+  title="Für Verbraucher: Wie gut lässt sich dein Akku recyceln?"
+  description="Was in deinem Akku steckt, warum Recycling zählt und woran du recyclinggerechte Batterien erkennst. Mit Batterie-Check."
+  segment="endkunde"
+>
+  <PhotoHero image="altbatterien-handschuh" pos="50% 55%">
+    <h1>Dein Akku kann <span class="mark">wieder Akku werden.</span></h1>
+    <p class="lede">Finde heraus, wie gut sich deine Batterie recyceln lässt.</p>
+    <div class="actions">
+      <a class="btn btn-primary btn-lg" href="#check" data-cta="verbraucher-hero-check" data-cta-pos="hero">Batterie prüfen<span class="arr" aria-hidden="true">↓</span></a>
+    </div>
+  </PhotoHero>
+
+  <!-- Warum -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Warum Recycling bei Akkus zählt.</h2>
+      </div>
+      <div class="why">
+        <Foto name="tagebau-luftbild" class="why-img" />
+        <ol class="why-list">
+          {gruende.map((g) => (
+            <li><span class="n-circle">{g.n}</span><div><h3>{g.t}</h3><p>{g.d}</p></div></li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA 1 -->
+  <section class="section-tight bg-lime care-band" data-care>
+    <div class="wrap care">
+      <h2>Mir ist Recycling wichtig.</h2>
+      <div class="care-act">
+        <button class="btn btn-dark btn-lg" type="button" data-care-btn data-pos="mitte">Ja, mir auch<span class="arr" aria-hidden="true">→</span></button>
+        <p class="care-done" hidden>Danke. Deine Stimme zählt: Wir zeigen Herstellern, wie vielen Menschen Recycling wichtig ist.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Siegel -->
+  <section class="section">
+    <div class="wrap seal-row">
+      <div class="seal-pic"><Seal level={3} size={260} /></div>
+      <div>
+        <h2>Achte auf dieses Siegel.</h2>
+        <p class="lede">„Built for Recycling“ zeigt, dass der Hersteller die Daten für das Recycling hinterlegt hat. In der höchsten Stufe ist der Akku so gebaut, dass er sich sicher zerlegen lässt.</p>
+        <ol class="seal-steps">
+          <li><span class="n-circle">01</span>Siegel auf Akku oder Verpackung finden</li>
+          <li><span class="n-circle">02</span>QR-Code scannen und Stufe ansehen</li>
+          <li><span class="n-circle">03</span>Alten Akku im Handel oder am Wertstoffhof abgeben</li>
+        </ol>
+        <div class="actions"><a class="btn btn-ghost btn-lg" href="/siegel/" data-cta="verbraucher-siegel-mehr" data-cta-pos="siegel">Die vier Stufen<span class="arr" aria-hidden="true">→</span></a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Batterie-Check -->
+  <section id="check" class="section bg-ink">
+    <div class="wrap check">
+      <div class="check-head">
+        <h2>Wie recycelbar ist deine Batterie?</h2>
+        <p class="lede">Drei Fragen, sofort eine Einschätzung.</p>
+      </div>
+      <form class="check-form card" data-check novalidate>
+        <div class="wz-top">
+          <span class="wz-count" data-wz-count>Frage 1 von 3</span>
+          <button type="button" class="wz-back" data-wz-back hidden>← Zurück</button>
+        </div>
+        <div class="wz-bar"><span data-wz-bar></span></div>
+        <fieldset class="wz-step" data-step="1">
+          <legend>Was für ein Akku ist es?</legend>
+          <div class="tiles">
+            {geraete.map((g) => <label class="tile"><input type="radio" name="geraet" value={g.v}><span>{g.l}</span></label>)}
+          </div>
+        </fieldset>
+        <fieldset class="wz-step" data-step="2" hidden>
+          <legend>Welche Zellchemie steht auf dem Typenschild?</legend>
+          <div class="tiles">
+            {chemien.map((c) => <label class="tile"><input type="radio" name="chemie" value={c.v}><span>{c.l}</span></label>)}
+          </div>
+        </fieldset>
+        <fieldset class="wz-step" data-step="3" hidden>
+          <legend>Trägt der Akku das Siegel „Built for Recycling“?</legend>
+          <div class="tiles">
+            <label class="tile"><input type="radio" name="siegel" value="ja"><span>Ja</span></label>
+            <label class="tile"><input type="radio" name="siegel" value="nein"><span>Nein</span></label>
+            <label class="tile"><input type="radio" name="siegel" value="unbekannt"><span>Weiß ich nicht</span></label>
+          </div>
+        </fieldset>
+        <p class="err" hidden>Bitte wähle aus, was für ein Akku es ist.</p>
+      </form>
+      <div class="result card" data-result hidden aria-live="polite">
+        <p class="res-k">Deine Einschätzung</p>
+        <h3 data-res-title></h3>
+        <div class="meter" data-meter><span></span><span></span><span></span></div>
+        <ul class="res-list" data-res-list></ul>
+        <div class="actions">
+          <button class="btn btn-primary btn-lg" type="button" data-care-btn data-pos="check">Mir ist Recycling wichtig<span class="arr" aria-hidden="true">→</span></button>
+          <button class="btn btn-ghost btn-lg" type="button" data-reset>Andere Batterie</button>
+        </div>
+        <p class="care-done" hidden>Danke. Deine Stimme zählt: Wir zeigen Herstellern, wie vielen Menschen Recycling wichtig ist.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ende -->
+  <section class="section">
+    <div class="wrap end">
+      <h2>Mehr zum Thema.</h2>
+      <div class="grid g3">
+        <a class="pcard stack" href="/blog/e-bike-akku-entsorgen/" data-cta="verbraucher-ende-blog-ebike" data-cta-pos="ende">
+          <Foto name="rundzellen-nah" />
+          <div class="pcard-body"><h3>E-Bike-Akku richtig entsorgen</h3><p>Wohin mit dem alten Akku, und was sich ab 2027 ändert.</p></div>
+        </a>
+        <a class="pcard stack" href="/blog/built-for-recycling-siegel/" data-cta="verbraucher-ende-blog-siegel" data-cta-pos="ende">
+          <Foto name="recyclinganlage-foerderband" />
+          <div class="pcard-body"><h3>Das Siegel erklärt</h3><p>Was „Built for Recycling“ prüft und wer es vergibt.</p></div>
+        </a>
+        <a class="pcard stack" href="/blog/batteriepass-2027/" data-cta="verbraucher-ende-blog-batteriepass" data-cta-pos="ende">
+          <Foto name="e-auto-batteriekomponenten" />
+          <div class="pcard-body"><h3>Der Batteriepass ab 2027</h3><p>Welche Angaben jeder neue Akku per QR-Code mitbringen muss.</p></div>
+        </a>
+      </div>
+    </div>
+  </section>
+</Site>
+
+<script>
+  import { track } from '../../lib/track';
+
+  // „Mir ist Recycling wichtig“: einmal je Besuch zählen, alle Buttons danach als erledigt zeigen.
+  let cared = false;
+  document.querySelectorAll<HTMLButtonElement>('[data-care-btn]').forEach((b) => {
+    b.addEventListener('click', () => {
+      if (!cared) track('consumer_care', { pos: b.dataset.pos || '' });
+      cared = true;
+      document.querySelectorAll<HTMLButtonElement>('[data-care-btn]').forEach((x) => {
+        x.hidden = true;
+        const done = x.closest('.care-act, .result')?.querySelector<HTMLElement>('.care-done');
+        if (done) done.hidden = false;
+      });
+    });
+  });
+
+  const form = document.querySelector<HTMLFormElement>('[data-check]')!;
+  const result = document.querySelector<HTMLElement>('[data-result]')!;
+  const titleEl = result.querySelector<HTMLElement>('[data-res-title]')!;
+  const listEl = result.querySelector<HTMLElement>('[data-res-list]')!;
+  const meter = result.querySelector<HTMLElement>('[data-meter]')!;
+
+  const abgabe: Record<string, string> = {
+    'e-bike': 'Abgabe: im Fahrradhandel oder am Wertstoffhof, nie im Hausmüll.',
+    handy: 'Abgabe: im Elektronikhandel, an Sammelboxen im Supermarkt oder am Wertstoffhof.',
+    werkzeug: 'Abgabe: im Baumarkt, an Sammelboxen oder am Wertstoffhof.',
+    'e-auto': 'Abgabe: über Hersteller oder Autohaus. Die Batterie wird dort fachgerecht ausgebaut.',
+    speicher: 'Abgabe: über den Installateur oder den Hersteller des Speichers.',
+  };
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const fd = new FormData(form);
+    const geraet = String(fd.get('geraet') || '');
+    const chemie = String(fd.get('chemie') || 'unbekannt');
+    const siegel = String(fd.get('siegel') || 'unbekannt');
+    const err = form.querySelector<HTMLElement>('.err')!;
+    if (!geraet) { err.hidden = false; return; }
+    err.hidden = true;
+
+    let level = 1; let title = 'Recycling möglich, aber vieles bleibt unklar.';
+    if (siegel === 'ja') { level = 3; title = 'Sehr gut: Dein Akku ist für das Recycling vorbereitet.'; }
+    else if (chemie !== 'unbekannt') { level = 2; title = 'Recycelbar, aber ohne Daten für den Recycler.'; }
+
+    const items: string[] = [];
+    if (chemie === 'nmc') items.push('Dein Akku enthält Nickel und Kobalt. Diese Metalle sind wertvoll und werden beim Recycling gezielt zurückgewonnen.');
+    if (chemie === 'lfp') items.push('LFP-Akkus enthalten kein Kobalt und kein Nickel. Ihr Recycling lohnt sich wirtschaftlich weniger, deshalb sind Daten hier besonders wichtig.');
+    if (chemie === 'unbekannt') items.push('Die Zellchemie steht meist auf dem Typenschild oder im Datenblatt. Sie entscheidet, wie der Akku recycelt wird.');
+    if (siegel === 'ja') items.push('Mit dem Siegel liegen dem Recycler Chemie, Aufbau und Sicherheitshinweise vor. So kann mehr Material zurückgewonnen werden.');
+    else items.push('Ohne Siegel weiß der Recycler oft nicht genau, was im Akku steckt. Material geht so leichter verloren.');
+    items.push(abgabe[geraet] || '');
+
+    titleEl.textContent = title;
+    listEl.replaceChildren(...items.filter(Boolean).map((t) => { const li = document.createElement('li'); li.textContent = t; return li; }));
+    meter.dataset.level = String(level);
+    form.hidden = true; result.hidden = false;
+    result.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    track('check_submit', { geraet, chemie, siegel, level: String(level) });
+  });
+
+  // Schritt-für-Schritt: Auswahl springt automatisch weiter, nach Frage 3 kommt die Einschätzung.
+  const steps = [...form.querySelectorAll<HTMLElement>('.wz-step')];
+  const countEl = form.querySelector<HTMLElement>('[data-wz-count]')!;
+  const barEl = form.querySelector<HTMLElement>('[data-wz-bar]')!;
+  const backBtn = form.querySelector<HTMLButtonElement>('[data-wz-back]')!;
+  let cur = 0;
+  const show = (n: number) => {
+    cur = n;
+    steps.forEach((st, k) => { st.hidden = k !== n; });
+    countEl.textContent = `Frage ${n + 1} von ${steps.length}`;
+    barEl.style.width = `${((n + 1) / steps.length) * 100}%`;
+    backBtn.hidden = n === 0;
+  };
+  steps.forEach((st, k) => st.addEventListener('change', () => {
+    setTimeout(() => { if (k < steps.length - 1) show(k + 1); else form.requestSubmit(); }, 220);
+  }));
+  backBtn.addEventListener('click', () => show(Math.max(0, cur - 1)));
+  show(0);
+
+  result.querySelector('[data-reset]')!.addEventListener('click', () => {
+    result.hidden = true; form.hidden = false; form.reset(); show(0);
+  });
+</script>
+
+<style>
+  .why { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 4vw, 56px); align-items: stretch }
+  .why :global(.why-img) { border-radius: var(--r-xl); height: 100%; min-height: 380px }
+  .why-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 28px; align-content: center }
+  .why-list li { display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: start }
+  .why-list h3 { margin: 4px 0 6px }
+  .why-list p { margin: 0; color: var(--muted) }
+
+  .care { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap }
+  .care h2 { margin: 0; font-size: clamp(34px, 5vw, 64px) }
+  .care-done { margin: 0; max-width: 40ch; font-weight: 600; color: var(--ink) }
+
+  .seal-row { display: grid; grid-template-columns: auto 1fr; gap: clamp(32px, 6vw, 96px); align-items: center }
+  .seal-row h2 { margin-top: 0 }
+  .seal-steps { list-style: none; margin: 24px 0; padding: 0; display: grid; gap: 14px }
+  .seal-steps li { display: flex; gap: 14px; align-items: center; font-weight: 600 }
+
+  .check { display: grid; grid-template-columns: 1fr 1.2fr; gap: clamp(28px, 5vw, 72px); align-items: start }
+  .check-head h2 { color: var(--white); margin-top: 0; font-size: clamp(34px, 4.6vw, 60px) }
+  .check-head .lede { color: rgba(255,255,255,.8) }
+  .check-form, .result { display: grid; gap: 20px; color: var(--ink); background: var(--white); border-color: transparent }
+  .check-form[hidden], .result[hidden], .care-done[hidden], [data-care-btn][hidden] { display: none }
+  .result .btn-ghost { color: var(--ink); border-color: var(--line-strong) }
+  .check-form { gap: 18px; min-height: 420px; align-content: start }
+  .wz-top { display: flex; justify-content: space-between; align-items: center }
+  .wz-count { font-weight: 700; font-size: 14px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted) }
+  .wz-back { background: none; border: 0; font: inherit; font-weight: 700; cursor: pointer; color: var(--ink); padding: 4px 0 }
+  .wz-bar { height: 8px; border-radius: 999px; background: var(--mist); overflow: hidden }
+  .wz-bar span { display: block; height: 100%; width: 33%; background: var(--lime); border-radius: 999px; transition: width .3s ease }
+  .wz-step { border: 0; margin: 0; padding: 0; display: grid; gap: 18px; animation: wz-in .3s ease }
+  .wz-step[hidden] { display: none }
+  .wz-step legend { font-size: clamp(22px, 2.4vw, 30px); font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; padding: 8px 0 18px }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px }
+  .tile { position: relative; display: flex; align-items: center; min-height: 72px; padding: 16px 20px; border: 1.5px solid var(--line-strong); border-radius: 18px; cursor: pointer; font-weight: 600; font-size: 16.5px; line-height: 1.3; transition: background .15s, border-color .15s, transform .15s }
+  .tile:hover { border-color: var(--ink); transform: translateY(-2px) }
+  .tile input { position: absolute; opacity: 0; pointer-events: none }
+  .tile:has(input:checked) { background: var(--lime); border-color: var(--lime) }
+  .tile:has(input:focus-visible) { box-shadow: 0 0 0 4px rgba(181,227,75,.55) }
+  @keyframes wz-in { from { opacity: 0; transform: translateX(12px) } to { opacity: 1; transform: none } }
+  .err { color: #b3261e; margin: 0 }
+  .res-k { margin: 0; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; font-size: 13px; color: var(--muted) }
+  .result h3 { margin: 0; font-size: clamp(22px, 2.4vw, 30px) }
+  .meter { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px }
+  .meter span { height: 12px; border-radius: 999px; background: var(--mist) }
+  .meter[data-level="1"] span:nth-child(-n+1), .meter[data-level="2"] span:nth-child(-n+2), .meter[data-level="3"] span { background: var(--lime) }
+  .res-list { margin: 0; padding-left: 20px; display: grid; gap: 10px }
+  .result .actions { display: flex; gap: 10px; flex-wrap: wrap }
+
+  .end h2 { margin-top: 0 }
+
+  @media (max-width: 900px) {
+    .why, .check, .seal-row { grid-template-columns: 1fr }
+    .why :global(.why-img) { min-height: 0; aspect-ratio: 16 / 10 }
+    .seal-pic { justify-self: center }
+  }
+  @media (max-width: 640px) {
+    .care { flex-direction: column; align-items: flex-start }
+    .seal-pic :global(svg) { width: 180px; height: 180px }
+  }
+</style>

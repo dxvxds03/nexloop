@@ -23,19 +23,18 @@ const faq = [
   { q: 'Was heißt „je Batteriemodell“?', a: 'Abgerechnet wird je Modell oder Baureihe, nicht je produzierter Batterie. Ein Modell mit 10.000 oder 1 Million Einheiten kostet gleich viel.' },
   { q: 'Warum ist Level 1 kostenlos?', a: 'Je mehr Batterien Recyclingdaten tragen, desto mehr nützt das Netzwerk allen. Level 1 ist deshalb zum Start kostenlos.' },
   { q: 'Kann ich die Stufe wechseln?', a: 'Ja, jederzeit nach oben. Ein Wechsel nach unten ist zum Ende der Laufzeit möglich.' },
-  { q: 'Gibt es Konditionen für mehrere Modelle?', a: 'Ab mehreren Batteriemodellen sprechen wir individuelle Konditionen ab. Nennen Sie uns die Anzahl in der Pilotanfrage.' },
+  { q: 'Gibt es Konditionen für mehrere Modelle?', a: 'Ab mehreren Batteriemodellen sprechen wir individuelle Konditionen ab. Nennen Sie uns die Anzahl in Ihrer Anfrage.' },
 ];
 ---
 <Site
   title="Preise für Hersteller"
   description="Preise für das Siegel „Built for Recycling“: Level 1 kostenlos, Level 2 und 3 je Batteriemodell und Jahr, Retrofit einmalig für Bestandsbatterien."
   segment="hersteller"
-  headerCta={{ href: '/hersteller/pilot/', label: 'Pilotplatz anfragen', id: 'hersteller-preise-header-pilot' }}
+  headerCta={{ href: '/hersteller/pilot/', label: 'Siegel anfragen', id: 'hersteller-preise-header-pilot' }}
 >
   <Variante slot="head" />
   <section class="section-tight head">
     <div class="wrap"><div class="section-head">
-      <p class="eyebrow">Preise für Hersteller</p>
       <h1>Ein Siegel. Vier Stufen. <span class="mark">Klare Preise.</span></h1>
       <p class="lede">Abgerechnet wird je Batteriemodell, nicht je Batterie. Alle Preise netto zuzüglich Umsatzsteuer.</p>
     </div></div>
@@ -93,7 +92,6 @@ const faq = [
   <section class="section bg-mist">
     <div class="wrap faq-wrap">
       <div class="section-head">
-        <p class="eyebrow">Fragen zu den Preisen</p>
         <h2>Gut zu wissen.</h2>
         <div class="actions">
           <Cta href="/hersteller/pilot/" id="hersteller-preise-faq-pilot" pos="faq" variant="dark">Individuelles Angebot anfragen</Cta>
