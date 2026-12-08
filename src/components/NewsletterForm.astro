@@ -1,21 +1,33 @@
 ---
 // Newsletter als Fake Door: zählt nur das Absenden (newsletter_submit), speichert und versendet nichts.
-interface Props { source: string; dark?: boolean; label?: string }
-const { source, dark = false, label = 'Benachrichtigen' } = Astro.props;
+// du: Du-Form für den Akku-Check (Endkunden), sonst Sie-Form.
+interface Props { source: string; dark?: boolean; label?: string; du?: boolean }
+const { source, dark = false, label = 'Benachrichtigen', du = false } = Astro.props;
 const id = `nl-${source}`;
 ---
 <form class:list={['nl', { dark }]} data-form="newsletter" data-newsletter data-source={source}>
   <label class="sr-only" for={id}>E-Mail-Adresse</label>
   <div class="row">
-    <input id={id} type="email" name="email" required autocomplete="email" placeholder="name@unternehmen.de">
+    <input id={id} type="email" name="email" required autocomplete="email" placeholder={du ? 'name@beispiel.de' : 'name@unternehmen.de'}>
     <button class="btn btn-primary" type="submit">{label}</button>
   </div>
-  <p class="consent">Wir informieren Sie über den Start von NEXLOOP. Abmeldung jederzeit möglich. <a href="/datenschutz/">Datenschutz</a></p>
+  {du ? (
+    <p class="consent">Wir sagen dir Bescheid, wenn NEXLOOP startet. Abmeldung jederzeit möglich. <a href="/datenschutz/">Datenschutz</a></p>
+  ) : (
+    <p class="consent">Wir informieren Sie über den Start von NEXLOOP. Abmeldung jederzeit möglich. <a href="/datenschutz/">Datenschutz</a></p>
+  )}
   <template data-done>
-    <div class="done" role="status">
-      <p><strong>Danke für Ihr Interesse.</strong></p>
-      <p>NEXLOOP entsteht gerade als studentisches Testprojekt. Einen Newsletter verschicken wir nicht, Ihre Adresse haben wir deshalb nicht gespeichert. Ihr Klick hilft uns trotzdem: Er zeigt uns, dass das Thema Sie interessiert.</p>
-    </div>
+    {du ? (
+      <div class="done" role="status">
+        <p><strong>Danke dir!</strong></p>
+        <p>NEXLOOP entsteht gerade als studentisches Testprojekt. Einen Newsletter verschicken wir nicht, deine Adresse haben wir deshalb nicht gespeichert. Dein Klick hilft uns trotzdem: Er zeigt uns, dass dich das Thema interessiert.</p>
+      </div>
+    ) : (
+      <div class="done" role="status">
+        <p><strong>Danke für Ihr Interesse.</strong></p>
+        <p>NEXLOOP entsteht gerade als studentisches Testprojekt. Einen Newsletter verschicken wir nicht, Ihre Adresse haben wir deshalb nicht gespeichert. Ihr Klick hilft uns trotzdem: Er zeigt uns, dass das Thema Sie interessiert.</p>
+      </div>
+    )}
   </template>
 </form>
 <style>
