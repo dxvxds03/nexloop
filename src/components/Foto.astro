@@ -1,0 +1,21 @@
+---
+// Foto aus public/bilder/fotos/<name>.(webp|jpg|png). Fehlt die Datei noch, erscheint eine
+// ruhige Fläche im CI (Tiefgrün mit Lime-Schleife), damit Layouts ohne Foto nicht leer wirken.
+// Fotos liefert der Bildwelt-Thread; Lizenzangaben in public/bilder/fotos/QUELLEN.md.
+import fs from 'node:fs';
+import path from 'node:path';
+interface Props { name: string; alt?: string; class?: string; eager?: boolean; sizes?: string; style?: string }
+const { name, alt = '', class: cls, eager = false, style } = Astro.props;
+const dir = path.join(process.cwd(), 'public', 'bilder', 'fotos');
+const ext = ['webp', 'jpg', 'jpeg', 'png'].find((e) => fs.existsSync(path.join(dir, `${name}.${e}`)));
+const src = ext ? `/bilder/fotos/${name}.${ext}` : null;
+---
+{src ? (
+  <div class:list={['foto', cls]} style={style}>
+    <img src={src} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" fetchpriority={eager ? 'high' : undefined} />
+  </div>
+) : (
+  <div class:list={['foto', 'foto-ph', cls]} style={style} role={alt ? 'img' : undefined} aria-label={alt || undefined} aria-hidden={alt ? undefined : 'true'} data-foto-fehlt={name}>
+    <svg viewBox="-4 -4 212 108" aria-hidden="true"><path d="M100 50 C 84 22, 66 12, 50 12 C 26 12, 11 30, 11 50 C 11 70, 26 88, 50 88 C 66 88, 84 78, 100 50 C 116 22, 134 12, 150 12 C 174 12, 189 30, 189 50 C 189 70, 174 88, 150 88 C 134 88, 116 78, 100 50 Z"/></svg>
+  </div>
+)}
