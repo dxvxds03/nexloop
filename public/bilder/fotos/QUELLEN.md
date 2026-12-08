@@ -11,7 +11,6 @@ Fehlt eine Datei, zeigt die Seite eine CI-Fläche (Tiefgrün mit Lime-Schleife) 
 | hero-akku-check | Akku-Check-Hero | quer, ca. 2400×1200 |
 | karte-modul | Startseite Einstieg Hersteller | 4:3 |
 | karte-scan | Startseite Einstieg Recycler, Schritt 03 | 4:3 |
-| karte-alltag | Startseite Einstieg Verbraucher | 4:3 |
 | karte-zelle | Startseite Kennzahl Rezyklat | hoch oder 4:3 |
 
-Lizenz und Quelle je Foto bitte hier eintragen.
+Zuordnung Bildplatz → Quellfoto: src/data/foto-plaetze.json, Urheber und Lizenz: src/data/fotos.json (aus dem Bildwelt-Paket, docs/bildwelt/). Das Impressum listet die genutzten Fotos daraus automatisch unter „Bildnachweise“.

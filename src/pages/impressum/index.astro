@@ -1,6 +1,14 @@
 ---
 import Rechtsseite from './_Rechtsseite.astro';
 import { TEAM, ANSCHRIFT, MAIL, KURS } from './_angaben';
+import fs from 'node:fs';
+import path from 'node:path';
+import plaetze from '../../data/foto-plaetze.json';
+import fotos from '../../data/fotos.json';
+// Bildnachweise: nur Fotos, deren Bildplatz tatsächlich in public/bilder/fotos liegt.
+const dir = path.join(process.cwd(), 'public', 'bilder', 'fotos');
+const genutzt = new Set(plaetze.filter((p) => ['webp', 'jpg'].some((e) => fs.existsSync(path.join(dir, `${p.name}.${e}`)))).map((p) => p.foto));
+const nachweise = fotos.filter((f) => genutzt.has(f.datei));
 ---
 <Rechtsseite title="Impressum" eyebrow="Anbieterkennzeichnung" description="Impressum von nexloop.eu: Angaben nach § 5 DDG und § 18 Abs. 2 MStV zum studentischen Projekt NEXLOOP an der Universität Paderborn.">
   <div class="hinweis">
@@ -28,6 +36,12 @@ import { TEAM, ANSCHRIFT, MAIL, KURS } from './_angaben';
 
   <h2>Haftung für Links</h2>
   <p>Diese Seite verlinkt auf Websites Dritter. Für deren Inhalte sind ausschließlich deren Betreiber verantwortlich. Zum Zeitpunkt der Verlinkung haben wir keine Rechtsverstöße erkannt. Sollten wir von einem Verstoß erfahren, entfernen wir den Link.</p>
+
+  <h2>Bildnachweise</h2>
+  <p>Fotos von Unsplash und Pexels, genutzt unter der <a href="https://unsplash.com/license">Unsplash-Lizenz</a> bzw. der <a href="https://www.pexels.com/license/">Pexels-Lizenz</a>. Die abgebildeten Personen, Marken und Produkte stehen in keiner Verbindung zu NEXLOOP.</p>
+  <ul>
+    {nachweise.map((f) => <li>{f.motiv}: <a href={f.seite}>{f.fotograf}</a> ({f.quelle === 'pexels' ? 'Pexels' : 'Unsplash'})</li>)}
+  </ul>
 
   <h2>Urheberrecht</h2>
   <p>Texte, Grafiken und das Siegel „Built for Recycling“ auf dieser Seite hat das Projektteam selbst erstellt. Eine Weiterverwendung außerhalb des privaten Gebrauchs bitte vorher per E-Mail anfragen.</p>
