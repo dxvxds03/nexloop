@@ -31,7 +31,7 @@ for size in [1080, 400, 320, 256, 200]:
       <div style="width:62%;transform:translateX(-2.5%)">{loop()}</div></div>'''))
 # 2 LinkedIn company cover 1512x256
 frames.append(('linkedin-cover-1512x256', 1512, 256, f'''<div style="width:100%;height:100%;background:var(--ink);color:#EAF2E3">
-  <svg viewBox="-4 -4 212 108" style="position:absolute;right:-150px;top:-95px;width:820px;opacity:1" overflow="visible"><path d="{LOOP_D}" fill="none" stroke="#B5E34B" stroke-opacity=".16" stroke-width="9" stroke-linejoin="round"/></svg>
+  <img src="../../../public/bilder/fotos/industriebatterien-pruefung-1600.webp" style="position:absolute;object-fit:cover;left:880px;top:0;width:632px;height:256px;object-position:50% 40%"><div style="position:absolute;left:880px;top:0;width:632px;height:256px;background:linear-gradient(90deg,#14261C 0%,rgba(20,38,28,.55) 45%,rgba(20,38,28,.15) 100%)"></div>
   <div style="position:absolute;left:360px;top:52px">
     <div class="eyebrow" style="font-size:15px;color:var(--lime)">Built for Recycling · nexloop.eu</div>
     <div style="font-size:44px;font-weight:700;letter-spacing:-.015em;margin-top:14px;line-height:1.05">Jede Batterie kennt ihren <u>Weg&nbsp;zurück.</u></div>
@@ -41,8 +41,10 @@ frames.append(('linkedin-cover-1512x256', 1512, 256, f'''<div style="width:100%;
 </div>'''))
 # 3 LinkedIn personal banner 1584x396 (team)
 frames.append(('linkedin-team-banner-1584x396', 1584, 396, f'''<div style="width:100%;height:100%;background:#fff">
-  <div style="position:absolute;left:1150px;top:40px;width:330px;height:330px;border-radius:50%;background:var(--lime)"></div>
-  <div style="position:absolute;left:1210px;top:58px;width:290px;height:290px">{uniq(seal["2"],"t")}</div>
+  <img src="../../../public/bilder/fotos/recyclinganlage-foerderband-1600.webp" style="position:absolute;object-fit:cover;left:1080px;top:0;width:504px;height:396px">
+  <div style="position:absolute;left:1080px;top:0;width:180px;height:396px;background:linear-gradient(90deg,#fff,rgba(255,255,255,0))"></div>
+  <div style="position:absolute;left:1180px;top:40px;width:330px;height:330px;border-radius:50%;background:var(--lime);opacity:.0"></div>
+  <div style="position:absolute;left:1150px;top:88px;width:220px;height:220px;border-radius:50%;box-shadow:0 0 0 18px var(--lime)">{uniq(seal["2"],"t")}</div>
   <div style="position:absolute;left:430px;top:66px">
     <div style="font-size:44px">{wm('#14261C')}</div>
     <div style="font-size:50px;font-weight:800;letter-spacing:-.02em;margin-top:26px;line-height:1.04">Jede Batterie kennt<br>ihren <u>Weg zurück.</u></div>
@@ -83,8 +85,9 @@ frames.append(('vorlage-instagram-akku-check-1080x1350', 1080, 1350, f'''<div st
   </div>
 </div>'''))
 frames.append(('vorlage-instagram-wissen-1080x1350', 1080, 1350, f'''<div style="width:100%;height:100%;background:var(--ink);color:#EAF2E3;padding:84px 80px">
-  <div class="eyebrow" style="font-size:24px;color:var(--lime)">Wissen · EU-Batterieverordnung</div>
-  <div style="font-size:84px;font-weight:800;letter-spacing:-.025em;line-height:1;margin-top:26px">Ab 2031 muss<br>Rezyklat in<br><u>neue Batterien.</u></div>
+  <img src="../../../public/bilder/fotos/rundzellen-nah-1600.webp" style="position:absolute;object-fit:cover;left:0;top:0;width:1080px;height:560px"><div style="position:absolute;left:0;top:0;width:1080px;height:562px;background:linear-gradient(180deg,rgba(20,38,28,.55) 0%,rgba(20,38,28,.35) 45%,#14261C 100%)"></div>
+  <div style="position:relative"><div class="eyebrow" style="font-size:24px;color:var(--lime)">Wissen · EU-Batterieverordnung</div>
+  <div style="font-size:84px;font-weight:800;letter-spacing:-.025em;line-height:1;margin-top:26px">Ab 2031 muss<br>Rezyklat in<br><u>neue Batterien.</u></div></div>
   <div style="position:absolute;left:80px;right:80px;top:560px;display:grid;grid-template-columns:repeat(3,1fr);gap:28px">
     {''.join(f'<div style="border-top:3px solid var(--lime);padding-top:22px"><div style="font-size:120px;font-weight:800;letter-spacing:-.03em;line-height:1">{v}<span style="font-size:60px">&#8239;%</span></div><div class="eyebrow" style="font-size:24px;margin-top:12px;color:#A3B3A8">{n}</div></div>' for v,n in [('16','Kobalt'),('6','Lithium'),('6','Nickel')])}
   </div>
@@ -94,12 +97,24 @@ frames.append(('vorlage-instagram-wissen-1080x1350', 1080, 1350, f'''<div style=
     <div style="font-size:34px">{wm('#EAF2E3')}</div>
   </div>
 </div>'''))
+frames.append(('vorlage-instagram-foto-1080x1350', 1080, 1350, f'''<div style="width:100%;height:100%;background:var(--ink);color:#EAF2E3">
+  <img src="../../../public/bilder/fotos/akku-sammelbox-1600.webp" style="position:absolute;object-fit:cover;left:0;top:0;width:1080px;height:1350px;object-position:40% 50%">
+  <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,38,28,0) 30%,rgba(20,38,28,.85) 62%,#14261C 100%)"></div>
+  <div style="position:absolute;left:80px;right:80px;bottom:200px">
+    <div class="eyebrow" style="font-size:24px;color:var(--lime)">Akku-Wissen</div>
+    <div style="font-size:92px;font-weight:800;letter-spacing:-.025em;line-height:.98;margin-top:22px">Wohin mit dem<br><u>alten Akku?</u></div>
+  </div>
+  <div style="position:absolute;left:80px;bottom:72px;right:80px;display:flex;justify-content:space-between;align-items:center">
+    <div style="background:var(--lime);color:var(--ink);border-radius:999px;padding:18px 32px;font-size:28px;font-weight:700">Mehr im Link in Bio</div>
+    <div style="font-size:34px">{wm('#EAF2E3')}</div>
+  </div>
+</div>'''))
 frames.append(('vorlage-linkedin-post-1200x627', 1200, 627, f'''<div style="width:100%;height:100%;background:#fff;padding:64px 70px">
-  <div style="position:absolute;left:800px;top:120px;width:380px;height:380px;border-radius:50%;background:var(--lime)"></div>
-  <div style="position:absolute;left:850px;top:140px;width:320px;height:320px">{uniq(seal["3"],"l")}</div>
+  <img src="../../../public/bilder/fotos/e-auto-batteriekomponenten-1600.webp" style="position:absolute;object-fit:cover;left:780px;top:0;width:420px;height:627px">
+  <div style="position:absolute;left:690px;top:404px;width:170px;height:170px;border-radius:50%;box-shadow:0 0 0 14px var(--lime)">{uniq(seal["3"],"l")}</div>
   <div class="eyebrow" style="font-size:18px;color:var(--leaf)">Batteriepass · ab 18.02.2027</div>
-  <div style="font-size:58px;font-weight:800;letter-spacing:-.02em;line-height:1.02;margin-top:20px;max-width:700px">Der Batteriepass sagt,<br>was drin ist. Wir sagen,<br><u>wie es rausgeht.</u></div>
-  <div style="font-size:24px;line-height:1.35;margin-top:26px;max-width:640px;color:#3E4D44">Bindertyp, Dotierung, Zellaufbau: die Daten, mit denen ein Recycler seine Anlage je Charge einstellt.</div>
+  <div style="font-size:58px;font-weight:800;letter-spacing:-.02em;line-height:1.02;margin-top:20px;max-width:680px">Der Batteriepass sagt,<br>was drin ist. Wir sagen,<br><u>wie es rausgeht.</u></div>
+  <div style="font-size:24px;line-height:1.35;margin-top:26px;max-width:600px;color:#3E4D44">Bindertyp, Dotierung, Zellaufbau: die Daten, mit denen ein Recycler seine Anlage je Charge einstellt.</div>
   <div style="position:absolute;left:70px;bottom:50px;font-size:30px">{wm('#14261C')}</div>
 </div>'''))
 
