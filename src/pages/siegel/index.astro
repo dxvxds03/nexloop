@@ -43,8 +43,8 @@ const levels = [
   .level { display: grid; grid-template-columns: 240px 1fr; gap: clamp(24px, 5vw, 72px); align-items: center }
   .level-copy { display: grid; gap: 16px }
   .checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px }
-  .checks li { padding-left: 32px; position: relative }
-  .checks li::before { content: ""; position: absolute; left: 0; top: 5px; width: 18px; height: 18px; border-radius: 50%; background: var(--white); border: 5px solid var(--lime); box-shadow: 0 0 0 1.5px var(--ink) }
+  .checks li { padding-left: 38px; position: relative }
+  .checks li::before { content: "✓"; position: absolute; left: 0; top: .1em; width: 24px; height: 24px; border-radius: 50%; background: var(--lime); color: var(--ink); display: grid; place-items: center; font-size: 13px; font-weight: 800; line-height: 1 }
   .bg-ink :global(.btn-ghost) { color: var(--white); border-color: rgba(255,255,255,.4) }
   @media (max-width: 700px) { .level { grid-template-columns: 1fr } }
 </style>
