@@ -20,12 +20,13 @@ interface Scene {
   illu?: string; // Illustration aus der Bildwelt, im Vollbild auf Lime-Kreis
   vo?: boolean; // hat Sprechertext (public/vo/NN.mp3, NN = Position im Film)
   outro?: boolean;
-  lines?: string[]; // Nutzen in drei Zeilen, ohne Sprecher
+  lines?: string[]; // Nutzen in drei Zeilen
   voN?: number; // Nummer der Sprecherdatei
   dur?: number; // ms, Einstellungen ohne Klick
   focus?: string; // Kamera-Ziel (data-tour)
   clicks?: string[]; // Ziele, die der Mauszeiger nacheinander anklickt (data-tour)
   maxZoom?: number;
+  spot?: boolean; // Ziel hervorheben, Rest abdunkeln (Standard: ja)
   hold?: number; // ms nach dem letzten Klick
   enter?: (d: (a: Action) => void) => void;
   leave?: (d: (a: Action) => void) => void;
@@ -63,9 +64,14 @@ const SCENES: Scene[] = [
     auto: (d) => d({ type: 'drawer', id: 'NXL-LFP-2027-04812' }),
   },
   {
-    focus: 'drawer-seal', dur: 5200, maxZoom: 1.9,
+    focus: 'drawer-top', dur: 5200, maxZoom: 2.1,
     title: 'Jede Batterie|mit *Steckbrief.*',
     text: 'Direkt vom Hersteller, über das Siegel.',
+    enter: (d) => { d({ type: 'go', view: 'charge' }); d({ type: 'drawer', id: 'NXL-LFP-2027-04812' }); },
+  },
+  {
+    focus: 'drawer-drawing', dur: 5000, maxZoom: 2.3,
+    title: 'Mit Zeichnung: *hier öffnen.*',
     enter: (d) => { d({ type: 'go', view: 'charge' }); d({ type: 'drawer', id: 'NXL-LFP-2027-04812' }); },
     leave: (d) => d({ type: 'drawer', id: null }),
   },
@@ -76,14 +82,14 @@ const SCENES: Scene[] = [
     enter: (d) => { d({ type: 'go', view: 'charge' }); d({ type: 'scanner', open: false }); },
   },
   {
-    focus: 'sort', clicks: ['sort-btn'], maxZoom: 2,
+    focus: 'sort', clicks: ['sort-btn'], maxZoom: 2.6,
     title: 'Ein Auftrag|fürs *Handgerät.*',
     enter: (d) => { d({ type: 'go', view: 'charge' }); d({ type: 'drawer', id: null }); d({ type: 'scanner', open: false }); },
     done: (s) => s.scanner,
     auto: (d) => d({ type: 'scanner', open: true }),
   },
   {
-    focus: 'device', clicks: ['device-miss', 'device-confirm', 'device-target', 'device-confirm'], maxZoom: 1.6,
+    spot: false, focus: 'device', clicks: ['device-miss', 'device-confirm', 'device-target', 'device-confirm'], maxZoom: 1.6,
     title: 'Rot bleibt|liegen. *Grün*|kommt raus.',
     enter: (d) => { d({ type: 'go', view: 'charge' }); d({ type: 'scanner', open: true }); },
     done: (s) => s.sorted.includes('NXL-LFP-2027-04812'),
@@ -97,7 +103,7 @@ const SCENES: Scene[] = [
     enter: (d) => { d({ type: 'go', view: 'charge' }); d({ type: 'sortAll' }); d({ type: 'scanner', open: false }); },
   },
   {
-    focus: 'recipe', clicks: ['send-btn'], maxZoom: 1.8, hold: 4600,
+    focus: 'recipe', clicks: ['send-btn'], maxZoom: 2.2, hold: 4600,
     title: 'Das Rezept geht|*verschlüsselt*|raus.',
     text: 'Berechnet aus den Herstellerdaten.',
     enter: (d) => { d({ type: 'go', view: 'charge' }); d({ type: 'sortAll' }); d({ type: 'scanner', open: false }); },
@@ -123,7 +129,7 @@ const SCENES: Scene[] = [
 ];
 
 const PHOTOS = SCENES.flatMap((s) => (s.illu ? [`/illus/${s.illu}.webp`] : []));
-{ let n = 0; for (const sc of SCENES) if (!sc.lines) sc.voN = ++n; }
+{ let n = 0; for (const sc of SCENES) sc.voN = ++n; }
 const voSrc = (n: number) => `/vo/${String(n).padStart(2, '0')}.mp3`;
 const MUSIC = '/musik.mp3';
 const CLICK_FIRST = 2300, CLICK_GAP = 1800, CLICK_MOVE = 850;
@@ -159,7 +165,7 @@ export function Tour() {
   useEffect(() => { PHOTOS.forEach((src) => { const i = new Image(); i.src = src; }); }, []);
   const start = () => {
     const a = new Audio(MUSIC);
-    a.loop = true; a.volume = 0.22;
+    a.loop = true; a.volume = 0.14;
     a.play().catch(() => {});
     audio.current = a;
     setPhase('film');
@@ -177,15 +183,12 @@ export function Tour() {
   );
 }
 
-/** Start- und Endseite im Stil des Website-Heros: Video im gerundeten Rahmen, große Wortmarke, ein Button. */
+/** Start- und Endseite im Stil des Website-Heros: Foto im gerundeten Rahmen, große Wortmarke, ein Button. */
 function Hero({ title, cta, onCta, children }: { title: string; cta: string; onCta: () => void; children?: React.ReactNode }) {
   return (
     <div className="hero">
       <div className="hero-frame">
-        <video className="hero-vid" poster="/video/recycler.jpg" autoPlay muted loop playsInline preload="auto" aria-hidden="true" tabIndex={-1}>
-          <source src="/video/recycler-1080.mp4" type="video/mp4" media="(min-width: 900px)" />
-          <source src="/video/recycler-720.mp4" type="video/mp4" />
-        </video>
+        <img className="hero-vid" src="/video/recycler.jpg" alt="" aria-hidden="true" />
         <div className="hero-shade" aria-hidden="true" />
         <Wordmark animate className="hero-wm" />
         <div className="hero-body">
@@ -235,6 +238,7 @@ function Film({ audio, onEnd }: { audio: React.RefObject<HTMLAudioElement | null
   const [winRef, st] = useSize(); // das Fenster, in dem die App läuft
   const [cam, setCam] = useState<Cam>({ x: 0, y: 0, z: st.w / W });
   const [settled, setSettled] = useState(false);
+  const [spot, setSpot] = useState<{ x: number; y: number; w: number; h: number } | null>(null);
   const [paused, setPaused] = useState(false);
   const [muted, setMuted] = useState(false);
   const [elapsed, setElapsed] = useState(0);
@@ -260,6 +264,7 @@ function Film({ audio, onEnd }: { audio: React.RefObject<HTMLAudioElement | null
   // Einstellung betreten
   useEffect(() => {
     setSettled(false);
+    setSpot(null);
     setElapsed(0);
     elapsedRef.current = 0;
     clicked.current = 0; moved.current = 0; leaving.current = false;
@@ -303,6 +308,7 @@ function Film({ audio, onEnd }: { audio: React.RefObject<HTMLAudioElement | null
       x = Math.min(0, Math.max(st.w - z * W, x));
       y = Math.min(0, Math.max(st.h - z * H, y));
       setCam({ x, y, z });
+      if (scene.spot !== false) { const m = 10; setSpot({ x: x + z * a.x - m, y: y + z * a.y - m, w: z * a.w + 2 * m, h: z * a.h + 2 * m }); }
       setTimeout(() => setSettled(true), 1100);
     });
   };
@@ -387,6 +393,7 @@ function Film({ audio, onEnd }: { audio: React.RefObject<HTMLAudioElement | null
             <div className="cam" style={{ transform: `translate3d(${cam.x}px, ${cam.y}px, 0) scale(${cam.z})`, height: H, ['--dev-scale' as string]: Math.min(1, (H - 24) / 746) }} ref={appRef}>
               <App embedded />
             </div>
+            <div className={`spot ${spot && !full ? 'is-on' : ''}`} style={spot ? { left: spot.x, top: spot.y, width: spot.w, height: spot.h } : undefined} aria-hidden="true" />
             <div className={`cursor ${cursor.on && !full ? 'is-on' : ''}`} style={{ transform: `translate3d(${cursor.x}px, ${cursor.y}px, 0)` }} aria-hidden="true">
               {cursor.hit > 0 && <i key={cursor.hit} className="cursor-hit" />}
               <svg width="26" height="26" viewBox="0 0 24 24"><path d="M5 3l14 8.5-6.2 1.3L9.6 19z" fill="#fff" stroke="#14261C" strokeWidth="1.4" strokeLinejoin="round" /></svg>
@@ -446,7 +453,7 @@ function Film({ audio, onEnd }: { audio: React.RefObject<HTMLAudioElement | null
 
 /** Ziel im Scrollbereich der App sichtbar machen, ohne das Fenster selbst zu verschieben. */
 function reveal(el: HTMLElement, z: number) {
-  const sc = el.closest<HTMLElement>('.content');
+  const sc = el.closest<HTMLElement>('.drawer, .content');
   if (!sc) return;
   const e = el.getBoundingClientRect(), r = sc.getBoundingClientRect();
   const top = (e.top - r.top) / z + sc.scrollTop, h = e.height / z;

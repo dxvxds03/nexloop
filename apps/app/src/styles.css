@@ -523,3 +523,15 @@ small { font-size: 12px }
   .shot-text h2, .nutzen p, .illu-text h2 { white-space: normal; text-wrap: balance }
 }
 .link.more { margin-top: 10px; align-self: flex-start }
+
+/* Steckbrief: Zeichnung */
+.drawer-top { display: flex; flex-direction: column; gap: 18px }
+.drawing { border: 1px solid var(--line); border-radius: 12px; padding: 14px; background: var(--bg) }
+.drawing-h { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px }
+.drawing-h h4 { margin: 0; font-size: 12px; text-transform: uppercase; letter-spacing: .04em }
+.drawing-h .muted { font-size: 11.5px }
+.drawing-svg { display: block; width: 100% }
+.drawing-note { margin: 6px 0 0; display: flex; gap: 7px; align-items: flex-start; font-size: 12.5px; font-weight: 550 }
+/* Film: Ziel hervorheben */
+.spot { position: absolute; z-index: 70; border-radius: 16px; box-shadow: 0 0 0 200vmax rgba(20,38,28,0); opacity: 0; pointer-events: none; transition: box-shadow .7s ease .5s, opacity .2s }
+.spot.is-on { opacity: 1; box-shadow: 0 0 0 200vmax rgba(20,38,28,.42) }
