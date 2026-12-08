@@ -14,9 +14,9 @@
   "routes": [{ "pattern": "app.nexloop.eu", "custom_domain": true }],
   "workers_dev": false,
   "vars": {
-    // Supabase-Projekt für den Login (EU). Der Publishable Key ist öffentlich gedacht.
-    "SUPABASE_URL": "",
-    "SUPABASE_KEY": ""
+    // Supabase-Projekt „NEXLOOP WEBSITE“ (eu-west-1). Der Publishable Key ist öffentlich gedacht.
+    "SUPABASE_URL": "https://mnabcmknzmpugdxuevfm.supabase.co",
+    "SUPABASE_KEY": "sb_publishable_E0Ss_Ne0py6zpAxaxfLG1Q_qFrCMOSW"
   },
   "observability": { "enabled": true }
 }
