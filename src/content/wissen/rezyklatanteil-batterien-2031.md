@@ -20,7 +20,7 @@ cta:
   eyebrow: "Für Batteriehersteller und OEMs"
   heading: "Ihr Rezyklat kommt zurück"
   text: "Mit dem Siegel „Built for Recycling“ werden Ihre Altbatterien dort verarbeitet, wo die Daten zu Ihrer Zellchemie ankommen, und das zurückgewonnene Material kann gezielt zu Ihnen zurückfließen."
-  label: "Pilotplatz anfragen"
+  label: "Siegel anfragen"
   href: "/hersteller/"
 faq:
   - q: "Welche Mindestanteile an Rezyklat gelten ab 2031?"

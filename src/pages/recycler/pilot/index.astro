@@ -15,7 +15,7 @@ const steps = [
   { v: 'pyro', l: 'Pyrometallurgie' },
 ];
 const chems = ['LFP', 'NMC oder NCA', 'LMO', 'Gemischt oder unbekannt'];
-const interests = [...PLANS.map((p) => ({ v: p.id, l: p.name, s: `${p.price} ${p.unit}` })), { v: 'testlauf', l: 'Testlauf mit eigenem Material', s: 'in der Pilotphase' }];
+const interests = [...PLANS.map((p) => ({ v: p.id, l: p.name, s: `${p.price} ${p.unit}` })), { v: 'testlauf', l: 'Testlauf mit eigenem Material', s: 'vor Vertragsbeginn' }];
 const wtpBases = [
   { v: 'daten-jahr', l: 'Datenzugang, pro Standort und Jahr' },
   { v: 'modul-einmalig', l: 'Anlagenmodul, einmalig' },
@@ -27,7 +27,7 @@ const wtpQs = [
   { n: 'wtp_too_expensive', l: 'Ab welchem Preis wäre es zu teuer, um es zu kaufen?' },
 ];
 ---
-<Site title="Pilotplatz anfragen: Recycler" description="Fragen Sie einen Pilotplatz für NEXLOOP an: Recyclingdaten pro Charge und Anlagenmodule für Batterierecycler." segment="recycler" noindex>
+<Site title="Datenzugang anfragen: Recycler" description="Fragen Sie NEXLOOP an: Recyclingdaten pro Charge und Anlagenmodule für Batterierecycler." segment="recycler" noindex>
   <script slot="head" is:inline>
     // Variante aus T2 (Landingpage) übernehmen, damit die Anfrage dem Hero zugeordnet werden kann. Keine neue Zuteilung.
     (function () { var v = new URLSearchParams(location.search).get('v'); if (v === 't2-a' || v === 't2-b') window.__nxv = v; })();
@@ -36,11 +36,9 @@ const wtpQs = [
   <section class="section-tight">
     <div class="wrap layout">
       <aside class="intro">
-        <p class="eyebrow">Pilotphase 2027</p>
-        <h1>Pilotplatz <span class="mark">anfragen.</span></h1>
+        <h1>Datenzugang <span class="mark">anfragen.</span></h1>
         <p class="lede">Erzählen Sie uns in zwei Minuten, was Sie verarbeiten und was Ihnen fehlt. Wir melden uns innerhalb von zwei Werktagen.</p>
         <ul class="checks">
-          <li>Kostenfrei in der Pilotphase</li>
           <li>Testlauf mit Ihrem eigenen Material</li>
           <li>Unverbindlich, keine Zahlungsdaten</li>
         </ul>
@@ -123,7 +121,7 @@ const wtpQs = [
 
         <label class="choice"><input type="checkbox" name="contact_ok" value="ja"><span>Sie dürfen mich für ein kurzes Gespräch (ca. 20 Minuten) kontaktieren.</span></label>
 
-        <button class="btn btn-primary btn-lg" type="submit">Pilotplatz anfragen<span class="arr" aria-hidden="true">→</span></button>
+        <button class="btn btn-primary btn-lg" type="submit">Jetzt anfragen<span class="arr" aria-hidden="true">→</span></button>
         <p class="consent">Mit dem Absenden stimmen Sie zu, dass wir Ihre Angaben zur Bearbeitung der Anfrage speichern. Details in der <a href="/datenschutz/">Datenschutzerklärung</a>.</p>
       </form>
     </div>

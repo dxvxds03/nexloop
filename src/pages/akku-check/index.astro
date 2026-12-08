@@ -51,7 +51,7 @@ const description =
 >
   <PhotoHero image="akku-sammelbox" size="m" pos="50% 40%">
     <h1>Welchen Akku würdest du <span class="mark">kaufen?</span></h1>
-    <p class="lede">Stell dir vor, der Akku deines E-Bikes ist am Ende und du brauchst Ersatz. Im Shop findest du zwei passende Modelle. Welchen nimmst du?</p>
+    <p class="lede">Dein E-Bike braucht einen neuen Akku. Zwei Modelle passen. Welchen nimmst du?</p>
     <div class="actions"><a class="btn btn-primary btn-lg" href="#check" data-cta="akku-check-hero-start" data-cta-pos="hero">Zum Vergleich<span class="arr" aria-hidden="true">↓</span></a></div>
   </PhotoHero>
 
@@ -94,7 +94,6 @@ const description =
       </div>
 
       <form id="warum" class="card warum" data-form="akku-check" hidden aria-labelledby="warum-titel">
-        <p class="eyebrow">Schritt 2 von 2</p>
         <h2 class="h3" id="warum-titel" tabindex="-1">Danke! Was war für dich ausschlaggebend?</h2>
         {(['siegel', 'standard'] as const).map((wahl) => (
           <fieldset data-reasons={wahl} hidden disabled>

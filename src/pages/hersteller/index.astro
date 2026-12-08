@@ -13,19 +13,19 @@ const heroes = [
   {
     v: 't1-a', motiv: 'rezyklat',
     h1: ['Ihr Rezyklat', 'kommt zurück.'],
-    lede: 'Mit dem Siegel „Built for Recycling“ fließen Lithium, Nickel und Kobalt aus Ihren Altbatterien gezielt an Sie zurück, statt anonym am Rohstoffmarkt zu landen.',
+    lede: 'Mit dem Siegel „Built for Recycling“ fließen Lithium, Nickel und Kobalt aus Ihren Altbatterien gezielt an Sie zurück.',
     pill: 'Rücklauf · Charge 2027-04812 → Hersteller',
   },
   {
     v: 't1-b', motiv: 'quote',
     h1: ['Rezyklatquote 2031', 'sicher erfüllen.'],
-    lede: 'Ab 2031 brauchen neue Batterien Mindestanteile an recyceltem Kobalt, Lithium und Nickel. Sichern Sie sich das Material aus Ihren eigenen Batterien, bevor Sie es teuer zukaufen müssen.',
+    lede: 'Sichern Sie sich das Material aus Ihren eigenen Batterien, bevor Sie es ab 2031 teuer zukaufen müssen.',
     pill: 'Co 16 % · Li 6 % · Ni 6 % ab 2031',
   },
   {
     v: 't1-c', motiv: 'nachhaltigkeit',
     h1: ['Nachhaltigkeit,', 'die man belegen kann.'],
-    lede: 'Das Siegel macht nachprüfbar, wie recyclinggerecht Ihre Batterie dokumentiert und gebaut ist. Per QR-Code, für Kunden, Handel und Recycler.',
+    lede: 'Das Siegel zeigt per QR-Code, wie recyclinggerecht Ihre Batterie gebaut ist.',
     pill: 'Siegel · per QR-Code nachprüfbar',
   },
 ];
@@ -63,7 +63,7 @@ const jsonLd = {
   description="Das Siegel „Built for Recycling“ für Batteriehersteller, OEMs und Verbauer: Recyclingdaten hinterlegen, Rezyklatquote 2031 vorbereiten, eigenes Material zurückholen."
   segment="hersteller"
   experiment="t1"
-  headerCta={{ href: '/hersteller/pilot/', label: 'Pilotplatz anfragen', id: 'hersteller-header-pilot' }}
+  headerCta={{ href: '/hersteller/pilot/', label: 'Siegel anfragen', id: 'hersteller-header-pilot' }}
   jsonLd={jsonLd}
 >
   <!-- Hero (Test T1, drei Varianten) -->
@@ -75,13 +75,8 @@ const jsonLd = {
       </div>
     ))}
     <div class="actions">
-      <Cta href="/hersteller/pilot/" id="hersteller-hero-pilot" pos="hero">Pilotplatz anfragen</Cta>
-      <Cta href="/hersteller/preise/" id="hersteller-hero-preise" pos="hero" variant="ghost" arrow={false}>Preise ansehen</Cta>
+      <Cta href="/hersteller/pilot/" id="hersteller-hero-pilot" pos="hero">Siegel anfragen</Cta>
     </div>
-    <Fragment slot="facts">
-      <div class="fact"><b>2031</b><span>Mindestanteile an Rezyklat in neuen Batterien werden Pflicht.</span></div>
-      <div class="fact fact-seal"><Seal level={2} size={64} /><span>Siegel in vier Stufen, Level 1 kostenlos.</span></div>
-    </Fragment>
   </PhotoHero>
 
   <!-- Nutzen -->
@@ -104,7 +99,6 @@ const jsonLd = {
   <section class="section bg-ink">
     <div class="wrap reg">
       <div class="section-head">
-        <p class="eyebrow">EU-Batterieverordnung 2023/1542</p>
         <h2>Ab 2031 zählt, woher Ihr Material kommt.</h2>
         <p class="lede">Neue Industriebatterien über 2 kWh, Starterbatterien und Batterien für Elektrofahrzeuge müssen dann einen Mindestanteil an Rezyklat enthalten. Den Anteil müssen Sie nachweisen.</p>
       </div>
@@ -123,7 +117,6 @@ const jsonLd = {
   <section class="section">
     <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow">So funktioniert es</p>
         <h2>Einmal Daten hinterlegen. Jede Batterie findet zurück.</h2>
       </div>
       <div class="how">
@@ -145,7 +138,6 @@ const jsonLd = {
     <div class="wrap trust">
       <Foto name="labor-laptop" class="trust-img" />
       <div class="trust-copy">
-        <p class="eyebrow">Vertraulichkeit</p>
         <h2>Ihre Rezeptur bleibt Ihre Rezeptur.</h2>
         <ul class="checks">
           <li>Daten nur für Chargen, die tatsächlich beim Recycler ankommen</li>
@@ -161,7 +153,6 @@ const jsonLd = {
   <section class="section" data-track-view="pricing_view" data-props='{"bereich":"hersteller-stufen"}'>
     <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow">Stufen</p>
         <h2>Starten Sie mit Level 1. Steigen Sie auf, wann Sie wollen.</h2>
       </div>
       <div class="grid g4">
@@ -184,11 +175,10 @@ const jsonLd = {
   <section class="section bg-lime">
     <div class="wrap pilot">
       <div class="section-head">
-        <p class="eyebrow" style="color:var(--ink)">Pilotprogramm 2027</p>
-        <h2>Gestalten Sie das Siegel mit.</h2>
-        <p class="lede" style="color:var(--ink)">Wir suchen Hersteller, die das Siegel mit einem ersten Batteriemodell erproben. Sie erzählen uns, was Sie brauchen, wir bauen es mit Ihnen.</p>
+        <h2>Bringen Sie Ihre Batterie ins Siegel.</h2>
+        <p class="lede" style="color:var(--ink)">Starten Sie mit einem Batteriemodell und der Stufe, die zu Ihnen passt. Die Anfrage dauert zwei Minuten.</p>
         <div class="actions">
-          <Cta href="/hersteller/pilot/" id="hersteller-pilot-pilot" pos="pilot" variant="dark">Pilotplatz anfragen</Cta>
+          <Cta href="/hersteller/pilot/" id="hersteller-pilot-pilot" pos="pilot" variant="dark">Siegel anfragen</Cta>
         </div>
       </div>
     </div>
@@ -198,7 +188,6 @@ const jsonLd = {
   <section class="section">
     <div class="wrap faq-wrap">
       <div class="section-head">
-        <p class="eyebrow">Häufige Fragen</p>
         <h2>Was Hersteller uns fragen.</h2>
       </div>
       <div class="faq">
@@ -216,8 +205,8 @@ const jsonLd = {
   <section class="section-tight bg-ink">
     <div class="wrap nl-band">
       <div>
-        <h2>Noch nicht so weit?</h2>
-        <p class="lede">Wir melden uns, wenn das Siegel startet.</p>
+        <h2>Auf dem Laufenden bleiben.</h2>
+        <p class="lede">Neuigkeiten zu Siegel, Batteriepass und Rezyklatquoten.</p>
       </div>
       <NewsletterForm source="hersteller-band" dark />
     </div>
@@ -225,7 +214,6 @@ const jsonLd = {
 </Site>
 
 <style>
-  .fact-seal { grid-template-columns: 64px 1fr; align-items: center; gap: 12px }
 
   .hero { padding-block: clamp(48px, 7vw, 96px) clamp(40px, 5vw, 64px); overflow: hidden }
   .hero-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(32px, 5vw, 64px); align-items: center }

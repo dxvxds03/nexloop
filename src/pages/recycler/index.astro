@@ -39,8 +39,8 @@ const faq = [
   { q: 'Was ist mit dem Batteriepass?', a: 'Der digitale Batteriepass wird ab dem 18. Februar 2027 für neu in Verkehr gebrachte E-Auto-Batterien, Industriebatterien über 2 kWh und Batterien leichter Verkehrsmittel Pflicht. Die Batterien, die Sie heute und in den nächsten Jahren annehmen, haben in aller Regel keinen. NEXLOOP ergänzt den Pass um prozessnahe Daten je Charge und liefert sie direkt an Ihre Anlage.' },
   { q: 'Wie bleiben die Herstellerdaten vertraulich?', a: 'Daten werden nur für Batterien freigegeben, die tatsächlich bei Ihnen angeliefert und gescannt wurden. Mit der Prozess-Schnittstelle gehen sie verschlüsselt direkt in die Anlagensteuerung und sind nicht für Menschen lesbar.' },
   { q: 'Funktioniert das mit meiner Anlage?', a: 'Die Prozess-Schnittstelle ist herstellerunabhängig und spricht OPC UA. Bevor Sie sich entscheiden, testen wir mit Ihrem eigenen Material, was die Daten in Ihrem Prozess bringen.' },
-  { q: 'Welche Zellchemien werden abgedeckt?', a: 'Lithium-Ionen-Batterien aller gängigen Chemien, also LFP, NMC, NCA und LMO. Den Schwerpunkt der Pilotphase legen wir auf LFP und NMC aus E-Mobilität und stationären Speichern.' },
-  { q: 'Was kostet die Teilnahme an der Pilotphase?', a: 'Die Pilotphase ist für Sie kostenfrei. Wir suchen Recycler, die mit uns testen, welche Daten im Alltag den größten Unterschied machen.' },
+  { q: 'Welche Zellchemien werden abgedeckt?', a: 'Lithium-Ionen-Batterien aller gängigen Chemien, also LFP, NMC, NCA und LMO. Der Schwerpunkt liegt auf LFP und NMC aus E-Mobilität und stationären Speichern.' },
+  { q: 'Kann ich NEXLOOP vor dem Kauf testen?', a: 'Ja. Vor einem Vertrag testen wir mit Ihrem eigenen Material, welche Daten bei Ihnen den größten Unterschied machen.' },
 ];
 
 const faqLd = {
@@ -58,7 +58,7 @@ const serviceLd = {
   description="NEXLOOP liefert Batterierecyclern die Zelldaten der Hersteller pro Charge: Chemie, Binder, Aufbau und Sicherheitshinweise, verschlüsselt direkt an die Anlage."
   segment="recycler"
   experiment="t2"
-  headerCta={{ href: '/recycler/pilot/', label: 'Pilotplatz anfragen', id: 'recycler-header-pilot' }}
+  headerCta={{ href: '/recycler/pilot/', label: 'Jetzt anfragen', id: 'recycler-header-pilot' }}
   jsonLd={faqLd}
 >
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(serviceLd)} />
@@ -67,34 +67,21 @@ const serviceLd = {
   <PhotoHero image="industriebatterien-pruefung" pos="60% 50%">
     <div data-only="t2-a" class="hero-text">
       <h1>Mehr Ausbeute <span class="mark">pro Charge.</span></h1>
-      <p class="lede">NEXLOOP liefert Ihnen die Zelldaten der Hersteller für jede angelieferte Batterie: genaue Chemie, Binder und Aufbau. So bilden Sie sortenreine Chargen und holen mehr Material heraus.</p>
+      <p class="lede">Mit den Zelldaten der Hersteller bilden Sie sortenreine Chargen und holen mehr Material heraus.</p>
     </div>
     <div data-only="t2-b" class="hero-text">
       <h1>Weniger Brandrisiko <span class="mark">im Wareneingang.</span></h1>
-      <p class="lede">NEXLOOP zeigt Ihnen beim Scan, was wirklich angeliefert wird: Chemie, Bauform und Sicherheitshinweise je Batterie. Abweichungen fallen bei der Annahme auf, nicht erst in der Anlage.</p>
+      <p class="lede">Ein Scan zeigt Chemie, Bauform und Sicherheitshinweise, bevor die Batterie in die Anlage geht.</p>
     </div>
     <div class="actions">
-      <Cta href="/recycler/pilot/" id="recycler-hero-pilot" pos="hero">Pilotplatz anfragen</Cta>
-      <Cta href="/recycler/preise/" id="recycler-hero-preise" pos="hero" variant="ghost" arrow={false}>Preise ansehen</Cta>
+      <Cta href="/recycler/pilot/" id="recycler-hero-pilot" pos="hero">Jetzt anfragen</Cta>
     </div>
-    <Fragment slot="facts">
-      <div class="fact scanfact" aria-hidden="true">
-        <span class="scan-k">Scan · Beispiel</span>
-        <dl>
-          <div><dt>Chemie</dt><dd class="mono">NMC 811</dd></div>
-          <div><dt>Binder</dt><dd class="mono">PVDF</dd></div>
-          <div><dt>Aufbau</dt><dd class="mono">Modul, verschraubt</dd></div>
-        </dl>
-      </div>
-      <div class="fact"><b>80 %</b><span>Lithium-Rückgewinnung ab Ende 2031 Pflicht.</span></div>
-    </Fragment>
   </PhotoHero>
 
   <!-- Problem -->
   <section class="section bg-mist">
     <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow">Das Problem</p>
         <h2>Jede Batterie kommt ohne Beipackzettel.</h2>
         <p class="lede">Diese Lücken hörten wir in unseren Gesprächen mit Recyclern immer wieder.</p>
       </div>
@@ -117,7 +104,6 @@ const serviceLd = {
   <section class="section">
     <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow">Was Sie davon haben</p>
         <h2>Drei Gründe, warum Recycler Daten wollen.</h2>
         <p class="lede">Welcher davon zählt für Sie am meisten? Öffnen Sie, was Sie interessiert.</p>
       </div>
@@ -126,7 +112,6 @@ const serviceLd = {
           <details class="card benefit" id={`nutzen-${b.id}`}>
             <summary data-cta={`recycler-nutzen-${b.id}`} data-cta-pos="nutzen">
               <Foto name={b.img} class="benefit-img" />
-              <span class="eyebrow">{b.kicker}</span>
               <h3>{b.title}</h3>
               <p>{b.text}</p>
               <span class="toggle" aria-hidden="true">Details</span>
@@ -142,7 +127,6 @@ const serviceLd = {
   <section class="section bg-ink">
     <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow">So funktioniert es</p>
         <h2>Vom Wareneingang bis zur Anlage.</h2>
       </div>
       <ol class="steps">
@@ -165,13 +149,12 @@ const serviceLd = {
   <section class="section">
     <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow">Das Angebot</p>
         <h2>Daten im Abo. Module für die Anlage.</h2>
         <p class="lede">Starten Sie mit dem Datenzugang und binden Sie Ihre Anlage an, wenn es sich für Sie rechnet.</p>
       </div>
       <div class="grid g2 offers">
         <div class="card offer">
-          <span class="data-pill">Datenzugang</span>
+          <Foto name="labor-laptop" class="offer-img" />
           <h3>Recyclingdaten je Standort</h3>
           <p>Zugriff auf die Daten aller Batterien mit NEXLOOP-Siegel, per App im Wareneingang oder per Schnittstelle in Ihr ERP. Jährlich kündbar.</p>
           <p class="price">ab <strong>4.800 €</strong> pro Standort und Jahr</p>
@@ -179,7 +162,6 @@ const serviceLd = {
         </div>
         <div class="card offer offer-modul">
           <Foto name="platine-nah" class="offer-img" />
-          <span class="eyebrow">Anlagenmodule</span>
           <h3>Daten direkt in die Steuerung</h3>
           <p>Wareneingangs-Station und Prozess-Schnittstelle für Ihre bestehende Anlage, herstellerunabhängig. Vor dem Kauf testen wir mit Ihrem Material.</p>
           <p class="price">ab <strong>19.500 €</strong> einmalig</p>
@@ -193,7 +175,6 @@ const serviceLd = {
   <section class="section bg-mist">
     <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow">EU-Batterieverordnung 2023/1542</p>
         <h2>Die Quoten für Recycler steigen.</h2>
       </div>
       <div class="grid g3 quotas">
@@ -209,7 +190,6 @@ const serviceLd = {
   <section class="section">
     <div class="wrap trust">
       <div class="section-head" style="margin-bottom:0">
-        <p class="eyebrow">Vertraulichkeit</p>
         <h2>Herstellerdaten bleiben geschützt.</h2>
         <p class="lede">Hersteller teilen Rezepturen nur, wenn sie sicher sind. Deshalb ist NEXLOOP so gebaut:</p>
       </div>
@@ -226,7 +206,6 @@ const serviceLd = {
   <section class="section bg-mist">
     <div class="wrap faq-wrap">
       <div class="section-head">
-        <p class="eyebrow">Häufige Fragen</p>
         <h2>Gut zu wissen.</h2>
       </div>
       <div class="faq">
@@ -244,17 +223,14 @@ const serviceLd = {
   <section class="section bg-ink">
     <div class="wrap closing">
       <div class="section-head" style="margin-bottom:0">
-        <p class="eyebrow">Pilotphase 2027</p>
         <h2>Testen Sie NEXLOOP mit Ihrem Material.</h2>
-        <p class="lede">Wir nehmen eine kleine Zahl von Recyclern in die Pilotphase auf. Erzählen Sie uns in zwei Minuten, was Sie verarbeiten und was Ihnen fehlt.</p>
+        <p class="lede">Erzählen Sie uns in zwei Minuten, was Sie verarbeiten und was Ihnen fehlt. Wir melden uns innerhalb von zwei Werktagen.</p>
         <div class="actions">
-          <Cta href="/recycler/pilot/" id="recycler-ende-pilot" pos="ende">Pilotplatz anfragen</Cta>
-          <Cta href="/recycler/preise/" id="recycler-ende-preise" pos="ende" variant="ghost" arrow={false}>Preise ansehen</Cta>
+          <Cta href="/recycler/pilot/" id="recycler-ende-pilot" pos="ende">Jetzt anfragen</Cta>
         </div>
       </div>
       <div class="nl-box">
-        <p class="eyebrow">Noch nicht so weit?</p>
-        <p>Wir melden uns, wenn NEXLOOP für Recycler startet.</p>
+        <p>Neuigkeiten zu NEXLOOP und den Recyclingquoten.</p>
         <NewsletterForm source="recycler" dark />
       </div>
     </div>
@@ -273,11 +249,6 @@ const serviceLd = {
   .benefit :global(.benefit-img) { border-radius: 16px; aspect-ratio: 16 / 10; margin-bottom: 6px }
   .offer :global(.offer-img) { border-radius: 16px; aspect-ratio: 16 / 9 }
 
-  .scanfact dl { margin: 0; display: grid; gap: 6px }
-  .scanfact dl div { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px solid rgba(255,255,255,.22); padding-bottom: 6px }
-  .scanfact dt { font-size: 13px; color: rgba(255,255,255,.75) }
-  .scanfact dd { margin: 0; font-size: 13px }
-  .scan-k { font-family: var(--f-mono); font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase }
   .hero-text h1 { margin-bottom: 22px }
 
   .hero { padding-block: clamp(48px, 7vw, 96px) clamp(40px, 5vw, 72px); overflow: hidden }

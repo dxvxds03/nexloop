@@ -13,7 +13,6 @@ const levels = [
 <Site title="Das Siegel „Built for Recycling“" description="Das Siegel „Built for Recycling“ in vier Stufen: von hinterlegten Recyclingdaten bis zur Batterie, die für das Recycling konstruiert ist.">
   <section class="section">
     <div class="wrap section-head">
-      <p class="eyebrow">Das Siegel</p>
       <h1>Built for <span class="mark">Recycling.</span></h1>
       <p class="lede">Ein Siegel, das zeigt, wie gut eine Batterie auf ihr zweites Leben als Rohstoff vorbereitet ist. Vier Stufen, klare Kriterien, nachprüfbar über den QR-Code auf jeder Batterie.</p>
     </div>
@@ -23,7 +22,6 @@ const levels = [
       <div class="wrap level">
         <Seal level={l.level} size={220} />
         <div class="level-copy">
-          <p class="eyebrow">{l.name}</p>
           <h2>{l.lead}</h2>
           <ul class="checks">{l.items.map((it) => <li>{it}</li>)}</ul>
         </div>

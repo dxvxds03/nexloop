@@ -20,7 +20,7 @@ cta:
   eyebrow: "Für Batterierecycler"
   heading: "LFP erkennen, bevor es in die Schwarzmasse geht"
   text: "NEXLOOP liefert Recyclern die Zellchemie-Daten der Hersteller pro Charge. So lassen sich LFP-Ströme früh trennen und gezielt verarbeiten."
-  label: "Pilotplatz für Recycler anfragen"
+  label: "Datenzugang anfragen"
   href: "/recycler/"
 faq:
   - q: "Warum lohnt sich das Recycling von LFP-Batterien kaum?"
