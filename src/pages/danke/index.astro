@@ -1,0 +1,20 @@
+---
+// Abschlussseite aller Fake-Door-Trichter. ?von=hersteller|recycler|endkunde nur zur Einordnung.
+import Site from '../../layouts/Site.astro';
+import NewsletterForm from '../../components/NewsletterForm.astro';
+---
+<Site title="Danke" noindex>
+  <section class="section">
+    <div class="wrap section-head">
+      <p class="eyebrow">Anfrage eingegangen</p>
+      <h1>Danke für Ihr <span class="mark">Interesse.</span></h1>
+      <p class="lede">NEXLOOP entsteht gerade. Ihre Angaben helfen uns, das Angebot so zu bauen, wie Sie es brauchen.</p>
+      <div class="card note">
+        <p><strong>Transparenzhinweis:</strong> NEXLOOP ist derzeit ein studentisches Testprojekt. Es gibt noch kein buchbares Angebot und es fallen keine Kosten an. Wenn Sie Rückfragen erlaubt haben, melden wir uns für ein kurzes Gespräch.</p>
+      </div>
+      <p class="eyebrow" style="margin-top:24px">Start nicht verpassen</p>
+      <NewsletterForm source="danke" />
+    </div>
+  </section>
+</Site>
+<style>.note { border-left: 4px solid var(--lime) } .note p { color: var(--ink) }</style>

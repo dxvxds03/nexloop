@@ -1,7 +1,18 @@
 {
   "name": "nexloop",
+  "main": "worker/index.ts",
   "compatibility_date": "2026-11-01",
-  "assets": { "directory": "./dist", "not_found_handling": "404-page" },
-  // Cloudflare Previews: jeder Branch außer main bekommt eine Vorschau unter <branch>.nexloop.eu
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    // Nur /api/* läuft durch den Worker, alles andere kommt direkt aus den statischen Dateien.
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "nexloop-leads", "database_id": "019662e5-9a7a-4c58-9be8-a88718c7dfc5", "migrations_dir": "migrations" }
+  ],
+  "observability": { "enabled": true },
+  // Cloudflare Previews: jeder Branch außer dem Produktions-Branch bekommt <branch>.nexloop.eu
   "previews": {}
 }

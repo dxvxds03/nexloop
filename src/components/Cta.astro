@@ -1,0 +1,6 @@
+---
+// Button/Link mit Tracking. id ist Pflicht und folgt dem Schema <seite>-<bereich>-<ziel>, z. B. hersteller-hero-pilot.
+interface Props { href: string; id: string; pos?: string; variant?: 'primary' | 'dark' | 'ghost'; size?: 'lg' | 'md'; arrow?: boolean }
+const { href, id, pos = 'inline', variant = 'primary', size = 'lg', arrow = true } = Astro.props;
+---
+<a class:list={['btn', `btn-${variant}`, { 'btn-lg': size === 'lg' }]} href={href} data-cta={id} data-cta-pos={pos}><slot />{arrow && <span class="arr" aria-hidden="true">→</span>}</a>

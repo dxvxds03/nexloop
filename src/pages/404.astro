@@ -1,11 +1,11 @@
 ---
-import Base from '../layouts/Base.astro';
-import Wordmark from '../components/Wordmark.astro';
+import Site from '../layouts/Site.astro';
+import Cta from '../components/Cta.astro';
 ---
-<Base title="Seite nicht gefunden – NEXLOOP">
-  <section class="hero">
-    <Wordmark />
-    <p class="claim">Diese Seite kennt ihren <b>Weg zurück</b> noch nicht.</p>
-    <div class="status"><h1><a href="/">Zur Startseite</a></h1></div>
-  </section>
-</Base>
+<Site title="Seite nicht gefunden" noindex>
+  <section class="section"><div class="wrap section-head">
+    <p class="eyebrow">Fehler 404</p>
+    <h1>Diese Seite hat ihren Weg zurück nicht gefunden.</h1>
+    <div class="actions"><Cta href="/" id="404-start">Zur Startseite</Cta></div>
+  </div></section>
+</Site>

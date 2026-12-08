@@ -1,0 +1,13 @@
+---
+// Kleine Wortmarke für Kopf- und Fußzeile: die zwei O als Schleife mit Lime-Punkt.
+interface Props { size?: number; light?: boolean }
+const { size = 26, light = false } = Astro.props;
+---
+<span class:list={['logo', { light }]} style={`font-size:${size}px`} role="img" aria-label="NEXLOOP">NEXL<svg class="oo" viewBox="-4 -4 212 108" aria-hidden="true"><path d="M100 50 C 84 22, 66 12, 50 12 C 26 12, 11 30, 11 50 C 11 70, 26 88, 50 88 C 66 88, 84 78, 100 50 C 116 22, 134 12, 150 12 C 174 12, 189 30, 189 50 C 189 70, 174 88, 150 88 C 134 88, 116 78, 100 50 Z"/><circle cx="189" cy="50" r="12.5"/></svg>P</span>
+<style>
+  .logo { display: inline-flex; align-items: baseline; font-weight: 800; letter-spacing: -0.035em; line-height: 1; white-space: nowrap; color: var(--ink) }
+  .logo.light { color: var(--white) }
+  .oo { display: inline-block; height: 0.78em; width: 1.53em; margin: 0 0.06em 0 0.03em; overflow: visible; transform: translateY(0.012em) }
+  .oo path { fill: none; stroke: currentColor; stroke-width: 21; stroke-linejoin: round }
+  .oo circle { fill: var(--lime) }
+</style>

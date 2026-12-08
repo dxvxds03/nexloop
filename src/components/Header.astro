@@ -1,0 +1,49 @@
+---
+import Logo from './Logo.astro';
+import { NAV } from '../lib/site';
+interface Props { cta?: { href: string; label: string; id: string } }
+const { cta = { href: '/kontakt/', label: 'Kontakt aufnehmen', id: 'header-kontakt' } } = Astro.props;
+const path = Astro.url.pathname;
+---
+<header class="site-header">
+  <div class="wrap bar">
+    <a href="/" class="home" aria-label="NEXLOOP Startseite"><Logo size={26} /></a>
+    <nav aria-label="Hauptnavigation" class="nav">
+      <ul>
+        {NAV.map((n) => <li><a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a></li>)}
+      </ul>
+    </nav>
+    <a class="btn btn-dark cta" href={cta.href} data-cta={cta.id} data-cta-pos="header">{cta.label}</a>
+    <details class="mobile">
+      <summary aria-label="Menü öffnen"><span></span><span></span></summary>
+      <div class="sheet">
+        <ul>
+          {NAV.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+        </ul>
+        <a class="btn btn-primary btn-lg" href={cta.href} data-cta={cta.id} data-cta-pos="menu">{cta.label}</a>
+      </div>
+    </details>
+  </div>
+</header>
+<style>
+  .site-header { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.92); backdrop-filter: saturate(1.4) blur(10px); border-bottom: 1px solid var(--line) }
+  .bar { display: flex; align-items: center; gap: 24px; min-height: 72px }
+  .home { text-decoration: none; margin-right: auto }
+  .nav ul { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0 }
+  .nav a { text-decoration: none; font-weight: 600; font-size: 15.5px; padding: 8px 12px; border-radius: 999px }
+  .nav a:hover { background: var(--mist) }
+  .nav a[aria-current=page] { background: var(--mist); box-shadow: inset 0 -3px 0 var(--lime) }
+  .cta { min-height: 42px; padding: 9px 18px; font-size: 15px }
+  .mobile { display: none }
+  @media (max-width: 980px) {
+    .nav, .cta { display: none }
+    .mobile { display: block }
+    .mobile summary { list-style: none; width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--line-strong); display: grid; place-content: center; gap: 6px; cursor: pointer }
+    .mobile summary::-webkit-details-marker { display: none }
+    .mobile summary span { display: block; width: 18px; height: 2px; background: var(--ink); border-radius: 2px }
+    .mobile[open] summary { background: var(--lime); border-color: var(--lime) }
+    .sheet { position: absolute; left: 0; right: 0; top: 72px; background: var(--white); border-bottom: 1px solid var(--line); padding: 16px clamp(20px, 4vw, 40px) 28px; display: grid; gap: 18px; box-shadow: var(--shadow) }
+    .sheet ul { list-style: none; margin: 0; padding: 0; display: grid }
+    .sheet li a { display: block; padding: 14px 0; font-size: 20px; font-weight: 700; text-decoration: none; border-bottom: 1px solid var(--line) }
+  }
+</style>

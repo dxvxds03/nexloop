@@ -1,0 +1,21 @@
+---
+// Übersicht der Wissensartikel. Ausbau (Design, Kategorien) im Arbeitspaket Wissen/Blog + SEO.
+import Site from '../../layouts/Site.astro';
+import { getCollection } from 'astro:content';
+const posts = (await getCollection('wissen', (p) => !p.data.draft)).sort((a, b) => +b.data.date - +a.data.date);
+---
+<Site title="Wissen" description="Batteriepass, Rezyklatquote, LFP-Recycling: Wissen rund um die Kreislaufwirtschaft von Batterien.">
+  <section class="section"><div class="wrap">
+    <div class="section-head"><p class="eyebrow">Wissen</p><h1>Batterien im Kreislauf.</h1></div>
+    <div class="grid g3">
+      {posts.map((p) => (
+        <a class="card card-link" href={`/wissen/${p.id}/`} data-cta={`wissen-liste-${p.id}`} data-cta-pos="liste">
+          <span class="eyebrow">{p.data.date.toLocaleDateString('de-DE')}</span>
+          <h2 class="h3">{p.data.title}</h2>
+          <p>{p.data.description}</p>
+        </a>
+      ))}
+    </div>
+    {posts.length === 0 && <p class="lede">Die ersten Artikel erscheinen in Kürze.</p>}
+  </div></section>
+</Site>

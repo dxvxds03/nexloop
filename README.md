@@ -1,32 +1,19 @@
 # NEXLOOP Website
 
-Smoketest-Website für NEXLOOP (Uni-Projekt Corporate Entrepreneurship II, Universität Paderborn).
-Aktuell: „Diese Website entsteht gerade“-Seite im NEXLOOP-CI.
+Smoke-Test-Website für NEXLOOP (fiktives Projekt). Neubau auf Branch `relaunch`, Konventionen in [docs/KONVENTIONEN.md](docs/KONVENTIONEN.md).
 
-- Astro (statischer Build nach `dist/`), Seiten in `src/pages/`, Layout in `src/layouts/Base.astro`. Schriften selbst gehostet in `public/fonts/` (keine Google-Fonts-Abrufe, keine Cookies, kein Tracking).
-- Hosting: Cloudflare Workers (Static Assets), Worker `nexloop` (Account NEXLOOP), Domains `nexloop.eu` und `www.nexloop.eu` (sobald die Zone aktiv ist).
-
-## Deploy
+- Astro (statisch, `dist/`) + Cloudflare Worker `nexloop` (`worker/index.ts`): liefert die Seite aus, `/api/lead` speichert Formulare in D1 `nexloop-leads` (EU).
+- Plausible nur im Produktions-Build (`NEXLOOP_ENV=production`), Vorschauen loggen Events in die Konsole.
+- `preview` ist der Live-Branch (nexloop.eu). Andere Branches: Vorschau unter `<branch>.nexloop.eu`, noindex.
 
 ```sh
 npm install
-npm run dev      # lokal
-npm run deploy   # Build + Deploy auf Cloudflare
+npm run dev                                   # Astro lokal (ohne /api)
+npx wrangler d1 migrations apply nexloop-leads --local
+npm run preview                               # Build + Worker lokal inkl. /api/lead
 ```
 
-## Weitere Inhalte
-
-- `prototyp/`: klickbarer Prototyp der Recycling-Datenbank (für Kundeninterviews), eigene Anleitung in `prototyp/README.md`. Wird nicht mit der Website ausgeliefert.
-
-## Branches und Umgebungen
-
-`preview` ist der Live-Branch: jeder Push auf `preview` geht direkt auf nexloop.eu (und zusätzlich auf preview.nexloop.eu).
-Jeder andere Branch bekommt über Cloudflare Previews eine eigene Vorschau unter `<branch>.nexloop.eu`, die für Suchmaschinen gesperrt ist.
-Für größere Änderungen also einen eigenen Branch anlegen, auf `<branch>.nexloop.eu` prüfen und dann nach `preview` mergen.
-
-Ob ein Build Production ist, steuert die Build-Variable `NEXLOOP_ENV=production` (nur im Produktions-Build gesetzt, siehe `src/lib/env.ts`).
-
-## Cloudflare-Einstellungen (Workers Builds, Worker `nexloop`)
-
-- Production (Branch `preview`, Build-Variable `NEXLOOP_ENV=production`): Build `npm run build`, Deploy `npx wrangler deploy`
-- Previews (alle anderen Branches): Build `npm run build`, Deploy `npx wrangler preview`
+Formulardaten exportieren:
+```sh
+npx wrangler d1 execute nexloop-leads --remote --command "SELECT * FROM leads WHERE host='nexloop.eu'" --json
+```

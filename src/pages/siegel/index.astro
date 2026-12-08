@@ -1,0 +1,52 @@
+---
+import Site from '../../layouts/Site.astro';
+import Seal from '../../components/Seal.astro';
+import Cta from '../../components/Cta.astro';
+
+const levels = [
+  { level: 1 as const, name: 'Level 1 · Recycling Data', lead: 'Die Daten sind da.', items: ['Zellchemie mit Kathoden- und Anodenmaterial', 'Binder, Elektrolyt und Dotierungen', 'Zell-, Modul- und Packaufbau', 'Abruf durch Recycler im Netzwerk, nur für angelieferte Chargen'] },
+  { level: 2 as const, name: 'Level 2 · Data + Take-back', lead: 'Das Material kommt zurück.', items: ['Alle Anforderungen aus Level 1', 'Vereinbarter Rücklaufweg für Altbatterien', 'Rezyklat kann dem Hersteller zugeordnet werden', 'Grundlage für den Nachweis der Rezyklatquote ab 2031'] },
+  { level: 3 as const, name: 'Level 3 · Build for Recycling', lead: 'Die Batterie ist für das Recycling gebaut.', items: ['Alle Anforderungen aus Level 2', 'Lösbare statt verklebter Verbindungen, wo technisch möglich', 'Kennzeichnung der Komponenten für sortenreine Trennung', 'Zerlegeanleitung für Recycler hinterlegt'] },
+  { level: 'R' as const, name: 'Retrofit Certified', lead: 'Auch für Batterien im Markt.', items: ['Recyclingdaten für bereits verkaufte Modelle nachträglich ergänzt', 'Für Bestandsbatterien ohne vollständigen Datensatz', 'Einstieg in Level 1 für ältere Baureihen'] },
+];
+---
+<Site title="Das Siegel „Build for Recycling“" description="Das Siegel „Build for Recycling“ in vier Stufen: von hinterlegten Recyclingdaten bis zur Batterie, die für das Recycling konstruiert ist.">
+  <section class="section">
+    <div class="wrap section-head">
+      <p class="eyebrow">Das Siegel</p>
+      <h1>Build for <span class="mark">Recycling.</span></h1>
+      <p class="lede">Ein Siegel, das zeigt, wie gut eine Batterie auf ihr zweites Leben als Rohstoff vorbereitet ist. Vier Stufen, klare Kriterien, nachprüfbar über den QR-Code auf jeder Batterie.</p>
+    </div>
+  </section>
+  {levels.map((l, i) => (
+    <section class:list={['section-tight', { 'bg-mist': i % 2 === 0 }]}>
+      <div class="wrap level">
+        <Seal level={l.level} size={220} />
+        <div class="level-copy">
+          <p class="eyebrow">{l.name}</p>
+          <h2>{l.lead}</h2>
+          <ul class="checks">{l.items.map((it) => <li>{it}</li>)}</ul>
+        </div>
+      </div>
+    </section>
+  ))}
+  <section class="section bg-ink">
+    <div class="wrap section-head">
+      <h2>Welche Stufe passt zu Ihnen?</h2>
+      <p class="lede">Hersteller starten mit Level 1 und steigen auf. Recycler profitieren ab der ersten Batterie mit Siegel.</p>
+      <div class="actions">
+        <Cta href="/hersteller/" id="siegel-ende-hersteller" pos="ende">Für Hersteller</Cta>
+        <Cta href="/recycler/" id="siegel-ende-recycler" pos="ende" variant="ghost">Für Recycler</Cta>
+      </div>
+    </div>
+  </section>
+</Site>
+<style>
+  .level { display: grid; grid-template-columns: 240px 1fr; gap: clamp(24px, 5vw, 72px); align-items: center }
+  .level-copy { display: grid; gap: 16px }
+  .checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px }
+  .checks li { padding-left: 32px; position: relative }
+  .checks li::before { content: ""; position: absolute; left: 0; top: 5px; width: 18px; height: 18px; border-radius: 50%; background: var(--white); border: 5px solid var(--lime); box-shadow: 0 0 0 1.5px var(--ink) }
+  .bg-ink :global(.btn-ghost) { color: var(--white); border-color: rgba(255,255,255,.4) }
+  @media (max-width: 700px) { .level { grid-template-columns: 1fr } }
+</style>

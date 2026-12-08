@@ -1,0 +1,18 @@
+---
+// Artikelseite. Ausbau (Layout, Artikel-CTA je Zielgruppe, strukturierte Daten) im Arbeitspaket Wissen/Blog + SEO.
+import Site from '../../layouts/Site.astro';
+import { getCollection, render } from 'astro:content';
+export async function getStaticPaths() {
+  const posts = await getCollection('wissen', (p) => !p.data.draft);
+  return posts.map((p) => ({ params: { slug: p.id }, props: { post: p } }));
+}
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+<Site title={post.data.title} description={post.data.description} segment={post.data.segment}>
+  <article class="section" data-article={post.id}><div class="wrap prose">
+    <p class="eyebrow">Wissen · {post.data.date.toLocaleDateString('de-DE')}</p>
+    <h1>{post.data.title}</h1>
+    <Content />
+  </div></article>
+</Site>

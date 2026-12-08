@@ -1,0 +1,10 @@
+---
+// Platzhalter für Seiten, die ein anderer Arbeitspaket-Thread noch ausbaut. Nicht live schalten.
+interface Props { title: string; paket: string }
+const { title, paket } = Astro.props;
+---
+<section class="section"><div class="wrap section-head">
+  <p class="eyebrow">In Arbeit · {paket}</p>
+  <h1>{title}</h1>
+  <p class="lede">Diese Seite wird gerade aufgebaut.</p>
+</div></section>
