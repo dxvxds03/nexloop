@@ -52,3 +52,23 @@ function countUp(n: HTMLElement) {
   };
   requestAnimationFrame(step);
 }
+
+// Bewegter Verlauf: beim Scrollen leicht mitziehen (nur Flächen mit .glow)
+if (!reduce) {
+  const glows = [...document.querySelectorAll<HTMLElement>('.glow')];
+  if (glows.length) {
+    let ticking = false;
+    const upd = () => {
+      ticking = false;
+      const vh = innerHeight;
+      glows.forEach((g) => {
+        const r = g.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > vh) return;
+        const p = (r.top + r.height / 2 - vh / 2) / vh; // -1 … 1
+        g.style.setProperty('--gy', String(Math.round(p * -120)));
+      });
+    };
+    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(upd); } }, { passive: true });
+    upd();
+  }
+}
