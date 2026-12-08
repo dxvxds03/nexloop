@@ -13,7 +13,7 @@ updated: "2026-12-21"
 author: "Thierry-Lionel Tchokotheu Tchankam"
 readingMinutes: 5
 teaser: "Dein E-Bike-Akku gehört nicht in den Müll, sondern zum Händler oder auf den Wertstoffhof. Was danach mit ihm passiert und woran du einen recyclingfreundlichen Akku erkennen kannst."
-related: ["build-for-recycling-siegel", "batteriepass-2027"]
+related: ["built-for-recycling-siegel", "batteriepass-2027"]
 cta:
   id: "wissen-ebike-ende-akkucheck"
   segment: "endkunde"
@@ -100,6 +100,6 @@ Die EU-Batterieverordnung bringt für E-Bike-Akkus mehrere neue Regeln:
 
 ## Woran erkennst du einen recyclingfreundlichen Akku?
 
-Heute ehrlich gesagt kaum. Ob ein Akku gut zerlegbar ist und seine Daten beim Recycler ankommen, steht auf keinem Preisschild. Genau dafür gibt es das Siegel [Build for Recycling](/siegel/): Es zeigt, ob eine Batterie fürs Recycling dokumentiert oder sogar dafür gebaut ist, und ob der Hersteller den Rückweg organisiert. Was die vier Stufen bedeuten, erklärt der Artikel [Was bedeutet „Build for Recycling“?](/blog/build-for-recycling-siegel/).
+Heute ehrlich gesagt kaum. Ob ein Akku gut zerlegbar ist und seine Daten beim Recycler ankommen, steht auf keinem Preisschild. Genau dafür gibt es das Siegel [Built for Recycling](/siegel/): Es zeigt, ob eine Batterie fürs Recycling dokumentiert oder sogar dafür gebaut ist, und ob der Hersteller den Rückweg organisiert. Was die vier Stufen bedeuten, erklärt der Artikel [Was bedeutet „Built for Recycling“?](/blog/built-for-recycling-siegel/).
 
 *Stand: Dezember 2026. Regeln für Deutschland.*

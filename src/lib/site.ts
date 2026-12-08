@@ -4,7 +4,7 @@ export const SITE = {
   url: 'https://nexloop.eu',
   claim: 'Jede Batterie kennt ihren Weg zurück.',
   description:
-    'NEXLOOP verbindet Batteriehersteller und Recycler: das Siegel „Build for Recycling“ für Hersteller und die Zelldaten, die Recyclern im Batteriepass fehlen.',
+    'NEXLOOP verbindet Batteriehersteller und Recycler: das Siegel „Built for Recycling“ für Hersteller und die Zelldaten, die Recyclern im Batteriepass fehlen.',
   email: 'hallo@nexloop.eu',
   plausibleScript: 'https://plausible.io/js/pa-tWEgVEvTak6Rwoz7NEfUm.js',
 };

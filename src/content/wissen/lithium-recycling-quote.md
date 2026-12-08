@@ -110,6 +110,6 @@ Für die Praxis heißt das: Wer die Zellchemie einer Charge kennt, bevor sie zer
 
 ## Wie NEXLOOP Recycler unterstützt
 
-NEXLOOP baut einen Datenzugang auf, über den Recycler die Recyclingdaten der Hersteller mit dem Siegel [Build for Recycling](/siegel/) erhalten: pro angelieferter Charge, verschlüsselt und direkt in die Anlagensteuerung, ohne dass Herstellergeheimnisse offen lesbar werden. Für Anlagenbetreiber sind zusätzlich Schnittstellenmodule geplant. Mehr dazu auf der Seite [für Recycler](/recycler/).
+NEXLOOP baut einen Datenzugang auf, über den Recycler die Recyclingdaten der Hersteller mit dem Siegel [Built for Recycling](/siegel/) erhalten: pro angelieferter Charge, verschlüsselt und direkt in die Anlagensteuerung, ohne dass Herstellergeheimnisse offen lesbar werden. Für Anlagenbetreiber sind zusätzlich Schnittstellenmodule geplant. Mehr dazu auf der Seite [für Recycler](/recycler/).
 
 *Stand: Dezember 2026. Dieser Artikel ist keine Rechtsberatung.*

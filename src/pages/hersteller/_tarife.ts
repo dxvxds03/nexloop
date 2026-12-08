@@ -38,7 +38,7 @@ export const PLANS: Plan[] = [
     ],
   },
   {
-    id: 'stufe-3', level: 3, name: 'Build for Recycling', tagline: 'Für Batterien, die von Anfang an für das Recycling gebaut sind.',
+    id: 'stufe-3', level: 3, name: 'Built for Recycling', tagline: 'Für Batterien, die von Anfang an für das Recycling gebaut sind.',
     price: 12000, unit: 'je Batteriemodell und Jahr',
     features: [
       'Alles aus Level 2',

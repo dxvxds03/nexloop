@@ -21,7 +21,7 @@ const {
   title, description = SITE.description, segment = 'allgemein', experiment, noindex = false,
   ogImage = `${SITE.url}/og-image.png`, headerCta, jsonLd,
 } = Astro.props;
-const fullTitle = title === SITE.name ? `${SITE.name} – Build for Recycling` : `${title} | ${SITE.name}`;
+const fullTitle = title === SITE.name ? `${SITE.name} – Built for Recycling` : `${title} | ${SITE.name}`;
 const canonical = new URL(Astro.url.pathname, SITE.url).href;
 const arms = experiment ? EXPERIMENTS[experiment].arms.join(',') : undefined;
 // Seiten ohne eigenes Experiment übernehmen eine mitgebrachte Variante (?v=…) unverändert, teilen aber nie neu zu.

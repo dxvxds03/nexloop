@@ -13,7 +13,7 @@ updated: "2026-12-21"
 author: "Jarne van Doorn"
 readingMinutes: 6
 teaser: "Mehr als die Hälfte der weltweit verbauten E-Auto-Batterien sind inzwischen LFP. Für Recycler sind sie bisher eher Kostenfaktor als Rohstoffquelle."
-related: ["lithium-recycling-quote", "rezyklatanteil-batterien-2031", "build-for-recycling-siegel"]
+related: ["lithium-recycling-quote", "rezyklatanteil-batterien-2031", "built-for-recycling-siegel"]
 cta:
   id: "wissen-lfp-ende-recycler"
   segment: "recycler"
@@ -80,6 +80,6 @@ Aus den Quellen oben lassen sich drei Hebel ableiten:
 
 ## Der Ansatz von NEXLOOP
 
-NEXLOOP verbindet die drei Hebel. Hersteller mit dem Siegel [Build for Recycling](/siegel/) stellen Zellchemie-Daten bereit, Recycler erhalten diese pro angelieferter Charge direkt in die Anlage, und ab Stufe 2 wird der Rückweg der Altbatterien organisiert, sodass das gewonnene Material zum Hersteller zurückfließen kann. Für Recycler heißt das: bessere Planbarkeit beim Input und ein zahlender Abnehmer für das Rezyklat. Mehr auf der Seite [für Recycler](/recycler/).
+NEXLOOP verbindet die drei Hebel. Hersteller mit dem Siegel [Built for Recycling](/siegel/) stellen Zellchemie-Daten bereit, Recycler erhalten diese pro angelieferter Charge direkt in die Anlage, und ab Stufe 2 wird der Rückweg der Altbatterien organisiert, sodass das gewonnene Material zum Hersteller zurückfließen kann. Für Recycler heißt das: bessere Planbarkeit beim Input und ein zahlender Abnehmer für das Rezyklat. Mehr auf der Seite [für Recycler](/recycler/).
 
 *Stand: Dezember 2026.*

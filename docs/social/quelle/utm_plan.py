@@ -1,7 +1,7 @@
 # Erzeugt docs/utm.csv. Links nur hier ändern, dann: python3 docs/social/quelle/utm_plan.py
 import csv, json, os
 B='https://nexloop.eu'
-W={'bp':'/blog/batteriepass-2027/','rq':'/blog/rezyklatanteil-batterien-2031/','li':'/blog/lithium-recycling-quote/','lfp':'/blog/lfp-batterien-recycling/','eb':'/blog/e-bike-akku-entsorgen/','sg':'/blog/build-for-recycling-siegel/'}
+W={'bp':'/blog/batteriepass-2027/','rq':'/blog/rezyklatanteil-batterien-2031/','li':'/blog/lithium-recycling-quote/','lfp':'/blog/lfp-batterien-recycling/','eb':'/blog/e-bike-akku-entsorgen/','sg':'/blog/built-for-recycling-siegel/'}
 rows=[]
 def add(id,kanal,seg,platz,datum,ziel,src,med,camp,content,hyp,wer,thema):
     url=f"{B}{ziel}?utm_source={src}&utm_medium={med}&utm_campaign={camp}&utm_content={content}"

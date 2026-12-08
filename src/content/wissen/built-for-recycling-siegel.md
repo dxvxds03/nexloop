@@ -1,13 +1,13 @@
 ---
-title: "Was bedeutet „Build for Recycling“? Das Siegel für recyclingfähige Batterien in vier Stufen"
+title: "Was bedeutet „Built for Recycling“? Das Siegel für recyclingfähige Batterien in vier Stufen"
 seoTitle: "Recycling-Siegel für Batterien in vier Stufen"
-description: "Das Siegel „Build for Recycling“ zeigt in vier Stufen, wie gut eine Batterie aufs Recycling vorbereitet ist: Daten, Rücknahme, recyclinggerechte Bauweise."
-slug: "build-for-recycling-siegel"
+description: "Das Siegel „Built for Recycling“ zeigt in vier Stufen, wie gut eine Batterie aufs Recycling vorbereitet ist: Daten, Rücknahme, recyclinggerechte Bauweise."
+slug: "built-for-recycling-siegel"
 segment: "allgemein"
 hypotheses: ["A1", "B1", "C2"]
 keywords:
   primary: "Recycling-Siegel Batterie"
-  secondary: ["Build for Recycling", "Siegel recyclingfähige Batterie", "Batterie Recyclingfähigkeit", "Design for Recycling Batterie", "recyclinggerechte Batterie"]
+  secondary: ["Built for Recycling", "Siegel recyclingfähige Batterie", "Batterie Recyclingfähigkeit", "Design for Recycling Batterie", "recyclinggerechte Batterie"]
 date: "2026-12-21"
 updated: "2026-12-21"
 author: "David Schander"
@@ -23,14 +23,14 @@ cta:
   label: "Siegel ansehen"
   href: "/siegel/"
 faq:
-  - q: "Ist „Build for Recycling“ ein gesetzliches Siegel?"
+  - q: "Ist „Built for Recycling“ ein gesetzliches Siegel?"
     a: "Nein. Es ist ein freiwilliges Siegel von NEXLOOP. Es ersetzt weder die CE-Kennzeichnung noch den gesetzlichen Batteriepass, sondern setzt auf ihnen auf und geht beim Thema Recycling darüber hinaus."
   - q: "Welche Stufen hat das Siegel?"
-    a: "Level 1 Recycling Data (Recyclingdaten hinterlegt), Level 2 Data + Take-back (zusätzlich Rücklauf der Altbatterien), Level 3 Build for Recycling (zusätzlich recyclinggerechte Bauweise) und Retrofit Certified für Batterien, die schon auf dem Markt sind."
+    a: "Level 1 Recycling Data (Recyclingdaten hinterlegt), Level 2 Data + Take-back (zusätzlich Rücklauf der Altbatterien), Level 3 Built for Recycling (zusätzlich recyclinggerechte Bauweise) und Retrofit Certified für Batterien, die schon auf dem Markt sind."
   - q: "Wer sieht die Recyclingdaten der Hersteller?"
     a: "Nur Recyclinganlagen im NEXLOOP-Netzwerk, und nur für Chargen, die tatsächlich bei ihnen angeliefert wurden. Die Daten gehen verschlüsselt direkt in die Anlage und sind nicht als Klartext für Menschen lesbar."
   - q: "Woran erkenne ich das Siegel?"
-    a: "Am runden Prüfzeichen mit der Aufschrift BUILD FOR RECYCLING und einer großen Ziffer für die Stufe. Die Farbe des Rings zeigt die Stufe an."
+    a: "Am runden Prüfzeichen mit der Aufschrift BUILT FOR RECYCLING und einer großen Ziffer für die Stufe. Die Farbe des Rings zeigt die Stufe an."
 sources:
   - title: "Battery Passport Content Guidance, Executive Summary (Version 1.1)"
     publisher: "Battery Pass Consortium"
@@ -46,7 +46,7 @@ sources:
     date: "2026"
 ---
 
-Ob eine Batterie gut recycelt werden kann, entscheidet sich lange bevor sie in einer Recyclinganlage ankommt: bei der Konstruktion, bei den Daten, die der Hersteller mitliefert, und bei der Frage, ob ihr Rückweg organisiert ist. Das Siegel **Build for Recycling** macht genau das sichtbar, in vier Stufen.
+Ob eine Batterie gut recycelt werden kann, entscheidet sich lange bevor sie in einer Recyclinganlage ankommt: bei der Konstruktion, bei den Daten, die der Hersteller mitliefert, und bei der Frage, ob ihr Rückweg organisiert ist. Das Siegel **Built for Recycling** macht genau das sichtbar, in vier Stufen.
 
 ## Warum es ein eigenes Siegel braucht
 
@@ -64,10 +64,10 @@ Das Siegel schließt diese drei Lücken freiwillig und überprüfbar.
 | --- | --- | --- |
 | **Level 1 · Recycling Data** | Die Daten sind da. | Zellchemie mit Kathoden- und Anodenmaterial, Binder, Elektrolyt und Dotierungen, Zell-, Modul- und Packaufbau. Abruf durch Recycler im Netzwerk, nur für angelieferte Chargen. |
 | **Level 2 · Data + Take-back** | Das Material kommt zurück. | Alles aus Level 1, dazu ein vereinbarter Rücklaufweg für Altbatterien. Das Rezyklat kann dem Hersteller zugeordnet werden. |
-| **Level 3 · Build for Recycling** | Die Batterie ist für das Recycling gebaut. | Alles aus Level 2, dazu lösbare statt verklebter Verbindungen, wo technisch möglich, gekennzeichnete Komponenten für sortenreine Trennung und eine hinterlegte Zerlegeanleitung. |
+| **Level 3 · Built for Recycling** | Die Batterie ist für das Recycling gebaut. | Alles aus Level 2, dazu lösbare statt verklebter Verbindungen, wo technisch möglich, gekennzeichnete Komponenten für sortenreine Trennung und eine hinterlegte Zerlegeanleitung. |
 | **Retrofit Certified** | Auch für Batterien im Markt. | Recyclingdaten für bereits verkaufte Modelle werden nachträglich ergänzt. Einstieg für ältere Baureihen. |
 
-Auf der Batterie zeigt ein rundes Prüfzeichen die Stufe: oben im Ring BUILD FOR RECYCLING, in der Mitte eine große Ziffer. Die Ringfarbe unterscheidet die Stufen. Alle Kriterien im Detail stehen auf der Seite [Das Siegel](/siegel/).
+Auf der Batterie zeigt ein rundes Prüfzeichen die Stufe: oben im Ring BUILT FOR RECYCLING, in der Mitte eine große Ziffer. Die Ringfarbe unterscheidet die Stufen. Alle Kriterien im Detail stehen auf der Seite [Das Siegel](/siegel/).
 
 ## Wie die Daten geschützt bleiben
 
@@ -87,6 +87,6 @@ Recyclingdaten wie Binder oder Dotierungen sind für Hersteller sensibel. Deshal
 
 ## Was das Siegel nicht ist
 
-Build for Recycling ist kein gesetzliches Kennzeichen. Es ersetzt weder die CE-Kennzeichnung noch den Batteriepass oder die gesetzlichen Pflichten zu Sammlung und Recycling. Es ist eine freiwillige Selbstverpflichtung von Herstellern, die über das Pflichtprogramm hinausgeht.
+Built for Recycling ist kein gesetzliches Kennzeichen. Es ersetzt weder die CE-Kennzeichnung noch den Batteriepass oder die gesetzlichen Pflichten zu Sammlung und Recycling. Es ist eine freiwillige Selbstverpflichtung von Herstellern, die über das Pflichtprogramm hinausgeht.
 
 *Stand: Dezember 2026.*

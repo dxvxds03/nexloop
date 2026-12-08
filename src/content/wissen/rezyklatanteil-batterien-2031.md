@@ -13,13 +13,13 @@ updated: "2026-12-21"
 author: "David Schander"
 readingMinutes: 7
 teaser: "Ab August 2031 schreibt die EU Mindestanteile an recyceltem Kobalt, Lithium und Nickel vor. Wer das Material dann sicher haben will, muss den Rückweg seiner Batterien heute organisieren."
-related: ["batteriepass-2027", "lithium-recycling-quote", "build-for-recycling-siegel"]
+related: ["batteriepass-2027", "lithium-recycling-quote", "built-for-recycling-siegel"]
 cta:
   id: "wissen-rezyklat-ende-hersteller"
   segment: "hersteller"
   eyebrow: "Für Batteriehersteller und OEMs"
   heading: "Ihr Rezyklat kommt zurück"
-  text: "Mit dem Siegel „Build for Recycling“ werden Ihre Altbatterien dort verarbeitet, wo die Daten zu Ihrer Zellchemie ankommen, und das zurückgewonnene Material kann gezielt zu Ihnen zurückfließen."
+  text: "Mit dem Siegel „Built for Recycling“ werden Ihre Altbatterien dort verarbeitet, wo die Daten zu Ihrer Zellchemie ankommen, und das zurückgewonnene Material kann gezielt zu Ihnen zurückfließen."
   label: "Pilotplatz anfragen"
   href: "/hersteller/"
 faq:
@@ -116,6 +116,6 @@ Der dritte Weg setzt voraus, dass der Recycler weiß, was in den angelieferten B
 
 ## Wo NEXLOOP ansetzt
 
-Das Siegel [Build for Recycling](/siegel/) verbindet beide Punkte: Hersteller stellen über das Siegel Recyclingdaten zu ihren Zellen bereit, die Recyclinganlage bekommt sie für genau die Chargen, die sie verarbeitet, und ab Stufe 2 koordiniert NEXLOOP den Rückweg der Altbatterien. Das Material aus den eigenen Batterien kann so gezielt zum Hersteller zurückfließen. Details zu den Stufen stehen im Artikel [Was bedeutet „Build for Recycling“?](/blog/build-for-recycling-siegel/).
+Das Siegel [Built for Recycling](/siegel/) verbindet beide Punkte: Hersteller stellen über das Siegel Recyclingdaten zu ihren Zellen bereit, die Recyclinganlage bekommt sie für genau die Chargen, die sie verarbeitet, und ab Stufe 2 koordiniert NEXLOOP den Rückweg der Altbatterien. Das Material aus den eigenen Batterien kann so gezielt zum Hersteller zurückfließen. Details zu den Stufen stehen im Artikel [Was bedeutet „Built for Recycling“?](/blog/built-for-recycling-siegel/).
 
 *Stand: Dezember 2026. Die Berechnungsmethode war zu diesem Zeitpunkt noch nicht verabschiedet. Dieser Artikel ist keine Rechtsberatung.*

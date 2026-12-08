@@ -13,13 +13,13 @@ updated: "2026-12-21"
 author: "Arthur Dittenbier"
 readingMinutes: 7
 teaser: "Der digitale Batteriepass kommt am 18. Februar 2027. Er bringt viele Daten, aber nicht unbedingt die, die eine Recyclinganlage für die nächste Charge braucht."
-related: ["rezyklatanteil-batterien-2031", "lithium-recycling-quote", "build-for-recycling-siegel"]
+related: ["rezyklatanteil-batterien-2031", "lithium-recycling-quote", "built-for-recycling-siegel"]
 cta:
   id: "wissen-batteriepass-ende-hersteller"
   segment: "hersteller"
   eyebrow: "Für Batteriehersteller und OEMs"
   heading: "Mehr als Pflicht: Recyclingdaten, die beim Recycler ankommen"
-  text: "Das Siegel „Build for Recycling“ ergänzt den Batteriepass um die Daten, die Recycler für Ihre Batterien wirklich brauchen, und organisiert den Rückweg Ihres Materials."
+  text: "Das Siegel „Built for Recycling“ ergänzt den Batteriepass um die Daten, die Recycler für Ihre Batterien wirklich brauchen, und organisiert den Rückweg Ihres Materials."
   label: "Siegel für Hersteller ansehen"
   href: "/hersteller/"
 faq:
@@ -104,7 +104,7 @@ Die Inhaltsleitlinie hält selbst fest, dass Informationen zum Lebensende im Bat
 
 Für Batteriehersteller und OEMs ist der Pass ab Februar 2027 Pflicht. Wer ohnehin eine Datenstruktur für Anhang XIII aufbaut, hat die Grundlage, um darüber hinaus Daten bereitzustellen, die nur das Recycling braucht: zum Beispiel Angaben zu Bindern, Dotierungen oder dem Zellaufbau, ausgewertet nicht pro Modell, sondern für die Charge, die tatsächlich in einer Anlage ankommt.
 
-Genau hier setzt das Siegel [Build for Recycling](/siegel/) an. Es macht sichtbar, welche Batterien über den Pflichtpass hinaus recyclingfähig dokumentiert sind, und reicht diese Daten gezielt an die Anlage weiter, die eine Charge verarbeitet. Wie das in vier Stufen funktioniert, steht im Artikel [Was bedeutet „Build for Recycling“?](/blog/build-for-recycling-siegel/).
+Genau hier setzt das Siegel [Built for Recycling](/siegel/) an. Es macht sichtbar, welche Batterien über den Pflichtpass hinaus recyclingfähig dokumentiert sind, und reicht diese Daten gezielt an die Anlage weiter, die eine Charge verarbeitet. Wie das in vier Stufen funktioniert, steht im Artikel [Was bedeutet „Built for Recycling“?](/blog/built-for-recycling-siegel/).
 
 ## Was das für Recycler heißt
 

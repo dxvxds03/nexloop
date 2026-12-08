@@ -9,7 +9,7 @@ Sechs Startartikel für den Blog-Teil des Smoke-Tests (Plan: „NEXLOOP Smoke-Te
 | lithium-recycling-quote.md | /blog/lithium-recycling-quote/ | Recycler | B1, B2 | Lithium Recycling Quote |
 | lfp-batterien-recycling.md | /blog/lfp-batterien-recycling/ | Recycler | B1, B2 | LFP Recycling |
 | e-bike-akku-entsorgen.md | /blog/e-bike-akku-entsorgen/ | Endkunden | C1, C4 | E-Bike-Akku entsorgen |
-| build-for-recycling-siegel.md | /blog/build-for-recycling-siegel/ | alle | A1, C2 | Recycling-Siegel Batterie |
+| built-for-recycling-siegel.md | /blog/built-for-recycling-siegel/ | alle | A1, C2 | Recycling-Siegel Batterie |
 
 ## Frontmatter
 

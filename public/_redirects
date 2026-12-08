@@ -1,2 +1,4 @@
+/blog/build-for-recycling-siegel/ /blog/built-for-recycling-siegel/ 301
+/wissen/build-for-recycling-siegel/ /blog/built-for-recycling-siegel/ 301
 /wissen /blog/ 301
 /wissen/* /blog/:splat 301

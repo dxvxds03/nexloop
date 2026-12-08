@@ -33,7 +33,7 @@ for size in [1080, 400, 320, 256, 200]:
 frames.append(('linkedin-cover-1512x256', 1512, 256, f'''<div style="width:100%;height:100%;background:var(--ink);color:#EAF2E3">
   <svg viewBox="-4 -4 212 108" style="position:absolute;right:-150px;top:-95px;width:820px;opacity:1" overflow="visible"><path d="{LOOP_D}" fill="none" stroke="#B5E34B" stroke-opacity=".16" stroke-width="9" stroke-linejoin="round"/></svg>
   <div style="position:absolute;left:360px;top:52px">
-    <div class="eyebrow" style="font-size:15px;color:var(--lime)">Build for Recycling · nexloop.eu</div>
+    <div class="eyebrow" style="font-size:15px;color:var(--lime)">Built for Recycling · nexloop.eu</div>
     <div style="font-size:44px;font-weight:700;letter-spacing:-.015em;margin-top:14px;line-height:1.05">Jede Batterie kennt ihren <u>Weg&nbsp;zurück.</u></div>
     <div style="font-size:21px;font-weight:500;margin-top:16px;color:#A3B3A8">Das Siegel für recyclingfähige Batterien.</div>
   </div>
@@ -46,7 +46,7 @@ frames.append(('linkedin-team-banner-1584x396', 1584, 396, f'''<div style="width
   <div style="position:absolute;left:430px;top:66px">
     <div style="font-size:44px">{wm('#14261C')}</div>
     <div style="font-size:50px;font-weight:800;letter-spacing:-.02em;margin-top:26px;line-height:1.04">Jede Batterie kennt<br>ihren <u>Weg zurück.</u></div>
-    <div class="eyebrow" style="font-size:16px;margin-top:22px;color:var(--leaf)">Siegel „Build for Recycling“ · nexloop.eu</div>
+    <div class="eyebrow" style="font-size:16px;margin-top:22px;color:var(--leaf)">Siegel „Built for Recycling“ · nexloop.eu</div>
   </div>
 </div>'''))
 # 4 Instagram highlight covers
