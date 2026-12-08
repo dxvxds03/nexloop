@@ -92,26 +92,31 @@ const chemien = [
         <p class="lede">Drei Fragen, sofort eine Einschätzung.</p>
       </div>
       <form class="check-form card" data-check novalidate>
-        <label class="field"><span>Was für ein Akku ist es?</span>
-          <select name="geraet" required>
-            <option value="" selected disabled>Bitte wählen</option>
-            {geraete.map((g) => <option value={g.v}>{g.l}</option>)}
-          </select>
-        </label>
-        <label class="field"><span>Welche Zellchemie steht auf dem Typenschild?</span>
-          <select name="chemie">
-            {chemien.map((c) => <option value={c.v}>{c.l}</option>)}
-          </select>
-        </label>
-        <fieldset class="field">
-          <legend>Trägt der Akku das Siegel „Built for Recycling“?</legend>
-          <div class="opts">
-            <label><input type="radio" name="siegel" value="ja"> Ja</label>
-            <label><input type="radio" name="siegel" value="nein"> Nein</label>
-            <label><input type="radio" name="siegel" value="unbekannt" checked> Weiß ich nicht</label>
+        <div class="wz-top">
+          <span class="wz-count" data-wz-count>Frage 1 von 3</span>
+          <button type="button" class="wz-back" data-wz-back hidden>← Zurück</button>
+        </div>
+        <div class="wz-bar"><span data-wz-bar></span></div>
+        <fieldset class="wz-step" data-step="1">
+          <legend>Was für ein Akku ist es?</legend>
+          <div class="tiles">
+            {geraete.map((g) => <label class="tile"><input type="radio" name="geraet" value={g.v}><span>{g.l}</span></label>)}
           </div>
         </fieldset>
-        <button class="btn btn-primary btn-lg" type="submit">Batterie prüfen<span class="arr" aria-hidden="true">→</span></button>
+        <fieldset class="wz-step" data-step="2" hidden>
+          <legend>Welche Zellchemie steht auf dem Typenschild?</legend>
+          <div class="tiles">
+            {chemien.map((c) => <label class="tile"><input type="radio" name="chemie" value={c.v}><span>{c.l}</span></label>)}
+          </div>
+        </fieldset>
+        <fieldset class="wz-step" data-step="3" hidden>
+          <legend>Trägt der Akku das Siegel „Built for Recycling“?</legend>
+          <div class="tiles">
+            <label class="tile"><input type="radio" name="siegel" value="ja"><span>Ja</span></label>
+            <label class="tile"><input type="radio" name="siegel" value="nein"><span>Nein</span></label>
+            <label class="tile"><input type="radio" name="siegel" value="unbekannt"><span>Weiß ich nicht</span></label>
+          </div>
+        </fieldset>
         <p class="err" hidden>Bitte wähle aus, was für ein Akku es ist.</p>
       </form>
       <div class="result card" data-result hidden aria-live="polite">
@@ -211,8 +216,27 @@ const chemien = [
     track('check_submit', { geraet, chemie, siegel, level: String(level) });
   });
 
+  // Schritt-für-Schritt: Auswahl springt automatisch weiter, nach Frage 3 kommt die Einschätzung.
+  const steps = [...form.querySelectorAll<HTMLElement>('.wz-step')];
+  const countEl = form.querySelector<HTMLElement>('[data-wz-count]')!;
+  const barEl = form.querySelector<HTMLElement>('[data-wz-bar]')!;
+  const backBtn = form.querySelector<HTMLButtonElement>('[data-wz-back]')!;
+  let cur = 0;
+  const show = (n: number) => {
+    cur = n;
+    steps.forEach((st, k) => { st.hidden = k !== n; });
+    countEl.textContent = `Frage ${n + 1} von ${steps.length}`;
+    barEl.style.width = `${((n + 1) / steps.length) * 100}%`;
+    backBtn.hidden = n === 0;
+  };
+  steps.forEach((st, k) => st.addEventListener('change', () => {
+    setTimeout(() => { if (k < steps.length - 1) show(k + 1); else form.requestSubmit(); }, 220);
+  }));
+  backBtn.addEventListener('click', () => show(Math.max(0, cur - 1)));
+  show(0);
+
   result.querySelector('[data-reset]')!.addEventListener('click', () => {
-    result.hidden = true; form.hidden = false; form.reset();
+    result.hidden = true; form.hidden = false; form.reset(); show(0);
   });
 </script>
 
@@ -239,10 +263,22 @@ const chemien = [
   .check-form, .result { display: grid; gap: 20px; color: var(--ink); background: var(--white); border-color: transparent }
   .check-form[hidden], .result[hidden], .care-done[hidden], [data-care-btn][hidden] { display: none }
   .result .btn-ghost { color: var(--ink); border-color: var(--line-strong) }
-  .check-form .btn { justify-self: start }
-  .opts { display: flex; gap: 10px; flex-wrap: wrap }
-  .opts label { display: flex; gap: 8px; align-items: center; padding: 10px 16px; border: 1.5px solid var(--line-strong); border-radius: 999px; cursor: pointer; font-weight: 600 }
-  .opts label:has(input:checked) { background: var(--lime); border-color: var(--lime) }
+  .check-form { gap: 18px; min-height: 420px; align-content: start }
+  .wz-top { display: flex; justify-content: space-between; align-items: center }
+  .wz-count { font-weight: 700; font-size: 14px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted) }
+  .wz-back { background: none; border: 0; font: inherit; font-weight: 700; cursor: pointer; color: var(--ink); padding: 4px 0 }
+  .wz-bar { height: 8px; border-radius: 999px; background: var(--mist); overflow: hidden }
+  .wz-bar span { display: block; height: 100%; width: 33%; background: var(--lime); border-radius: 999px; transition: width .3s ease }
+  .wz-step { border: 0; margin: 0; padding: 0; display: grid; gap: 18px; animation: wz-in .3s ease }
+  .wz-step[hidden] { display: none }
+  .wz-step legend { font-size: clamp(22px, 2.4vw, 30px); font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; padding: 8px 0 18px }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px }
+  .tile { position: relative; display: flex; align-items: center; min-height: 72px; padding: 16px 20px; border: 1.5px solid var(--line-strong); border-radius: 18px; cursor: pointer; font-weight: 600; font-size: 16.5px; line-height: 1.3; transition: background .15s, border-color .15s, transform .15s }
+  .tile:hover { border-color: var(--ink); transform: translateY(-2px) }
+  .tile input { position: absolute; opacity: 0; pointer-events: none }
+  .tile:has(input:checked) { background: var(--lime); border-color: var(--lime) }
+  .tile:has(input:focus-visible) { box-shadow: 0 0 0 4px rgba(181,227,75,.55) }
+  @keyframes wz-in { from { opacity: 0; transform: translateX(12px) } to { opacity: 1; transform: none } }
   .err { color: #b3261e; margin: 0 }
   .res-k { margin: 0; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; font-size: 13px; color: var(--muted) }
   .result h3 { margin: 0; font-size: clamp(22px, 2.4vw, 30px) }
