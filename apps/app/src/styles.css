@@ -366,55 +366,19 @@ small { font-size: 12px }
 .hold { display: inline-flex; align-items: center; gap: 10px; color: rgba(255,255,255,.7); font-size: 13px; font-weight: 550; padding: 8px 14px 8px 8px; border-radius: 999px; user-select: none; -webkit-user-select: none; touch-action: none }
 .hold:hover, .hold.is-holding { color: #fff; background: rgba(255,255,255,.06) }
 
-.tour-steps { position: absolute; inset: 0; display: grid; grid-template-columns: minmax(340px, 400px) 1fr }
-.story { display: flex; flex-direction: column; padding: 28px 32px 22px; min-height: 0 }
-.story-top { display: flex; justify-content: space-between; align-items: center }
-.story-wm { font-size: 22px }
-.story-count { font-size: 12px; color: rgba(255,255,255,.5) }
-.story-body { flex: 1; display: flex; flex-direction: column; justify-content: center; animation: storyin .5s cubic-bezier(.2,.8,.2,1) }
-@keyframes storyin { from { opacity: 0; transform: translateY(10px) } }
-.story-chapter { font-family: var(--mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--lime) }
-.story h1 { font-size: clamp(30px, 2.8vw, 40px); line-height: 1.08; letter-spacing: -0.025em; margin: 12px 0 16px; font-weight: 750; text-wrap: balance }
-.story p { margin: 0; font-size: 16px; line-height: 1.55; color: rgba(255,255,255,.78) }
-.task { margin-top: 26px; display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border-radius: 12px; background: rgba(181,227,75,.1); box-shadow: inset 0 0 0 1px rgba(181,227,75,.35); transition: background .3s }
-.task span:last-child { display: flex; flex-direction: column; font-weight: 600; font-size: 15px }
-.task small { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--lime); font-weight: 500 }
-.task-ic { width: 28px; height: 28px; border-radius: 50%; background: var(--lime); color: var(--ink); display: grid; place-items: center; flex-shrink: 0 }
-.task.is-solved { background: rgba(181,227,75,.22) }
-.story-nav { display: flex; flex-direction: column; gap: 16px }
-.dots { display: flex; gap: 6px }
-.dots span { height: 4px; flex: 1; border-radius: 4px; background: rgba(255,255,255,.15); transition: background .3s }
-.dots span.is-past { background: rgba(181,227,75,.5) }
-.dots span.is-now { background: var(--lime) }
-.story-btns { display: flex; gap: 10px }
-.story-btns .btn-lime { flex: 1; height: 46px; font-size: 14.5px }
-.story-btns .btn-ghost-inv { width: 46px; height: 46px; padding: 0 }
-.story-nav .hold { align-self: flex-start; margin-left: -8px }
-
-.stage { position: relative; overflow: hidden; padding: 22px 22px 22px 0; min-width: 0; min-height: 0; display: grid; place-items: center }
-.frame-holder { display: grid; place-items: center; transition: opacity .5s ease, transform .6s cubic-bezier(.2,.8,.2,1) }
-.frame-holder.is-hidden { opacity: 0; transform: scale(.97); pointer-events: none; position: absolute }
-.frame { position: relative; border-radius: 14px; overflow: hidden; box-shadow: 0 0 0 1px rgba(255,255,255,.08), 0 30px 80px rgba(0,0,0,.45); background: var(--bg) }
-.frame-in { width: 1280px; height: 820px; transform-origin: 0 0; color: var(--ink) }
-.spot { position: absolute; z-index: 50; pointer-events: none; border-radius: 14px; opacity: 0; transition: left .5s cubic-bezier(.2,.8,.2,1), top .5s cubic-bezier(.2,.8,.2,1), width .5s cubic-bezier(.2,.8,.2,1), height .5s cubic-bezier(.2,.8,.2,1), opacity .4s;
-  box-shadow: 0 0 0 2px var(--lime), 0 0 0 9999px rgba(10,22,15,.42) }
-.spot.is-on { opacity: 1 }
-.pulse { position: absolute; z-index: 51; pointer-events: none; border-radius: 12px; box-shadow: 0 0 0 2px var(--lime); animation: pulse 1.5s ease-out infinite }
-@keyframes pulse { 0% { box-shadow: 0 0 0 2px var(--lime), 0 0 0 0 rgba(181,227,75,.7) } 100% { box-shadow: 0 0 0 2px var(--lime), 0 0 0 14px rgba(181,227,75,0) } }
-
 /* Szene Förderband */
-.conv { position: absolute; inset: 22px 22px 22px 0; border-radius: 14px; background: var(--ink-2); box-shadow: inset 0 0 0 1px rgba(255,255,255,.07); display: flex; flex-direction: column; padding: 30px 34px; overflow: hidden; animation: fade .5s ease }
-.conv-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px }
+.conv { position: absolute; inset: 0; background: radial-gradient(900px 500px at 50% 70%, #1f3a2a, var(--ink) 70%); display: flex; flex-direction: column; padding: 30px 34px; overflow: hidden; animation: fade .5s ease }
+.conv-head { position: relative; z-index: 4; display: flex; justify-content: space-between; align-items: flex-start; gap: 20px }
 .conv-head .eyebrow { color: rgba(255,255,255,.55) }
 .conv-n { display: flex; align-items: baseline; gap: 12px; margin-top: 6px }
-.conv-n .mono { font-size: 84px; line-height: 1; color: var(--lime); letter-spacing: -0.04em }
+.conv-n .mono { font-size: clamp(64px, 9vw, 140px); line-height: 1; color: var(--lime); letter-spacing: -0.04em }
 .conv-n span:last-child { font-size: 20px; color: rgba(255,255,255,.7) }
 .conv-legend { display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: rgba(255,255,255,.75) }
 .conv-legend span { display: flex; gap: 9px; align-items: center }
 .conv-legend i { width: 10px; height: 10px; border-radius: 3px }
 .lg-ok { background: var(--lime) } .lg-ai { background: #fff } .lg-warn { background: #E5655B }
 .conv-scene { flex: 1; position: relative; min-height: 260px }
-.belt { position: absolute; z-index: 3; left: -34px; right: -34px; bottom: 26%; height: 120px }
+.belt { position: absolute; z-index: 3; left: -34px; right: -34px; bottom: 56%; height: 120px }
 .belt-line { position: absolute; left: 0; right: 0; bottom: 0; height: 14px; border-radius: 3px; background: #0c1610; box-shadow: inset 0 1px 0 rgba(255,255,255,.08) }
 .belt-rollers { position: absolute; left: 0; right: 0; bottom: -18px; display: flex; justify-content: space-between; padding: 0 20px }
 .belt-rollers i { width: 14px; height: 14px; border-radius: 50%; background: #0c1610; box-shadow: inset 0 0 0 2px rgba(255,255,255,.1) }
@@ -430,7 +394,7 @@ small { font-size: 12px }
 .cb-ai .cb-tag { background: #fff }
 .cb-warn .cb-tag { background: #E5655B; color: #fff }
 @keyframes tag { 0%, 46% { opacity: 0; transform: translate(-50%, 6px) } 48%, 54% { opacity: 1; transform: translate(-50%, 0) } 57%, 100% { opacity: 0; transform: translate(-50%, -4px) } }
-.gate { position: absolute; left: 50%; transform: translateX(-50%); bottom: calc(26% - 6px); width: 150px; height: 250px; z-index: 2; pointer-events: none }
+.gate { position: absolute; left: 50%; transform: translateX(-50%); bottom: calc(56% - 6px); width: 150px; height: 250px; z-index: 2; pointer-events: none }
 .gate::before, .gate::after { content: ""; position: absolute; bottom: 0; width: 12px; height: 230px; background: #0c1610; border-radius: 3px }
 .gate::before { left: 0 } .gate::after { right: 0 }
 .gate-top { position: absolute; top: 0; left: 0; right: 0; height: 34px; border-radius: 6px; background: #0c1610; display: grid; place-items: center; font-size: 11px; color: var(--lime); letter-spacing: .12em }
@@ -438,6 +402,71 @@ small { font-size: 12px }
 @keyframes beam { from { opacity: .55 } to { opacity: 1 } }
 .conv-foot { font-size: 15px; color: rgba(255,255,255,.65); display: flex; gap: 8px; align-items: center }
 .conv-foot.is-done { color: var(--lime); font-weight: 600 }
+
+/* Film: App im Vollbild mit Kamera */
+.film { position: absolute; inset: 0; overflow: hidden; background: var(--bg); color: var(--ink) }
+.cam { position: absolute; left: 0; top: 0; width: 1440px; transform-origin: 0 0; transition: transform 1.15s cubic-bezier(.65,0,.25,1); will-change: transform }
+.cam .app.is-embedded { width: 1440px; height: 100% }
+.spot { position: absolute; z-index: 50; pointer-events: none; border-radius: 16px; opacity: 0; transition: opacity .5s ease;
+  box-shadow: 0 0 0 2px var(--lime), 0 0 0 9999px rgba(10,22,15,.36) }
+.spot.is-on { opacity: 1 }
+.pulse { position: absolute; z-index: 51; pointer-events: none; border-radius: 999px; box-shadow: 0 0 0 2px var(--lime); animation: pulse 1.4s ease-out infinite }
+@keyframes pulse { 0% { box-shadow: 0 0 0 2px var(--lime), 0 0 0 0 rgba(181,227,75,.75) } 100% { box-shadow: 0 0 0 2px var(--lime), 0 0 0 18px rgba(181,227,75,0) } }
+.film-conv { position: absolute; inset: 0; z-index: 60; color: #fff; animation: fade .6s ease }
+.film-conv .conv { padding: 40px max(40px, 5vw) }
+
+.caption { position: absolute; z-index: 70; color: #fff; background: rgba(20,38,28,.9); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  border-radius: 22px; padding: 22px 26px 24px; box-shadow: 0 24px 60px rgba(10,22,15,.35), inset 0 0 0 1px rgba(255,255,255,.08); animation: capin .6s cubic-bezier(.2,.8,.2,1) }
+@keyframes capin { from { opacity: 0; transform: translateY(14px) scale(.98) } }
+.caption.is-big { background: transparent; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; padding: 0 }
+.caption.is-big h2 { font-size: clamp(40px, 5vw, 72px) }
+.caption.is-big p { font-size: 19px; max-width: 34em }
+.cap-ch { font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--lime) }
+.caption h2 { margin: 8px 0 10px; font-size: 32px; line-height: 1.05; letter-spacing: -0.025em; font-weight: 780; text-wrap: balance }
+.caption p { margin: 0; font-size: 16px; line-height: 1.5; color: rgba(255,255,255,.8) }
+.w { display: inline-block; margin-right: .26em; opacity: 0; transform: translateY(.45em); filter: blur(3px); animation: wordin .55s cubic-bezier(.2,.8,.2,1) forwards }
+@keyframes wordin { to { opacity: 1; transform: none; filter: none } }
+.cap-task { margin-top: 18px; display: flex; gap: 12px; align-items: center; padding: 12px 14px; border-radius: 14px; background: var(--lime); color: var(--ink); animation: capin .5s cubic-bezier(.2,.8,.2,1) .7s both }
+.cap-task > span:last-child { display: flex; flex-direction: column; font-weight: 650; font-size: 15px; line-height: 1.3 }
+.cap-task small { font-family: var(--mono); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; opacity: .7 }
+.cap-task .task-ic { width: 30px; height: 30px; border-radius: 50%; background: var(--ink); color: var(--lime); display: grid; place-items: center; flex-shrink: 0 }
+.cap-task.is-solved { background: #fff }
+.tap { width: 10px; height: 10px; border-radius: 50%; background: var(--lime); animation: tap 1.2s ease-out infinite }
+@keyframes tap { 0% { box-shadow: 0 0 0 0 rgba(181,227,75,.8) } 100% { box-shadow: 0 0 0 10px rgba(181,227,75,0) } }
+
+.chcard { position: absolute; inset: 0; z-index: 80; background: var(--ink); color: #fff; display: grid; place-items: center; overflow: hidden;
+  animation: chwipe 1.9s cubic-bezier(.7,0,.2,1) forwards }
+@keyframes chwipe { 0% { clip-path: inset(0 100% 0 0) } 22% { clip-path: inset(0 0 0 0) } 78% { clip-path: inset(0 0 0 0) } 100% { clip-path: inset(0 0 0 100%) } }
+.chcard-in { position: relative; display: flex; align-items: center; gap: clamp(20px, 3vw, 44px); animation: chin 1.9s cubic-bezier(.2,.8,.2,1) both }
+@keyframes chin { 0%, 12% { opacity: 0; transform: translateX(-40px) } 30%, 75% { opacity: 1; transform: none } 100% { opacity: 0; transform: translateX(40px) } }
+.chcard-n { font-size: clamp(80px, 12vw, 180px); line-height: .9; color: var(--lime); letter-spacing: -0.05em }
+.chcard h2 { margin: 0; font-size: clamp(44px, 6vw, 96px); line-height: .95; text-transform: uppercase; letter-spacing: -0.03em; font-weight: 800 }
+.chcard p { margin: 10px 0 0; font-size: clamp(16px, 1.5vw, 22px); color: rgba(255,255,255,.65) }
+.chcard-loop { position: absolute; width: 130vw; max-width: none; opacity: .08 }
+.chcard-loop path { fill: none; stroke: var(--lime); stroke-width: 6; stroke-dasharray: 560; stroke-dashoffset: 560; animation: draw 1.6s cubic-bezier(.6,.1,.2,1) .15s forwards }
+
+.film-bar { position: absolute; z-index: 90; left: 50%; bottom: 16px; transform: translateX(-50%); width: min(980px, calc(100% - 24px)); height: 56px; display: flex; align-items: center; gap: 6px;
+  padding: 0 8px 0 10px; border-radius: 999px; background: rgba(20,38,28,.9); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); color: #fff; box-shadow: 0 16px 40px rgba(10,22,15,.3), inset 0 0 0 1px rgba(255,255,255,.08) }
+.fb-btn { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; color: #fff; flex-shrink: 0 }
+.fb-btn:hover:not(:disabled) { background: rgba(255,255,255,.1) }
+.fb-btn:disabled { opacity: .3 }
+.timeline { flex: 1; display: flex; gap: 10px; height: 100%; padding: 0 8px; min-width: 0 }
+.tl-ch-group { display: flex; flex-direction: column; justify-content: center; gap: 7px; min-width: 0; flex-basis: 0 }
+.tl-segs { display: flex; gap: 3px; height: 14px }
+.tl-seg { position: relative; flex: 1; height: 100% }
+.tl-seg::before { content: ""; position: absolute; left: 0; right: 0; top: 5px; height: 4px; border-radius: 4px; background: rgba(255,255,255,.18) }
+.tl-seg:hover::before { background: rgba(255,255,255,.32) }
+.tl-fill { position: absolute; left: 0; top: 5px; height: 4px; border-radius: 4px; background: var(--lime); transition: width .12s linear }
+.tl-ch { font-family: var(--mono); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.5); white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.tl-seg.is-now .tl-ch, .tl-seg.is-past .tl-ch { font-family: var(--mono); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.5); white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.tl-task { position: absolute; right: -1px; top: 3px; width: 8px; height: 8px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 1.5px var(--lime) }
+.drift { transform-origin: 50% 40% }
+.drift.is-on { animation: drift 10s ease-out forwards }
+@keyframes drift { to { transform: scale(1.025) } }
+.film-bar .hold { flex-shrink: 0; padding-right: 12px }
+.intro-glow { position: absolute; inset: -20%; background: radial-gradient(600px 400px at 30% 40%, rgba(181,227,75,.10), transparent 60%), radial-gradient(700px 500px at 80% 80%, rgba(46,125,79,.25), transparent 60%); animation: glow 12s ease-in-out infinite alternate; pointer-events: none }
+@keyframes glow { to { transform: translate(6%, -4%) scale(1.08) } }
+.intro-in, .intro-foot { position: relative }
 
 /* Schluss */
 .end { position: absolute; inset: 0; display: grid; place-items: center; padding: 40px; animation: fade .5s ease; color: #fff }
@@ -481,18 +510,15 @@ small { font-size: 12px }
   .app:not(.is-embedded) .drawer { width: 100% }
   .app:not(.is-embedded) .device { width: min(380px, 92vw); height: min(760px, 82svh) }
 }
-@media (max-width: 900px) {
-  .tour-steps { grid-template-columns: 1fr; grid-template-rows: auto 1fr }
-  .story { padding: 16px 18px 12px }
-  .story-body { justify-content: flex-start; padding: 10px 0 }
-  .story h1 { font-size: 24px; margin: 6px 0 8px }
-  .story p { font-size: 14px }
-  .task { margin-top: 12px }
-  .stage { padding: 0 10px 10px }
-  .conv { inset: 0 10px 10px }
-  .conv-n .mono { font-size: 54px }
-  .conv-legend { display: none }
+@media (max-width: 820px) {
+  .caption h2 { font-size: 24px } .caption p { font-size: 14px } .caption { padding: 16px 18px }
+  .caption.is-big h2 { font-size: 34px }
+  .tl-ch { display: none } .tl-ch-group { gap: 0 } .film-bar .hold span { display: none } .film-bar .hold { padding: 6px } .film-bar { gap: 2px }
+  .conv-legend { display: none } .film-conv .conv { padding: 24px 18px }
+  .caption.is-compact h2, .caption.is-compact p, .caption.is-compact .cap-ch { display: none } .caption.is-compact { padding: 8px } .caption.is-compact .cap-task { margin: 0; animation: none }
+  .hg-result { cursor: pointer }
 }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important }
   .loopline { stroke-dashoffset: 0 } .loopdot { transform: none }

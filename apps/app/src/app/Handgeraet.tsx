@@ -94,12 +94,12 @@ export function Handgeraet({ camera = false }: { camera?: boolean }) {
       )}
 
       {result && (
-        <div className={`hg-result ${result.hit ? 'is-hit' : 'is-miss'}`}>
+        <div className={`hg-result ${result.hit ? 'is-hit' : 'is-miss'}`} onClick={confirm}>
           <span className="hg-big-ic">{result.hit ? Icon.check({ size: 44 }) : Icon.x({ size: 44 })}</span>
           <h3>{result.hit ? 'Richtige Batterie' : result.b && s.sorted.includes(result.b.id) ? 'Schon aussortiert' : 'Nicht auf der Liste'}</h3>
           <p className="mono">{result.b?.id ?? result.code}</p>
           <p>{result.hit ? <>Aussortieren nach<br /><b>{result.b!.target}</b></> : 'Liegen lassen. Diese Batterie läuft normal mit der Charge.'}</p>
-          <button className="btn btn-light btn-block" onClick={confirm} data-tour="device-confirm">{result.hit ? 'Aussortiert, bestätigen' : 'Weiter scannen'}</button>
+          <button className="btn btn-light btn-block" onClick={(e) => { e.stopPropagation(); confirm(); }} data-tour="device-confirm">{result.hit ? 'Aussortiert, bestätigen' : 'Weiter scannen'}</button>
         </div>
       )}
     </div>

@@ -10,7 +10,7 @@ const DUR = 7.5; // Sekunden pro Batterie über das Band
 const TOTAL_MS = 6500;
 
 /** Szene 1: Batterien laufen am Band durch Scanstation und KI-Kamera, Zähler läuft auf 48. */
-export function Conveyor({ onDone }: { onDone: () => void }) {
+export function Conveyor({ onDone }: { onDone?: () => void }) {
   const [n, setN] = useState(0);
   const done = useRef(onDone);
   done.current = onDone;
@@ -20,7 +20,7 @@ export function Conveyor({ onDone }: { onDone: () => void }) {
     const tick = () => {
       const v = Math.min(1, (performance.now() - t0 - 1200) / TOTAL_MS);
       setN(Math.max(0, Math.round(v * 48)));
-      if (v >= 1) { done.current(); return; }
+      if (v >= 1) { done.current?.(); return; }
       raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
@@ -58,9 +58,6 @@ export function Conveyor({ onDone }: { onDone: () => void }) {
         </div>
       </div>
 
-      <div className={`conv-foot ${n >= 48 ? 'is-done' : ''}`}>
-        {n >= 48 ? <span>Ausgewertet. Weiter zum Leitstand.</span> : <span>Daten werden mit dem NEXLOOP-Netzwerk abgeglichen …</span>}
-      </div>
     </div>
   );
 }
