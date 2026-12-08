@@ -94,6 +94,19 @@ Die Schwarzmasse wird in wässrigen, meist sauren Lösungen gelaugt. Die gelöst
 
 Beim direkten Recycling bleibt das Kathodenmaterial chemisch erhalten. Es wird physikalisch abgetrennt und aufgefrischt, statt in einzelne Metalle zerlegt zu werden. Bis auf den Separator lassen sich fast alle Komponenten zurückgewinnen. Für NMC-Batterien schätzt eine Studie die Umweltwirkung des direkten Recyclings auf 29 % der Primärproduktion, gegenüber 70 % bei Pyro- und 75 % bei Hydrometallurgie. Das Verfahren ist aber noch im Labor- und Pilotmaßstab und reagiert empfindlich auf gemischtes Material [1].
 
+### Die drei Verfahren im Vergleich
+
+| | Pyrometallurgie | Hydrometallurgie | Direktes Recycling |
+| --- | --- | --- | --- |
+| Prinzip | Einschmelzen bei bis zu ca. 1.600 °C | Laugen in wässrigen, meist sauren Lösungen | Kathodenmaterial physikalisch abtrennen und auffrischen |
+| Zurückgewonnen | Kobalt, Nickel, Kupfer (über 90 %) | Kobalt, Nickel, Mangan, Lithium | fast alle Komponenten außer Separator |
+| Lithium | meist in der Schlacke verloren | wird zurückgewonnen | wird zurückgewonnen |
+| Umweltwirkung (NMC, Anteil an Primärproduktion) | ca. 70 % | ca. 75 % | ca. 29 % |
+| Reife | industriell | industriell | Labor und Pilotanlagen |
+| Empfindlich gegen gemischtes Material | wenig | mittel, braucht saubere Vorbehandlung | stark |
+
+Quelle für alle Werte: [1].
+
 ## Was die EU vorschreibt
 
 Die EU-Batterieverordnung setzt Mindestquoten. Bei Lithium-Batterien müssen bis Ende 2025 65 % des Gewichts recycelt werden, bis Ende 2030 70 %. Für einzelne Metalle gilt: Bis Ende 2027 90 % bei Kobalt, Nickel, Kupfer und Blei und 50 % bei Lithium, bis Ende 2031 95 % und 80 % [2]. Alle Fristen der Verordnung stehen im Überblick zur [EU-Batterieverordnung](/blog/eu-batterieverordnung/), die Lithiumquote im Detail im Artikel [Lithium-Recyclingquote](/blog/lithium-recycling-quote/).

@@ -79,6 +79,15 @@ Das hängt fast vollständig von der Zellchemie ab:
 - **LFP** (Lithium-Eisenphosphat): enthält weder Nickel noch Kobalt. Lithium ist der einzige wertvolle Bestandteil, und davon ist wenig drin [1]. Warum das für Recycler ein Problem ist, steht im Artikel [LFP-Batterien recyceln](/blog/lfp-batterien-recycling/).
 - **Graphit** aus der Anode ist in jeder Schwarzmasse enthalten und wird bisher selten hochwertig zurückgewonnen.
 
+| | NMC / NCA | LFP |
+| --- | --- | --- |
+| Wertvolle Metalle | Nickel, Kobalt, Lithium, Mangan | nur Lithium |
+| Bepreisung | Payables je Metall, gekoppelt an Primärpreise | oft Festwert je Lithiumgehalt |
+| Wert der Schwarzmasse | hoch | niedrig |
+| Lithium bei Pyrometallurgie | meist verloren, oft nicht bezahlt | meist verloren |
+
+Quelle: [1].
+
 Dazu kommen Verunreinigungen: Reste von Aluminium und Kupfer aus den Stromableiterfolien, Eisen aus Gehäusen, Fluor aus Binder und Elektrolyt. Sie senken den Wert und machen die Weiterverarbeitung aufwendiger [3].
 
 ## Wie wird Black Mass bepreist?

@@ -1,4 +1,4 @@
-// llms.txt: kurze Übersicht der Seite für KI-Suchdienste (llmstxt.org). Artikel kommen automatisch aus der Collection.
+// llms.txt (llmstxt.org): Google Search nutzt sie laut eigener Doku nicht, andere KI-Dienste teils schon. Schadet nicht. Artikel kommen automatisch aus der Collection.
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import { SITE } from '../lib/site';
