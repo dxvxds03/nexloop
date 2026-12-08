@@ -1,53 +1,42 @@
 # Bildwelt NEXLOOP
 
-Regeln für alle Bilder auf nexloop.eu, im Blog und auf Social Media. Ergänzt das Markenbuch (Farben, Schrift, Siegel).
+Regeln für alle Bilder auf nexloop.eu, im Blog und auf Social Media. Ergänzt das Markenbuch (Farben, Schrift, Siegel). Zwei Bildarten, sonst nichts:
 
-## Drei Bildarten
+1. **Illustrationen** aus unserer eigenen Serie (Hauptbildart). Handgezeichnet wirkende schwarze Konturen, weiße Füllung, transparenter Hintergrund. Auf der Seite stehen sie immer auf einem Lime-Kreis (`.ill` in `src/styles/global.css`).
+2. **Fotos** von Stockseiten mit freier Lizenz, für Realität: Anlagen, Hallen, Altbatterien, Rohstoffabbau.
 
-| Art | Wofür | Wo |
-| --- | --- | --- |
-| **Technische Zeichnung** (Hauptbildart) | Erklären: Zellaufbau, Modul, Recyclingprozess, Datenfluss, Siegel | `public/bilder/zeichnungen/*.svg`, Quelle `scripts/bildwelt/zeichnungen.mjs` |
-| **Linienillustration** (vorhanden) | Menschen und Szenen mit Witz, auf Lime-Kreis (`.ill`) | `public/img/*.webp` |
-| **Stockfoto** | Realität zeigen: Anlagen, Altbatterien, E-Mobilität, Rohstoffabbau | `public/bilder/fotos/`, Liste `docs/bildwelt/fotos.json` |
+Technische Zeichnungen, 3D-Renderings und KI-Fotos verwenden wir nicht.
 
-Faustregel je Seitenabschnitt: höchstens eine Bildart. Zeichnung erklärt, Foto beweist, dass es das Thema wirklich gibt.
+## Illustrationen
 
-## Technische Zeichnungen
-- Isometrisch (30°), Konturen Tiefgrün `#14261C`, 2,2 px. Flächen weiß, Schattenseiten Nebel `#EEF3E6`.
-- Lime `#B5E34B` nur als Akzent (eine Fläche oder ein Kreis je Zeichnung), nie als Schriftfarbe.
-- GEA-Blau `#0303B0` ausschließlich für Daten: gestrichelte Pfeile, Datenpillen, BMS.
-- Blattgrün `#2E7D4F` gepunktet für Geld.
-- Beschriftung in IBM Plex Mono 13 px mit Führungslinie und Ankerpunkt, Fachbegriffe auf Deutsch.
-- Siegel heißt **Built for Recycling** (mit T). Auf Batterien klebt es immer auf **silberner Glitzerfolie** (`url(#glitzer)`).
-- Fakten in Zeichnungen nur mit Quelle (z. B. Rezyklatquoten: VO (EU) 2023/1542, Art. 8). Schematisch heißt: „nicht maßstäblich“ dazuschreiben.
-- Auf der Website inline einbinden, damit die Schriften greifen: `<Zeichnung name="recyclingprozess-lfp" />` (`src/bildwelt/Zeichnung.astro`). Für OG und Web-Raster: `public/bilder/zeichnungen/raster/` (WebP, AVIF in 2-facher Auflösung). PNG für Social-Uploads liegen in `docs/bildwelt/raster/`.
+- Liegen als WebP (max. 1000 px, Alpha) unter `public/img/illus/<motiv>.webp`.
+- Quelle: Davids PNG-Serie (`batterie-grafiken/NN-<motiv>.png`). Neu umrechnen:
+  `node scripts/bildwelt/illustrationen.mjs <ordner-mit-pngs>`
+- Immer auf Lime-Kreis oder Nebel-Fläche, nie auf Fotos.
+- Pro Fläche ein Hauptmotiv, höchstens zwei kleine Nebenmotive.
+- Neue Motive im selben Stil generieren, Prompts in `PROMPTS.md`.
+- Alt-Text: „Illustration: …“ beschreibt, was zu sehen ist. Rein schmückende Bilder bekommen `alt=""`.
 
-## Stockfotos
-- Nur Unsplash-Lizenz oder Pexels-Lizenz, **keine** Unsplash+-Bilder, keine KI-Bilder.
-- Keine erkennbaren Marken oder Logos im Bild, keine Personen, die wie Kundschaft oder Team wirken sollen. Fotos sind Themenbilder, keine Belege.
-- Bildsprache: Tageslicht oder kühles Hallenlicht, ruhige Flächen, nah am Material. Keine Symbolbilder (grüne Glühbirne, Hand mit Erdkugel).
-- Ausgabe: `node scripts/bildwelt/fotos-holen.mjs` lädt alle Fotos aus `fotos.json`, schneidet sie auf das Format zu und schreibt je 800 und 1600 px in AVIF und WebP plus JPEG. Danach `LIZENZEN.md` prüfen und jedes Foto ansehen, Status in `fotos.json` auf „geprüft“ setzen.
-- Einbinden: `<Foto name="industriebatterien-pruefung" />` (`src/bildwelt/Foto.astro`), Hero mit `eager`.
-- Urheber im Impressum unter „Bildnachweise“ nennen (Liste aus `LIZENZEN.md`).
+## Blog-Titelbilder
 
-## Alt-Texte
-- Jedes Bild bekommt einen Alt-Text, der den Inhalt beschreibt, nicht „Bild von“. Zeichnungen: was dargestellt ist und welche Aussage sie trägt.
-- Rein dekorative Bilder: `alt=""` bzw. `<Zeichnung dekorativ />`.
-- Alt-Texte der Zeichnungen stehen in `scripts/bildwelt/zeichnungen.mjs` und landen beim Bauen in `src/bildwelt/zeichnungen.json`.
+- 16:9, 1920 × 1080 WebP unter `public/img/wissen/<slug>.webp`, im Frontmatter `image` und `imageAlt`.
+- Aufbau: Nebel-Hintergrund, großer Lime-Kreis, 1 Hauptmotiv plus 1 bis 2 Nebenmotive aus der Serie. Beim Siegel-Artikel das echte Siegel (Level 3).
+- Zusammenstellung und Alt-Texte in `scripts/bildwelt/titelbilder.mjs`, bauen mit
+  `node scripts/bildwelt/titelbilder.mjs` (Playwright + sharp).
 
-## Formate
-| Einsatz | Format | Größe |
-| --- | --- | --- |
-| Blog-Titelbild | 16:9 WebP | 1920 × 1080 (`public/img/wissen/<slug>.webp`) |
-| Hero Zielgruppenseite | 16:9 oder 4:3 | 1600 px breit, AVIF + WebP |
-| Karte / Teaser | 3:2 | 800 px |
-| Instagram Feed | 4:5 | 1080 × 1350 |
-| LinkedIn Post | 1,91:1 | 1200 × 627 |
+## Fotos
 
-## Neu bauen
-```bash
-npm install
-node scripts/bildwelt/bauen.mjs            # alle Zeichnungen + Raster + Blog-Titelbilder (Raster brauchen Playwright)
-node scripts/bildwelt/bauen.mjs --nur datenfluss-siegel
-node scripts/bildwelt/fotos-holen.mjs      # Stockfotos (braucht Internetzugang zu unsplash.com und pexels.com)
-```
+- Kandidaten, Alt-Texte, Fotografen und Lizenzen in `fotos.json`. Daraus entsteht `LIZENZEN.md`.
+- Nur Unsplash-Lizenz (nicht Unsplash+) oder Pexels-Lizenz. Namensnennung freiwillig, wir führen sie trotzdem in `LIZENZEN.md`.
+- Keine erkennbaren Marken oder Logos, keine Gesichter in Nahaufnahme, kein Foto als Kunde, Partner oder Team ausgeben.
+- Bildunterschriften beschreiben nur, was zu sehen ist. Nie behaupten, das sei unsere Anlage.
+- Ausgabe unter `public/bilder/fotos/<datei>-{800,1600}.{avif,webp}` plus `-1600.jpg`. Einbau mit `src/bildwelt/Foto.astro`:
+  `<Foto name="recyclinganlage-foerderband" sizes="(min-width: 900px) 50vw, 100vw" />`
+- Laden: unsplash.com und pexels.com sind aus der Claude-Cloud gesperrt. Auf einem eigenen Rechner:
+  `node scripts/bildwelt/fotos-holen.mjs` (lädt und rechnet um) oder mit bereits geladenen JPEGs
+  `node scripts/bildwelt/fotos-holen.mjs --aus <ordner>` (Datei je Foto `<datei>.jpg`).
+- Text auf Fotos nur mit Tiefgrün-Overlay, sonst Fotos unverändert lassen.
+
+## Farben
+
+Tiefgrün #14261C, Lime #B5E34B (nur Fläche), Blattgrün #2E7D4F (Geld), GEA-Blau #0303B0 (nur Daten), Nebel #EEF3E6. Das Siegel heißt „Built for Recycling“; auf Batterien klebt es auf silberner Glitzerfolie.

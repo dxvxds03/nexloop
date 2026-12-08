@@ -12,7 +12,7 @@ date: "2026-12-21"
 updated: "2026-12-21"
 author: "Arthur Dittenbier"
 image: "/img/wissen/batteriepass-2027.webp"
-imageAlt: "Illustration eines digitalen Batteriepasses als Datenblatt mit Feldern wie Hersteller, Chemie, Kapazität, CO₂-Fußabdruck und Zustand. Blau markiert ist, was für das Recycling fehlt: Binder, Dotierung und Zellaufbau. Daneben ein QR-Code und eine Batterie mit Siegel."
+imageAlt: "Illustration: Eine LFP-Batterie auf einem hellgrünen Kreis, daneben ein Paragrafenzeichen und eine Lupe als Sinnbild für die Pflichten des Batteriepasses."
 readingMinutes: 7
 teaser: "Der digitale Batteriepass kommt am 18. Februar 2027. Er bringt viele Daten, aber nicht unbedingt die, die eine Recyclinganlage für die nächste Charge braucht."
 related: ["rezyklatanteil-batterien-2031", "lithium-recycling-quote", "built-for-recycling-siegel"]

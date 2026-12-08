@@ -12,7 +12,7 @@ date: "2026-12-21"
 updated: "2026-12-21"
 author: "Jarne van Doorn"
 image: "/img/wissen/lfp-batterien-recycling.webp"
-imageAlt: "Explodierte technische Zeichnung des Schichtaufbaus einer LFP-Zelle: Kupferfolie, Graphit-Anode, Separator, Kathode aus Lithium-Eisenphosphat mit PVDF-Binder und Aluminiumfolie, dazwischen wandernde Lithium-Ionen."
+imageAlt: "Illustration: Eine LFP-Batterie auf einem hellgrünen Kreis, daneben ein Eisenbarren und Phosphorbrocken, die Rohstoffe von Lithium-Eisenphosphat."
 readingMinutes: 6
 teaser: "Mehr als die Hälfte der weltweit verbauten E-Auto-Batterien sind inzwischen LFP. Für Recycler sind sie bisher eher Kostenfaktor als Rohstoffquelle."
 related: ["lithium-recycling-quote", "rezyklatanteil-batterien-2031", "built-for-recycling-siegel"]

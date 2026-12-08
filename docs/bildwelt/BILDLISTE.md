@@ -1,47 +1,64 @@
 # Bildliste je Seite
 
-Vorschlag, welches Bild wohin gehört. Z = technische Zeichnung (fertig in diesem PR), F = Stockfoto (Kandidat aus `fotos.json`, muss erst geladen und gesichtet werden), I = vorhandene Linienillustration.
-Einbau in die Seiten machen die jeweiligen Seiten-Threads, damit niemand fremde Dateien überschreibt.
+Vorschlag, welches Bild wo hingehört. Den Einbau machen die Seiten selbst. „Illu“ heißt `public/img/illus/<name>.webp` auf Lime-Kreis, „Foto“ heißt `<Foto name="…" />`.
 
-| Seite | Abschnitt | Bild | Art |
-| --- | --- | --- | --- |
-| Startseite `/` | Problem | `elektroschrott` oder `tagebau-luftbild` | F |
-| | So funktioniert es | `datenfluss-siegel` | Z |
-| | Siegel | `siegel-auf-batterie` | Z |
-| | Social Proof ersetzen (keine Logos!) | `materialkreislauf` | Z |
-| Hersteller `/hersteller/` | Hero | `e-auto-batteriekomponenten` oder `fertigung-maschine` | F |
-| | Was das Siegel prüft | `batteriemodul-explodiert` (verschraubte Zellverbinder, Etikett) | Z |
-| | Daten hinterlegen | `ingenieurin-laptop` | F |
-| | Rücklauf / Rezyklat | `rezyklat-mindestanteile` | Z |
-| Recycler `/recycler/` | Hero | `industriebatterien-pruefung` | F |
-| | Wareneingang | `wareneingang-scan` | Z |
-| | Prozess | `recyclingprozess-lfp` | Z |
-| | Anlage | `recyclinganlage-foerderband` | F |
-| Siegel `/siegel/` | Kopf | `siegel-auf-batterie` | Z |
-| | Level 3 Kriterien | `lfp-zelle-prismatisch`, `batteriemodul-explodiert` | Z |
-| Akku-Check `/akku-check/` | Einstieg | `akkus-im-alltag` | Z |
-| | Ergebnis | `akku-sammelbox` | F |
-| | Wissen | `ebike-akku-offen` | Z |
-| Blog `/blog/` | Titelbilder | je Artikel, siehe unten | Z |
-| Über uns | Problem | `foerderband-arbeiter` | F |
-| | Team | keine Stockfotos als Team. Echte Fotos oder Initialen-Avatare. | – |
+## Startseite `/`
 
-## Blog-Titelbilder (eingetragen)
-| Artikel | Bild |
-| --- | --- |
-| batteriepass-2027 | `batteriepass-datenblatt` |
-| rezyklatanteil-batterien-2031 | `rezyklat-mindestanteile` |
-| lithium-recycling-quote | `recyclingprozess-lfp` |
-| lfp-batterien-recycling | `lfp-zelle-schichtaufbau` |
-| e-bike-akku-entsorgen | `ebike-akku-offen` |
-| built-for-recycling-siegel | `siegel-auf-batterie` |
+| Stelle | Bild |
+|---|---|
+| Hero | Foto `rundzellen-nah` als ruhiger Hintergrund mit Tiefgrün-Overlay, oder Illu `mensch-mit-grosser-batterie` |
+| Problem | Foto `elektroschrott` und `tagebau-luftbild` (4:5 nebeneinander) |
+| Zielgruppen | Illu `batteriewerk` (Hersteller), `maschine-mit-datenbox-schloss` (Recycler), `alte-batterien` (Endkunden) |
+| Kreislauf | Illu `kreislaufpfeil` |
 
-Im Artikeltext eignen sich zusätzlich: `lfp-zelle-prismatisch` (LFP-Artikel), `wareneingang-scan` (Batteriepass), `datenfluss-siegel` (Siegel-Artikel), `akkus-im-alltag` (E-Bike-Artikel).
+## Hersteller `/hersteller`
+
+| Stelle | Bild |
+|---|---|
+| Hero | Foto `e-auto-batteriekomponenten` |
+| Daten hinterlegen | Foto `ingenieurin-laptop` |
+| Fertigung | Foto `fertigung-maschine` |
+| Vertrauen / Recht | Illu `paragraf`, `eu-flagge` |
+| Preise | Illu `euro-muenzen` |
+
+## Recycler `/recycler`
+
+| Stelle | Bild |
+|---|---|
+| Hero | Foto `industriebatterien-pruefung` |
+| Prozess | Foto `recyclinganlage-foerderband`, `foerderband-arbeiter` |
+| Wareneingang | Foto `altbatterien-handschuh` |
+| Datenzugang | Foto `platine-nah`, Illu `maschine-mit-datenbox-schloss` |
+| Rohstoffe | Illu `black-mass`, `lithium`, `graphit` |
+
+## Akku-Check `/akku-check`
+
+| Stelle | Bild |
+|---|---|
+| Einstieg | Foto `akku-sammelbox` |
+| Ergebnis | Foto `elektroschrott` oder Illu `recycling-symbol` |
+
+## Siegel `/siegel`
+
+Siegel-SVG aus `src/components/Seal.astro`, dazu Illu `siegel-stempel-leer` oder `mensch-mit-grosser-batterie`.
+
+## Über uns `/ueber-uns`
+
+Foto `foerderband-arbeiter` (Problem), Illu `handschlag`, `weltkugel`. Keine Teamfotos aus Stock.
+
+## Blog `/blog/<slug>` (Titelbilder fertig)
+
+| Artikel | Titelbild |
+|---|---|
+| batteriepass-2027 | Illu `lfp-batterie` + `paragraf` + `lupe` |
+| rezyklatanteil-batterien-2031 | Illu `alte-batterien` + `sanduhr` + `lithium` |
+| lithium-recycling-quote | Illu `zentrifuge-separator` + `black-mass` + `lithium` |
+| lfp-batterien-recycling | Illu `lfp-batterie` + `eisen` + `phosphor` |
+| e-bike-akku-entsorgen | Illu `alte-batterien` + `gefahrensymbol` + `recycling-symbol` (bis es eine E-Bike-Illustration gibt) |
+| built-for-recycling-siegel | Illu `mensch-mit-grosser-batterie` + Siegel Level 3 |
+
+Im Artikeltext passen zusätzlich: Batteriepass → Foto `e-auto-batteriekomponenten`; Rezyklat → `tagebau-luftbild`, `e-auto-laden`; Lithium → `recyclinganlage-foerderband`, `verdunstungsbecken` (nur als „Rohstoffabbau“ beschriften); LFP → `rundzellen-nah`; E-Bike → `akku-sammelbox`.
 
 ## Social Media
-| Format | Bild |
-| --- | --- |
-| Instagram „Wissen“ (4:5) | Raster von `lfp-zelle-schichtaufbau`, `recyclingprozess-lfp`, `rezyklat-mindestanteile` auf Nebel-Fläche |
-| Instagram „Akku-Check“ | `akkus-im-alltag`, Foto `akku-sammelbox` |
-| Instagram Quadrat | `materialkreislauf` (1080 × 1080, schon im Format) |
-| LinkedIn Post | `datenfluss-siegel`, `siegel-auf-batterie`, `wareneingang-scan` |
+
+Fotos 4:5 (`akku-sammelbox`, `elektroschrott`, `foerderband-arbeiter`, `tagebau-luftbild`) für Instagram, 16:9 für LinkedIn. Illustrationen auf Lime-Kreis für Wissens-Posts. Vorlagen in `docs/social/`.

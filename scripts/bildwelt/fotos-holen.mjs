@@ -2,7 +2,8 @@
 // Je Foto: <datei>-{800,1600}.{avif,webp} plus <datei>-1600.jpg als Rückfall,
 // zugeschnitten auf das Seitenverhältnis aus der Liste. Schreibt docs/bildwelt/LIZENZEN.md neu.
 //
-// Aufruf (im Repo, nach npm install):  node scripts/bildwelt/fotos-holen.mjs
+// Aufruf (im Repo, nach npm install):  node scripts/bildwelt/fotos-holen.mjs  [--aus <ordner-mit-jpgs>]
+// Unsplash sperrt automatische Downloads über /download; dann die Bilder im Browser laden und --aus nutzen.
 // Schon vorhandene Fotos werden übersprungen, mit --alle neu erzeugt.
 import { readFile, writeFile, mkdir, access } from 'node:fs/promises';
 import sharp from 'sharp';
@@ -11,6 +12,8 @@ const LISTE = 'docs/bildwelt/fotos.json';
 const ZIEL = 'public/bilder/fotos';
 const BREITEN = [800, 1600];
 const nurNeu = !process.argv.includes('--alle');
+// --aus <ordner>: Fotos nicht laden, sondern <datei>.jpg aus einem lokalen Ordner nehmen
+const aus = process.argv.includes('--aus') ? process.argv[process.argv.indexOf('--aus') + 1] : null;
 
 const fotos = JSON.parse(await readFile(LISTE, 'utf8'));
 await mkdir(ZIEL, { recursive: true });
@@ -33,9 +36,18 @@ for (const f of fotos) {
     try { await access(`${ZIEL}/${f.datei}-1600.avif`); continue; } catch {}
   }
   try {
-    const res = await fetch(quelleUrl(f), { redirect: 'follow', headers: { 'User-Agent': 'nexloop-bildwelt/1.0' } });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const buf = Buffer.from(await res.arrayBuffer());
+    let buf;
+    if (aus) buf = await readFile(`${aus}/${f.datei}.jpg`);
+    else {
+      const res = await fetch(quelleUrl(f), { redirect: 'follow', headers: { 'User-Agent': 'nexloop-bildwelt/1.0' } });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      buf = Buffer.from(await res.arrayBuffer());
+    }
+    if (f.beschnitt) {
+      const m = await sharp(buf).metadata();
+      const dx = Math.round(m.width * f.beschnitt), dy = Math.round(m.height * f.beschnitt);
+      buf = await sharp(buf).extract({ left: dx, top: dy, width: m.width - 2 * dx, height: m.height - 2 * dy }).toBuffer();
+    }
     const [rw, rh] = (f.format || '3:2').split(':').map(Number);
     for (const w of BREITEN) {
       const h = Math.round((w * rh) / rw);

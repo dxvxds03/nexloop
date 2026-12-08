@@ -2,18 +2,18 @@
   {
     "datei": "akku-sammelbox",
     "motiv": "Altbatterien werden in eine Sammelbox geworfen (Berlin)",
-    "alt": "Eine Hand wirft gebrauchte Batterien in eine Sammelbox für Altbatterien.",
+    "alt": "Eine Hand wirft eine gebrauchte Batterie in eine grüne Sammelbox mit dem Hinweis „Achtung Brandgefahr“.",
     "fotograf": "Julia Krasnoperova",
     "quelle": "pexels",
     "seite": "https://www.pexels.com/photo/battery-recycling-in-berlin-drop-off-35520673/",
     "lizenz": "Pexels-Lizenz",
-    "format": "3:2",
+    "format": "4:5",
     "verwendung": [
       "Akku-Check",
       "Blog: E-Bike-Akku entsorgen",
       "Social: Akku-Check"
     ],
-    "status": "Kandidat: nach dem Laden sichten (Marken, Logos, Gesichter)"
+    "status": "geprüft 08.12.2026"
   },
   {
     "datei": "altbatterien-handschuh",
@@ -28,7 +28,7 @@
       "Recycler",
       "Social: Wissen"
     ],
-    "status": "Kandidat: nach dem Laden sichten (Marken, Logos, Gesichter)"
+    "status": "geprüft 08.12.2026 (Batterie-Aufdrucke klein, keine Marke im Fokus)"
   },
   {
     "datei": "industriebatterien-pruefung",
@@ -44,7 +44,7 @@
       "Hersteller",
       "LinkedIn"
     ],
-    "status": "Kandidat: nach dem Laden sichten (Marken, Logos, Gesichter)"
+    "status": "geprüft 08.12.2026"
   },
   {
     "datei": "e-auto-batteriekomponenten",
@@ -59,22 +59,7 @@
       "Hersteller (Hero)",
       "Blog: Batteriepass 2027"
     ],
-    "status": "Kandidat: nach dem Laden sichten (Marken, Logos, Gesichter)"
-  },
-  {
-    "datei": "handyakkus-alt",
-    "motiv": "Mehrere alte Handyakkus auf weißem Grund",
-    "alt": "Mehrere ausgediente Handyakkus liegen nebeneinander auf einer weißen Fläche.",
-    "fotograf": "Zulfugar Karimov",
-    "quelle": "unsplash",
-    "seite": "https://unsplash.com/photos/several-old-mobile-phone-batteries-on-a-white-surface-gYZHaBjGBbc",
-    "lizenz": "Unsplash-Lizenz",
-    "format": "3:2",
-    "verwendung": [
-      "Akku-Check",
-      "Social: Akku-Check"
-    ],
-    "status": "Kandidat: nach dem Laden sichten (Marken, Logos, Gesichter)"
+    "status": "geprüft 08.12.2026"
   },
   {
     "datei": "recyclinganlage-foerderband",
@@ -89,7 +74,8 @@
       "Recycler",
       "Blog: Lithium-Recyclingquote"
     ],
-    "status": "Kandidat: nach dem Laden sichten (Marken, Logos, Gesichter)"
+    "status": "geprüft 08.12.2026 (Filmrand wird abgeschnitten)",
+    "beschnitt": 0.04
   },
   {
     "datei": "foerderband-arbeiter",
@@ -99,12 +85,12 @@
     "quelle": "unsplash",
     "seite": "https://unsplash.com/photos/worker-feeding-blue-material-onto-conveyor-belt-WE8LyB7YrBM",
     "lizenz": "Unsplash-Lizenz",
-    "format": "3:2",
+    "format": "4:5",
     "verwendung": [
       "Recycler",
       "Über uns (Problem)"
     ],
-    "status": "Kandidat: nach dem Laden sichten (Marken, Logos, Gesichter)"
+    "status": "geprüft 08.12.2026"
   },
   {
     "datei": "elektroschrott",
@@ -114,12 +100,12 @@
     "quelle": "unsplash",
     "seite": "https://unsplash.com/photos/a-pile-of-assorted-electronic-components-sitting-on-top-of-each-other-G09BIFdUAGU",
     "lizenz": "Unsplash-Lizenz",
-    "format": "3:2",
+    "format": "4:5",
     "verwendung": [
       "Akku-Check",
       "Startseite (Problem)"
     ],
-    "status": "Kandidat: nach dem Laden sichten (Marken, Logos, Gesichter)"
+    "status": "geprüft 08.12.2026"
   },
   {
     "datei": "e-auto-laden",
@@ -134,12 +120,12 @@
       "Startseite",
       "Blog: Rezyklatanteil 2031"
     ],
-    "status": "Kandidat: nach dem Laden sichten (Marken, Logos, Gesichter)"
+    "status": "geprüft 08.12.2026"
   },
   {
     "datei": "rundzellen-nah",
-    "motiv": "Gruppe zylindrischer Batteriezellen in Nahaufnahme",
-    "alt": "Nahaufnahme vieler dicht gepackter zylindrischer Batteriezellen.",
+    "motiv": "Rundzellen (AA) in Nahaufnahme",
+    "alt": "Nahaufnahme dicht gepackter runder Batteriezellen mit metallischen Polen.",
     "fotograf": "hilaryh (Pexels)",
     "quelle": "pexels",
     "seite": "https://www.pexels.com/photo/close-up-photo-of-batteries-698485/",
@@ -150,7 +136,7 @@
       "Social: Wissen",
       "Blog: LFP-Recycling"
     ],
-    "status": "Kandidat: nach dem Laden sichten (Marken, Logos, Gesichter)"
+    "status": "geprüft 08.12.2026"
   },
   {
     "datei": "ingenieurin-laptop",
@@ -164,7 +150,7 @@
     "verwendung": [
       "Hersteller (Daten hinterlegen)"
     ],
-    "status": "Kandidat: nach dem Laden sichten (Marken, Logos, Gesichter)"
+    "status": "geprüft 08.12.2026"
   },
   {
     "datei": "fertigung-maschine",
@@ -178,7 +164,7 @@
     "verwendung": [
       "Hersteller"
     ],
-    "status": "Kandidat: nach dem Laden sichten (Marken, Logos, Gesichter)"
+    "status": "geprüft 08.12.2026"
   },
   {
     "datei": "tagebau-luftbild",
@@ -188,12 +174,12 @@
     "quelle": "pexels",
     "seite": "https://www.pexels.com/photo/aerial-view-of-industrial-open-pit-mining-operation-36236254/",
     "lizenz": "Pexels-Lizenz",
-    "format": "16:9",
+    "format": "4:5",
     "verwendung": [
       "Blog: Rezyklatanteil 2031",
       "Startseite (Problem)"
     ],
-    "status": "Kandidat: nach dem Laden sichten (Marken, Logos, Gesichter)"
+    "status": "geprüft 08.12.2026"
   },
   {
     "datei": "verdunstungsbecken",
@@ -207,7 +193,7 @@
     "verwendung": [
       "Blog: Lithium-Recyclingquote (nur als Rohstoffabbau allgemein, nicht als Lithium bezeichnen)"
     ],
-    "status": "Kandidat: nach dem Laden sichten (Marken, Logos, Gesichter)"
+    "status": "geprüft 08.12.2026"
   },
   {
     "datei": "platine-nah",
@@ -222,6 +208,6 @@
       "Recycler (Daten)",
       "Social: Wissen"
     ],
-    "status": "Kandidat: nach dem Laden sichten (Marken, Logos, Gesichter)"
+    "status": "geprüft 08.12.2026"
   }
 ]
