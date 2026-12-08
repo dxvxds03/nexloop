@@ -98,7 +98,7 @@ Der Entwurf der Kommission vom August 2026 sieht vor [3][4]:
 - **Nachgewiesen wird** über eine dokumentenbasierte Rückverfolgung bis in die konkrete Batterie. Die Unterlagen sind mindestens zehn Jahre aufzubewahren und benannten Stellen zur Prüfung vorzulegen.
 - **Ein Faktor von 1,3** soll recyceltes Lithium, Nickel und Kobalt bis Ende 2036 höher gewichten, wenn alle Recyclingschritte in der EU stattgefunden haben. Diese Regel steht nicht in der Verordnung selbst, sondern nur im Entwurf [4].
 
-Der Rezyklatanteil ist außerdem ein Feld im [Batteriepass](/wissen/batteriepass-2027/) und für alle öffentlich einsehbar.
+Der Rezyklatanteil ist außerdem ein Feld im [Batteriepass](/blog/batteriepass-2027/) und für alle öffentlich einsehbar.
 
 ## Warum Rezyklat knapp wird
 
@@ -116,6 +116,6 @@ Der dritte Weg setzt voraus, dass der Recycler weiß, was in den angelieferten B
 
 ## Wo NEXLOOP ansetzt
 
-Das Siegel [Build for Recycling](/siegel/) verbindet beide Punkte: Hersteller stellen über das Siegel Recyclingdaten zu ihren Zellen bereit, die Recyclinganlage bekommt sie für genau die Chargen, die sie verarbeitet, und ab Stufe 2 koordiniert NEXLOOP den Rückweg der Altbatterien. Das Material aus den eigenen Batterien kann so gezielt zum Hersteller zurückfließen. Details zu den Stufen stehen im Artikel [Was bedeutet „Build for Recycling“?](/wissen/build-for-recycling-siegel/).
+Das Siegel [Build for Recycling](/siegel/) verbindet beide Punkte: Hersteller stellen über das Siegel Recyclingdaten zu ihren Zellen bereit, die Recyclinganlage bekommt sie für genau die Chargen, die sie verarbeitet, und ab Stufe 2 koordiniert NEXLOOP den Rückweg der Altbatterien. Das Material aus den eigenen Batterien kann so gezielt zum Hersteller zurückfließen. Details zu den Stufen stehen im Artikel [Was bedeutet „Build for Recycling“?](/blog/build-for-recycling-siegel/).
 
 *Stand: Dezember 2026. Die Berechnungsmethode war zu diesem Zeitpunkt noch nicht verabschiedet. Dieser Artikel ist keine Rechtsberatung.*

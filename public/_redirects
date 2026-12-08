@@ -1,0 +1,2 @@
+/wissen /blog/ 301
+/wissen/* /blog/:splat 301

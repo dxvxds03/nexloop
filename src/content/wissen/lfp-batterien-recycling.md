@@ -68,7 +68,7 @@ Lithium-Eisenphosphat-Batterien (LFP) sind günstig, langlebig und sicher. Desha
 
 Wirtschaftlich unattraktiv heißt nicht freiwillig. Die EU-Batterieverordnung verlangt für alle Lithium-Batterien eine Recyclingeffizienz von 65 % (bis Ende 2025) und 70 % (bis Ende 2030) und eine Lithium-Rückgewinnung von 50 % (bis Ende 2027) und 80 % (bis Ende 2031) [5]. Die Kommission hat diese Ziele 2026 bestätigt [5].
 
-Für LFP kommt ein zweiter Punkt hinzu: Bis Ende 2029 dürfen Eisen, Phosphor und Graphit bei der Berechnung der Recyclingeffizienz weggelassen werden. Ab 2030 müssen sie mitgezählt werden [5]. Bei einer Zellchemie, deren Kathode zum großen Teil aus Eisen und Phosphat besteht, macht das einen spürbaren Unterschied. Mehr zu den Quoten im Artikel [80 % Lithium-Rückgewinnung bis 2031](/wissen/lithium-recycling-quote/).
+Für LFP kommt ein zweiter Punkt hinzu: Bis Ende 2029 dürfen Eisen, Phosphor und Graphit bei der Berechnung der Recyclingeffizienz weggelassen werden. Ab 2030 müssen sie mitgezählt werden [5]. Bei einer Zellchemie, deren Kathode zum großen Teil aus Eisen und Phosphat besteht, macht das einen spürbaren Unterschied. Mehr zu den Quoten im Artikel [80 % Lithium-Rückgewinnung bis 2031](/blog/lithium-recycling-quote/).
 
 ## Was sich ändern muss
 
@@ -76,7 +76,7 @@ Aus den Quellen oben lassen sich drei Hebel ableiten:
 
 1. **Sortenreine Ströme.** Wenn LFP in gemischter Schwarzmasse die Effizienz senkt [4] und hohe Rückgewinnungsraten vor allem bei homogenen Strömen gelingen [3], muss LFP früh erkannt und getrennt werden. Dafür braucht der Recycler die Zellchemie jeder Charge, bevor sie zerkleinert wird.
 2. **Verfahren für Lithium aus LFP.** Mehrere Forschungsgruppen arbeiten an günstigeren Wegen [2]. Sie werden erst wirtschaftlich, wenn genug sortenreines Material ankommt.
-3. **Ein anderes Erlösmodell.** Wenn der Rohstoffwert die Kosten nicht trägt, muss jemand anderes bezahlen. Naheliegend sind die Hersteller, die ab 2031 [Rezyklatanteile](/wissen/rezyklatanteil-batterien-2031/) nachweisen müssen und Lithium aus Recycling brauchen.
+3. **Ein anderes Erlösmodell.** Wenn der Rohstoffwert die Kosten nicht trägt, muss jemand anderes bezahlen. Naheliegend sind die Hersteller, die ab 2031 [Rezyklatanteile](/blog/rezyklatanteil-batterien-2031/) nachweisen müssen und Lithium aus Recycling brauchen.
 
 ## Der Ansatz von NEXLOOP
 

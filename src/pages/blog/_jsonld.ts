@@ -4,7 +4,7 @@ import { SITE } from '../../lib/site';
 
 export function articleJsonLd(post: CollectionEntry<'wissen'>) {
   const d = post.data;
-  const url = `${SITE.url}/wissen/${post.id}/`;
+  const url = `${SITE.url}/blog/${post.id}/`;
   const org = { '@type': 'Organization', '@id': `${SITE.url}/#organization`, name: SITE.name, url: SITE.url, logo: `${SITE.url}/icon-512.png` };
   const graph: Record<string, unknown>[] = [
     {
@@ -20,7 +20,7 @@ export function articleJsonLd(post: CollectionEntry<'wissen'>) {
       author: { '@type': 'Person', name: d.author, worksFor: { '@id': `${SITE.url}/#organization` } },
       publisher: org,
       image: `${SITE.url}${d.image ?? '/og-image.png'}`,
-      isPartOf: { '@type': 'Blog', name: `${SITE.name} Wissen`, url: `${SITE.url}/wissen/` },
+      isPartOf: { '@type': 'Blog', name: `${SITE.name} Blog`, url: `${SITE.url}/blog/` },
       ...(d.keywords ? { keywords: [d.keywords.primary, ...d.keywords.secondary].join(', '), about: d.keywords.primary } : {}),
       ...(d.sources.length ? { citation: d.sources.map((s) => ({ '@type': 'CreativeWork', name: s.title, publisher: s.publisher, url: s.url })) } : {}),
     },
@@ -28,7 +28,7 @@ export function articleJsonLd(post: CollectionEntry<'wissen'>) {
       '@type': 'BreadcrumbList',
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'Start', item: `${SITE.url}/` },
-        { '@type': 'ListItem', position: 2, name: 'Wissen', item: `${SITE.url}/wissen/` },
+        { '@type': 'ListItem', position: 2, name: 'Blog', item: `${SITE.url}/blog/` },
         { '@type': 'ListItem', position: 3, name: d.title, item: url },
       ],
     },

@@ -15,7 +15,7 @@ Plan: https://claude.ai/artifact/QgESXQrZVc2miNgffiiwZv
 | `src/pages/hersteller/` | Paket 2 |
 | `src/pages/recycler/` | Paket 3 |
 | `src/pages/akku-check/` | Paket 4 |
-| `src/content/wissen/`, `src/pages/wissen/` | Paket 5 |
+| `src/content/wissen/`, `src/pages/blog/` (URL /blog/) | Paket 5 |
 | `src/pages/impressum/`, `datenschutz/`, `ueber-uns/`, `kontakt/` | Paket 6 |
 | `docs/utm.csv`, `docs/social/` | Paket 7 |
 

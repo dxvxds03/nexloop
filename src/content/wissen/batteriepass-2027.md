@@ -104,10 +104,10 @@ Die Inhaltsleitlinie hält selbst fest, dass Informationen zum Lebensende im Bat
 
 Für Batteriehersteller und OEMs ist der Pass ab Februar 2027 Pflicht. Wer ohnehin eine Datenstruktur für Anhang XIII aufbaut, hat die Grundlage, um darüber hinaus Daten bereitzustellen, die nur das Recycling braucht: zum Beispiel Angaben zu Bindern, Dotierungen oder dem Zellaufbau, ausgewertet nicht pro Modell, sondern für die Charge, die tatsächlich in einer Anlage ankommt.
 
-Genau hier setzt das Siegel [Build for Recycling](/siegel/) an. Es macht sichtbar, welche Batterien über den Pflichtpass hinaus recyclingfähig dokumentiert sind, und reicht diese Daten gezielt an die Anlage weiter, die eine Charge verarbeitet. Wie das in vier Stufen funktioniert, steht im Artikel [Was bedeutet „Build for Recycling“?](/wissen/build-for-recycling-siegel/).
+Genau hier setzt das Siegel [Build for Recycling](/siegel/) an. Es macht sichtbar, welche Batterien über den Pflichtpass hinaus recyclingfähig dokumentiert sind, und reicht diese Daten gezielt an die Anlage weiter, die eine Charge verarbeitet. Wie das in vier Stufen funktioniert, steht im Artikel [Was bedeutet „Build for Recycling“?](/blog/build-for-recycling-siegel/).
 
 ## Was das für Recycler heißt
 
-Recycler sollten zwei Dinge tun: den Zugriff als berechtigte Partei vorbereiten, sobald der Durchführungsrechtsakt steht, und klären, wie Passdaten mit der eigenen Eingangskontrolle verknüpft werden, bevor die Batterie zerlegt ist. Wie wichtig die Chemie-Information pro Charge für die Rückgewinnungsquoten ist, zeigt der Artikel zur [Lithium-Recyclingquote von 80 Prozent](/wissen/lithium-recycling-quote/). Wie NEXLOOP Recyclern Daten pro Charge bereitstellen will, steht auf der Seite [für Recycler](/recycler/).
+Recycler sollten zwei Dinge tun: den Zugriff als berechtigte Partei vorbereiten, sobald der Durchführungsrechtsakt steht, und klären, wie Passdaten mit der eigenen Eingangskontrolle verknüpft werden, bevor die Batterie zerlegt ist. Wie wichtig die Chemie-Information pro Charge für die Rückgewinnungsquoten ist, zeigt der Artikel zur [Lithium-Recyclingquote von 80 Prozent](/blog/lithium-recycling-quote/). Wie NEXLOOP Recyclern Daten pro Charge bereitstellen will, steht auf der Seite [für Recycler](/recycler/).
 
 *Stand: Dezember 2026. Dieser Artikel ist keine Rechtsberatung.*

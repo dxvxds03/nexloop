@@ -94,13 +94,13 @@ Der Bericht der Kommission vom September 2026 zeichnet ein klares Bild [1]:
 
 Wie Recyclingeffizienz und Rückgewinnung berechnet werden, regelt die Delegierte Verordnung (EU) 2025/606. Bis Ende 2029 dürfen Recycler Eisen, Phosphor und Graphit wahlweise aus der Berechnung herauslassen. Ab dem 1. Januar 2030 müssen Graphit, Eisen und Phosphor mitgezählt werden [1].
 
-Das trifft vor allem Lithium-Eisenphosphat-Zellen (LFP): Eisen und Phosphor sind dort Hauptbestandteile der Kathode. Warum LFP für Recycler ohnehin eine Herausforderung ist, steht im Artikel [LFP-Batterien recyceln](/wissen/lfp-batterien-recycling/).
+Das trifft vor allem Lithium-Eisenphosphat-Zellen (LFP): Eisen und Phosphor sind dort Hauptbestandteile der Kathode. Warum LFP für Recycler ohnehin eine Herausforderung ist, steht im Artikel [LFP-Batterien recyceln](/blog/lfp-batterien-recycling/).
 
 ## Warum die Quote eine Datenfrage ist
 
 Wie viel Lithium eine Anlage zurückgewinnt, hängt stark davon ab, was hineingeht. Eine Studie der RWTH Aachen zur hydrometallurgischen Aufbereitung gemischter Schwarzmasse kommt zu dem Schluss, dass das untersuchte Verfahren für LFP nicht geeignet ist. LFP-Anteile im Input senken dort die Prozesseffizienz, und das beste wirtschaftliche Ergebnis ergab sich, wenn LFP vorher aussortiert wurde [3]. Eine 2026 in Nature Energy veröffentlichte Analyse betont ebenfalls, dass hohe Rückgewinnungsraten vor allem bei homogenen Stoffströmen erreichbar sind [4].
 
-Für die Praxis heißt das: Wer die Zellchemie einer Charge kennt, bevor sie zerkleinert wird, kann sortieren, Prozessparameter einstellen und Quoten sicherer erreichen. Genau diese Information fehlt heute oft. Der [Batteriepass](/wissen/batteriepass-2027/) schafft ab 2027 zwar Pflichtangaben zur Zusammensetzung, aber Informationen zum Lebensende sind dort nicht verlangt [5], und mit der Demontage geht die Verknüpfung zwischen Batterie und Datensatz verloren.
+Für die Praxis heißt das: Wer die Zellchemie einer Charge kennt, bevor sie zerkleinert wird, kann sortieren, Prozessparameter einstellen und Quoten sicherer erreichen. Genau diese Information fehlt heute oft. Der [Batteriepass](/blog/batteriepass-2027/) schafft ab 2027 zwar Pflichtangaben zur Zusammensetzung, aber Informationen zum Lebensende sind dort nicht verlangt [5], und mit der Demontage geht die Verknüpfung zwischen Batterie und Datensatz verloren.
 
 ## Was Recycler jetzt tun können
 

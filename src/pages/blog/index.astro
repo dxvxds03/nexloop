@@ -11,18 +11,18 @@ const groups = order.map((s) => ({ segment: s, posts: posts.filter((p) => p.data
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Blog',
-  name: `${SITE.name} Wissen`,
-  url: `${SITE.url}/wissen/`,
+  name: `${SITE.name} Blog`,
+  url: `${SITE.url}/blog/`,
   inLanguage: 'de-DE',
   publisher: { '@type': 'Organization', '@id': `${SITE.url}/#organization`, name: SITE.name, url: SITE.url },
-  blogPost: posts.map((p) => ({ '@type': 'BlogPosting', headline: p.data.title, url: `${SITE.url}/wissen/${p.id}/`, datePublished: p.data.date.toISOString().slice(0, 10) })),
+  blogPost: posts.map((p) => ({ '@type': 'BlogPosting', headline: p.data.title, url: `${SITE.url}/blog/${p.id}/`, datePublished: p.data.date.toISOString().slice(0, 10) })),
 };
 ---
-<Site title="Wissen: Batteriepass, Rezyklat, Recycling" description="Batteriepass, Rezyklatanteil, Lithium-Recyclingquote, LFP und E-Bike-Akkus: Wissen zur Kreislaufwirtschaft von Batterien, mit Quellen belegt." jsonLd={jsonLd}>
+<Site title="Blog: Batteriepass, Rezyklat, Recycling" description="Batteriepass, Rezyklatanteil, Lithium-Recyclingquote, LFP und E-Bike-Akkus: Wissen zur Kreislaufwirtschaft von Batterien, mit Quellen belegt." jsonLd={jsonLd}>
   <section class="section">
     <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow">Wissen</p>
+        <p class="eyebrow">Blog</p>
         <h1>Batterien im <span class="mark">Kreislauf.</span></h1>
         <p class="lede">Was die EU-Batterieverordnung verlangt, warum manche Batterien schwer zu recyceln sind und was das für Hersteller, Recycler und alle mit Akku heißt. Jede Zahl mit Quelle.</p>
       </div>
@@ -31,7 +31,7 @@ const jsonLd = {
           <h2 class="eyebrow">{SEGMENT_LABEL[g.segment]}</h2>
           <div class="grid g3">
             {g.posts.map((p) => (
-              <a class="card card-link" href={`/wissen/${p.id}/`} data-cta={`wissen-liste-${p.id}`} data-cta-pos="liste">
+              <a class="card card-link" href={`/blog/${p.id}/`} data-cta={`wissen-liste-${p.id}`} data-cta-pos="liste">
                 {p.data.image && <img class="thumb" src={p.data.image} alt="" width="800" height="450" loading="lazy" decoding="async">}
                 <h3>{p.data.title}</h3>
                 <p>{p.data.teaser ?? p.data.description}</p>

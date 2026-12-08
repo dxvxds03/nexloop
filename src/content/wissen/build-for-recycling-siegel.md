@@ -50,7 +50,7 @@ Ob eine Batterie gut recycelt werden kann, entscheidet sich lange bevor sie in e
 
 ## Warum es ein eigenes Siegel braucht
 
-Die EU-Batterieverordnung regelt viel: Ab 2027 bekommt jede E-Auto-, LV- und große Industriebatterie einen [digitalen Batteriepass](/wissen/batteriepass-2027/), ab 2031 gelten [Mindestanteile an Rezyklat](/wissen/rezyklatanteil-batterien-2031/) [2]. Drei Dinge regelt sie nicht:
+Die EU-Batterieverordnung regelt viel: Ab 2027 bekommt jede E-Auto-, LV- und große Industriebatterie einen [digitalen Batteriepass](/blog/batteriepass-2027/), ab 2031 gelten [Mindestanteile an Rezyklat](/blog/rezyklatanteil-batterien-2031/) [2]. Drei Dinge regelt sie nicht:
 
 - **Recyclingdaten pro Charge.** Der Batteriepass enthält Pflichtangaben zur Zusammensetzung, aber Informationen zum Lebensende sind darin nicht verlangt [1]. Bei der Recyclinganlage kommt nicht das Modell an, sondern eine gemischte Charge.
 - **Der Rückweg des Materials.** Woher das Rezyklat für die Quoten kommt, bleibt dem Markt überlassen.
@@ -81,9 +81,9 @@ Recyclingdaten wie Binder oder Dotierungen sind für Hersteller sensibel. Deshal
 
 **Für Batteriehersteller und OEMs:** Ihre Batterien werden dort verarbeitet, wo die Daten zu ihrer Chemie ankommen. Ab Level 2 kann das zurückgewonnene Material gezielt zu Ihnen zurückfließen, eine Grundlage für den Rezyklatnachweis ab 2031. Mehr auf der Seite [für Hersteller](/hersteller/).
 
-**Für Recycler:** Planbarer Input, weil Zellchemie und Aufbau vor der Verarbeitung bekannt sind. Das hilft, die [Rückgewinnungsquoten für Lithium](/wissen/lithium-recycling-quote/) zu erreichen und schwierige Ströme wie [LFP](/wissen/lfp-batterien-recycling/) gezielt zu behandeln. Mehr auf der Seite [für Recycler](/recycler/).
+**Für Recycler:** Planbarer Input, weil Zellchemie und Aufbau vor der Verarbeitung bekannt sind. Das hilft, die [Rückgewinnungsquoten für Lithium](/blog/lithium-recycling-quote/) zu erreichen und schwierige Ströme wie [LFP](/blog/lfp-batterien-recycling/) gezielt zu behandeln. Mehr auf der Seite [für Recycler](/recycler/).
 
-**Für Käuferinnen und Käufer von E-Bikes, E-Autos und Speichern:** Ein sichtbares Zeichen, dass sich der Hersteller um das Lebensende seiner Batterie kümmert. Wie man einen alten Akku heute richtig abgibt, steht im Artikel [E-Bike-Akku entsorgen](/wissen/e-bike-akku-entsorgen/).
+**Für Käuferinnen und Käufer von E-Bikes, E-Autos und Speichern:** Ein sichtbares Zeichen, dass sich der Hersteller um das Lebensende seiner Batterie kümmert. Wie man einen alten Akku heute richtig abgibt, steht im Artikel [E-Bike-Akku entsorgen](/blog/e-bike-akku-entsorgen/).
 
 ## Was das Siegel nicht ist
 

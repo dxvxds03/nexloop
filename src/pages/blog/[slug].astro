@@ -23,12 +23,12 @@ const iso = (date: Date) => date.toISOString().slice(0, 10);
   <Fragment slot="head">
     <meta property="article:published_time" content={iso(d.date)}>
     <meta property="article:modified_time" content={iso(d.updated ?? d.date)}>
-    <meta property="article:section" content="Wissen">
+    <meta property="article:section" content="Blog">
   </Fragment>
 
   <article class="section" data-article={post.id}>
     <div class="wrap">
-      <nav class="crumbs small" aria-label="Brotkrumen"><a href="/wissen/">Wissen</a> <span aria-hidden="true">/</span> {SEGMENT_LABEL[d.segment]}</nav>
+      <nav class="crumbs small" aria-label="Brotkrumen"><a href="/blog/">Blog</a> <span aria-hidden="true">/</span> {SEGMENT_LABEL[d.segment]}</nav>
       <header class="head">
         <p class="eyebrow">
           {SEGMENT_LABEL[d.segment]} · <time datetime={iso(d.date)}>{fmt(d.date)}</time>
@@ -92,7 +92,7 @@ const iso = (date: Date) => date.toISOString().slice(0, 10);
         <div class="section-head"><p class="eyebrow">Weiterlesen</p></div>
         <div class="grid g3">
           {related.map((p) => (
-            <a class="card card-link" href={`/wissen/${p!.id}/`} data-cta={`wissen-weiterlesen-${p!.id}`} data-cta-pos="weiterlesen">
+            <a class="card card-link" href={`/blog/${p!.id}/`} data-cta={`wissen-weiterlesen-${p!.id}`} data-cta-pos="weiterlesen">
               {p!.data.image && <img class="thumb" src={p!.data.image} alt="" width="800" height="450" loading="lazy" decoding="async">}
               <span class="eyebrow">{SEGMENT_LABEL[p!.data.segment]}</span>
               <h3>{p!.data.title}</h3>

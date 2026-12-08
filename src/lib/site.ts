@@ -15,7 +15,7 @@ export const NAV = [
   { href: '/hersteller/', label: 'Für Hersteller' },
   { href: '/recycler/', label: 'Für Recycler' },
   { href: '/siegel/', label: 'Das Siegel' },
-  { href: '/wissen/', label: 'Wissen' },
+  { href: '/blog/', label: 'Blog' },
   { href: '/ueber-uns/', label: 'Über uns' },
 ];
 
@@ -28,7 +28,7 @@ export const SITEMAP_PAGES = [
   '/recycler/',
   '/recycler/preise/',
   '/akku-check/',
-  '/wissen/',
+  '/blog/',
   '/ueber-uns/',
   '/kontakt/',
   '/impressum/',

@@ -93,13 +93,13 @@ Wie gut das gelingt, hängt auch davon ab, wie ein Akku gebaut ist: wie leicht e
 
 Die EU-Batterieverordnung bringt für E-Bike-Akkus mehrere neue Regeln:
 
-- **Digitaler Batteriepass:** Ab dem 18. Februar 2027 braucht jeder neu verkaufte E-Bike-Akku einen digitalen Batteriepass, erreichbar über einen QR-Code [5]. Mehr dazu im Artikel [Batteriepass ab 2027](/wissen/batteriepass-2027/).
+- **Digitaler Batteriepass:** Ab dem 18. Februar 2027 braucht jeder neu verkaufte E-Bike-Akku einen digitalen Batteriepass, erreichbar über einen QR-Code [5]. Mehr dazu im Artikel [Batteriepass ab 2027](/blog/batteriepass-2027/).
 - **Austauschbar und lange lieferbar:** E-Bike-Akkus müssen so gebaut sein, dass eine Fachkraft sie leicht austauschen kann, und Ersatzakkus müssen mindestens fünf Jahre nach dem letzten verkauften Modell erhältlich sein [5].
 - **Mehr Sammlung:** Bis Ende 2028 sollen 51 %, bis Ende 2031 61 % der Akkus von E-Bikes und E-Scootern getrennt gesammelt werden [5].
 - **Recyceltes Material im neuen Akku:** Ab 2036 müssen auch E-Bike-Akkus Mindestanteile an recyceltem Kobalt, Lithium und Nickel enthalten [6].
 
 ## Woran erkennst du einen recyclingfreundlichen Akku?
 
-Heute ehrlich gesagt kaum. Ob ein Akku gut zerlegbar ist und seine Daten beim Recycler ankommen, steht auf keinem Preisschild. Genau dafür gibt es das Siegel [Build for Recycling](/siegel/): Es zeigt, ob eine Batterie fürs Recycling dokumentiert oder sogar dafür gebaut ist, und ob der Hersteller den Rückweg organisiert. Was die vier Stufen bedeuten, erklärt der Artikel [Was bedeutet „Build for Recycling“?](/wissen/build-for-recycling-siegel/).
+Heute ehrlich gesagt kaum. Ob ein Akku gut zerlegbar ist und seine Daten beim Recycler ankommen, steht auf keinem Preisschild. Genau dafür gibt es das Siegel [Build for Recycling](/siegel/): Es zeigt, ob eine Batterie fürs Recycling dokumentiert oder sogar dafür gebaut ist, und ob der Hersteller den Rückweg organisiert. Was die vier Stufen bedeuten, erklärt der Artikel [Was bedeutet „Build for Recycling“?](/blog/build-for-recycling-siegel/).
 
 *Stand: Dezember 2026. Regeln für Deutschland.*
