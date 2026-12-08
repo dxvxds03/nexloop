@@ -1,115 +1,162 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { StoreProvider, useStore, type Action, type State } from '../store';
 import { AppShell } from '../app/App';
 import { Icon, LoopMark, Wordmark } from '../ui/brand';
-import { Conveyor } from './Conveyor';
 import { HoldToSkip } from './HoldToSkip';
 
 /*
- * Geführte Präsentation als „klickbares Video“:
- * Die App läuft im Vollbild, eine Kamera fährt auf den jeweils wichtigen Bereich,
- * Untertitel erscheinen direkt daneben. Szenen ohne Aufgabe laufen von selbst weiter
- * (Zeitleiste unten), Szenen mit Aufgabe halten an, bis der Betrachter sie in der App löst.
+ * Geführte Präsentation als „klickbares Video“.
+ * Oben läuft das Bild (Markenfoto oder die App mit Kamerafahrt), unten steht der Untertitel
+ * mit genau einer Handlung: entweder „Weiter“ (läuft von selbst) oder eine Aufgabe in der App.
+ * Untertitel und Bild überdecken sich nie.
  */
 
 const W = 1440; // Breite, in der die App gerendert wird
 
-type Chapter = { n: string; title: string; sub: string };
-const CHAPTERS: Record<string, Chapter> = {
-  an: { n: '01', title: 'Anlieferung', sub: 'Die Charge kommt aufs Band' },
-  aus: { n: '02', title: 'Auswertung', sub: 'Was steckt in der Charge?' },
-  sort: { n: '03', title: 'Aussortieren', sub: 'Die richtige Batterie finden' },
-  anl: { n: '04', title: 'Anlage', sub: 'Rezept senden, Ergebnis sehen' },
+type ChKey = 'an' | 'aus' | 'sort' | 'anl';
+const CHAPTERS: Record<ChKey, { n: string; title: string }> = {
+  an: { n: '01', title: 'Anlieferung' },
+  aus: { n: '02', title: 'Auswertung' },
+  sort: { n: '03', title: 'Aussortieren' },
+  anl: { n: '04', title: 'Anlage' },
 };
 
+interface Photo { src: string; alt: string; pos?: string }
+
 interface Scene {
-  ch: keyof typeof CHAPTERS;
+  ch: ChKey;
   title: string;
   text: string;
+  photo?: Photo;
   task?: string;
   dur?: number; // ms, nur ohne Aufgabe
-  conveyor?: boolean;
   focus?: string; // Kamera-Ziel (data-tour)
-  spot?: string; // Ring (Standard: focus)
-  pulse?: string; // pulsierendes Klickziel
+  pulse?: string; // Klickziel
   maxZoom?: number;
   enter?: (d: (a: Action) => void) => void;
   leave?: (d: (a: Action) => void) => void;
   done?: (s: State) => boolean;
+  auto?: (d: (a: Action) => void) => void; // Aufgabe für den Zuschauer erledigen
 }
 
 const SCENES: Scene[] = [
   {
-    ch: 'an', conveyor: true, dur: 10500,
-    title: '48 Batterien, ein Band.',
-    text: 'Die Scanstation liest den Code auf dem Siegel BUILT FOR RECYCLING. Batterien ohne Code erkennt die KI-Kamera.',
+    ch: 'an', dur: 6500,
+    photo: { src: '/fotos/foerderband-arbeiter.webp', alt: 'Ein Arbeiter gibt Material auf ein Förderband in einer Sortieranlage.', pos: '50% 12%' },
+    title: 'Eine Charge kommt an.',
+    text: '48 Altbatterien von der Sammelstelle Ruhr-West laufen übers Band. Die Scanstation liest jedes Siegel BUILT FOR RECYCLING.',
+    enter: (d) => d({ type: 'reset', state: { view: 'leitstand' } }),
   },
   {
-    ch: 'aus', focus: 'todo', pulse: 'open-charge', maxZoom: 1.5,
-    title: 'Sekunden später im Leitstand.',
-    text: 'Die Charge ist durchgelaufen, eine Entscheidung steht an.',
-    task: 'Öffnen Sie die Charge.',
+    ch: 'an', focus: 'todo', pulse: 'open-charge', maxZoom: 1.35,
+    title: 'Der Leitstand sagt, was zu tun ist.',
+    text: 'Die Charge ist durchgelaufen und ausgewertet.',
+    task: 'Klicken Sie auf „Charge öffnen“.',
     enter: (d) => d({ type: 'reset', state: { view: 'leitstand' } }),
     done: (s) => s.view === 'charge',
+    auto: (d) => d({ type: 'go', view: 'charge' }),
   },
   {
-    ch: 'aus', focus: 'composition', dur: 7500, maxZoom: 1.6,
-    title: 'Was steckt drin?',
-    text: 'NEXLOOP gleicht jede Batterie mit den Daten ihres Herstellers ab. 41 von 48 passen zu dieser Route.',
-    enter: (d) => d({ type: 'go', view: 'charge' }),
+    ch: 'aus', dur: 5500,
+    photo: { src: '/fotos/ingenieurin-laptop.webp', alt: 'Eine Ingenieurin arbeitet an einem Laptop in einer Werkhalle.', pos: '30% 50%' },
+    title: 'Daten vom Hersteller.',
+    text: 'Zu jeder Batterie mit Siegel liefert der Hersteller Chemie, Binder und Demontage-Hinweise mit.',
+    enter: (d) => { d({ type: 'go', view: 'charge' }); },
   },
   {
-    ch: 'aus', focus: 'findings', pulse: 'finding-swollen', maxZoom: 1.45,
+    ch: 'aus', focus: 'composition', dur: 7000, maxZoom: 1.45,
+    title: '41 von 48 passen zur Route.',
+    text: 'NEXLOOP gleicht jede Batterie mit den Herstellerdaten ab.',
+    enter: (d) => { d({ type: 'go', view: 'charge' }); },
+  },
+  {
+    ch: 'aus', focus: 'findings', pulse: 'finding-swollen', maxZoom: 1.35,
     title: 'Fünf dürfen nicht mit.',
-    text: 'Zwei NMC-Module, ein Natrium-Speicher, eine ohne Code, eine mit geblähter Zelle. Am Band sehen sie fast gleich aus.',
-    task: 'Öffnen Sie die Batterie mit der geblähten Zelle.',
+    text: 'Am Band sehen sie fast gleich aus. Eine davon hat eine geblähte Zelle.',
+    task: 'Klicken Sie auf „Zelle gebläht“.',
     enter: (d) => { d({ type: 'go', view: 'charge' }); d({ type: 'drawer', id: null }); },
     done: (s) => s.drawer === 'NXL-LFP-2027-04812',
+    auto: (d) => d({ type: 'drawer', id: 'NXL-LFP-2027-04812' }),
   },
   {
-    ch: 'aus', focus: 'drawer', dur: 8000, maxZoom: 1.35,
-    title: 'Alles über diese Batterie.',
-    text: 'Chemie, Binder, Restladung, Demontage: direkt vom Hersteller, über das Siegel. Diese hier darf nicht in den Schredder.',
+    ch: 'aus', focus: 'drawer', dur: 7000, maxZoom: 1.25,
+    title: 'Alles über diese eine Batterie.',
+    text: 'Chemie, Restladung, Demontage. Diese hier darf nicht in den Schredder.',
     enter: (d) => { d({ type: 'go', view: 'charge' }); d({ type: 'drawer', id: 'NXL-LFP-2027-04812' }); },
     leave: (d) => d({ type: 'drawer', id: null }),
   },
   {
-    ch: 'sort', focus: 'sort', pulse: 'sort-btn', maxZoom: 1.7,
-    title: 'Ein Auftrag fürs Handgerät.',
-    text: 'Gitterbox und Platz stehen schon drin. Er landet direkt auf den Zebra-Scannern in der Halle.',
-    task: 'Senden Sie den Auftrag an das Handgerät.',
-    enter: (d) => { d({ type: 'go', view: 'charge' }); d({ type: 'drawer', id: null }); d({ type: 'scanner', open: false }); },
-    done: (s) => s.scanner,
+    ch: 'sort', dur: 5500,
+    photo: { src: '/fotos/lager-scan.webp', alt: 'Ein Lagerarbeiter scannt Fässer mit einem Handscanner.', pos: '60% 40%' },
+    title: 'Finden mit dem Handgerät.',
+    text: 'In der Halle scannen Mitarbeiter mit Zebra-Geräten oder Firmenhandys.',
+    enter: (d) => { d({ type: 'go', view: 'charge' }); d({ type: 'scanner', open: false }); },
   },
   {
-    ch: 'sort', focus: 'device', pulse: 'device-target', maxZoom: 1.25,
-    title: 'Scannen. Grün oder rot.',
-    text: 'Grün heißt aussortieren, rot heißt liegen lassen. Probieren Sie ruhig erst eine falsche.',
-    task: 'Scannen Sie Gitterbox GB-14, Platz 3, und bestätigen Sie.',
+    ch: 'sort', focus: 'sort', pulse: 'sort-btn', maxZoom: 1.5,
+    title: 'Der Auftrag geht raus.',
+    text: 'Gitterbox und Platz jeder Batterie stehen schon drin.',
+    task: 'Klicken Sie auf „Auftrag an Handgerät senden“.',
+    enter: (d) => { d({ type: 'go', view: 'charge' }); d({ type: 'drawer', id: null }); d({ type: 'scanner', open: false }); },
+    done: (s) => s.scanner,
+    auto: (d) => d({ type: 'scanner', open: true }),
+  },
+  {
+    ch: 'sort', focus: 'device', pulse: 'device-target', maxZoom: 1.2,
+    title: 'Grün heißt: rausnehmen.',
+    text: 'Rot heißt liegen lassen. Probieren Sie ruhig erst einen anderen Platz.',
+    task: 'Tippen Sie auf Platz 3 in Gitterbox GB-14 und bestätigen Sie.',
     enter: (d) => { d({ type: 'go', view: 'charge' }); d({ type: 'scanner', open: true }); },
     done: (s) => s.sorted.includes('NXL-LFP-2027-04812'),
+    auto: (d) => d({ type: 'sorted', id: 'NXL-LFP-2027-04812' }),
     leave: (d) => { d({ type: 'sortAll' }); d({ type: 'scanner', open: false }); d({ type: 'toast', text: 'Die anderen 4 Batterien sind aussortiert' }); },
   },
   {
-    ch: 'anl', focus: 'recipe', pulse: 'send-btn', maxZoom: 1.45,
-    title: 'Das Rezept für die Anlage.',
-    text: 'Entladung, Schredder, Separator: berechnet aus den Herstellerdaten. Die Anlage bekommt nur diese Werte, verschlüsselt.',
-    task: 'Senden Sie das Rezept an die Anlage.',
+    ch: 'anl', dur: 5500,
+    photo: { src: '/fotos/schrott-greifer.webp', alt: 'Ein Kranggreifer hebt zerkleinerten Metallschrott in einer Recyclinghalle.', pos: '50% 45%' },
+    title: 'Die Anlage weiß Bescheid.',
+    text: 'Schredder, Entladung und Separator bekommen ihre Einstellungen für genau diese Charge.',
     enter: (d) => { d({ type: 'go', view: 'charge' }); d({ type: 'sortAll' }); d({ type: 'scanner', open: false }); },
-    done: (s) => s.recipeState === 'gesendet',
   },
   {
-    ch: 'anl', focus: 'result', dur: 8500, maxZoom: 1.5,
+    ch: 'anl', focus: 'recipe', pulse: 'send-btn', maxZoom: 1.35,
+    title: 'Das Rezept für die Anlage.',
+    text: 'Berechnet aus den Herstellerdaten und verschlüsselt übertragen.',
+    task: 'Klicken Sie auf „An Anlage senden“.',
+    enter: (d) => { d({ type: 'go', view: 'charge' }); d({ type: 'sortAll' }); d({ type: 'scanner', open: false }); },
+    done: (s) => s.recipeState === 'gesendet',
+    auto: (d) => d({ type: 'recipe', state: 'gesendet' }),
+  },
+  {
+    ch: 'anl', pulse: 'nav-anlage', maxZoom: 1,
+    title: 'Die Anlage arbeitet schon.',
+    text: 'Das Rezept ist angekommen. Schauen Sie selbst nach.',
+    task: 'Klicken Sie links im Menü auf „Anlage“.',
+    enter: (d) => { d({ type: 'go', view: 'charge' }); d({ type: 'sortAll' }); d({ type: 'recipe', state: 'gesendet' }); d({ type: 'phase', phase: 'verarbeitung' }); },
+    done: (s) => s.view === 'anlage',
+    auto: (d) => d({ type: 'go', view: 'anlage' }),
+  },
+  {
+    ch: 'anl', focus: 'flow', dur: 7000, maxZoom: 1.25,
+    title: 'Jedes Modul bekommt nur seine Werte.',
+    text: 'Scanstation, KI-Kamera, Entladung, Schredder, Separator. Egal von welchem Hersteller.',
+    enter: (d) => { d({ type: 'sortAll' }); d({ type: 'recipe', state: 'gesendet' }); d({ type: 'phase', phase: 'verarbeitung' }); d({ type: 'go', view: 'anlage' }); },
+  },
+  {
+    ch: 'anl', focus: 'result', dur: 8000, maxZoom: 1.4,
     title: 'Charge abgeschlossen.',
     text: 'Keine Fehlwürfe. Was dem Hersteller zusteht, meldet NEXLOOP automatisch zurück.',
     enter: (d) => { d({ type: 'go', view: 'charge' }); d({ type: 'sortAll' }); d({ type: 'recipe', state: 'gesendet' }); d({ type: 'phase', phase: 'abgeschlossen' }); },
   },
 ];
 
+const PHOTOS = Array.from(new Set(SCENES.flatMap((s) => (s.photo ? [s.photo.src] : []))));
+
 export function Tour() {
   const [phase, setPhase] = useState<'intro' | 'film' | 'end'>('intro');
   const [startAt, setStartAt] = useState(0);
   const toApp = useCallback(() => { location.href = '/app'; }, []);
+  useEffect(() => { PHOTOS.forEach((src) => { const i = new Image(); i.src = src; }); }, []);
   return (
     <div className="tour">
       {phase === 'intro' && <Intro onStart={() => { setStartAt(0); setPhase('film'); }} onSkip={toApp} />}
@@ -125,7 +172,7 @@ export function Tour() {
 
 function Intro({ onStart, onSkip }: { onStart: () => void; onSkip: () => void }) {
   const [ready, setReady] = useState(false);
-  useEffect(() => { const t = setTimeout(() => setReady(true), 2300); return () => clearTimeout(t); }, []);
+  useEffect(() => { const t = setTimeout(() => setReady(true), 2100); return () => clearTimeout(t); }, []);
   useEffect(() => {
     const k = (e: KeyboardEvent) => { if (e.key === 'Enter' || e.key === 'ArrowRight') onStart(); };
     addEventListener('keydown', k);
@@ -133,11 +180,11 @@ function Intro({ onStart, onSkip }: { onStart: () => void; onSkip: () => void })
   }, [onStart]);
   return (
     <div className="intro">
-      <div className="intro-glow" aria-hidden="true" />
+      <img className="intro-photo" src="/fotos/industriebatterien-pruefung.webp" alt="" aria-hidden="true" />
       <div className="intro-in">
         <Wordmark animate className="intro-wm" />
         <div className={`intro-copy ${ready ? 'is-in' : ''}`}>
-          <p className="intro-lead">Schauen Sie sich mit uns die NEXLOOP-App für Recycler an.</p>
+          <p className="intro-lead">Schauen Sie sich mit uns gemeinsam die NEXLOOP-App für Recycler an.</p>
           <p className="intro-sub">Eine Charge, vom Band bis zur Anlage. Sie klicken selbst mit. Etwa drei Minuten.</p>
           <button className="btn btn-lime btn-lg" onClick={onStart} autoFocus>{Icon.play({ size: 16 })} Abspielen</button>
         </div>
@@ -151,14 +198,28 @@ function Intro({ onStart, onSkip }: { onStart: () => void; onSkip: () => void })
 }
 
 interface Cam { x: number; y: number; z: number }
+const narrowW = 820;
+
+function useStage() {
+  const ref = useRef<HTMLDivElement>(null);
+  const [sz, setSz] = useState({ w: innerWidth, h: innerHeight * 0.7 });
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const ro = new ResizeObserver(() => setSz({ w: el.clientWidth, h: el.clientHeight }));
+    ro.observe(el);
+    setSz({ w: el.clientWidth, h: el.clientHeight });
+    return () => ro.disconnect();
+  }, []);
+  return [ref, sz] as const;
+}
 
 function Film({ start, onEnd, onSkip }: { start: number; onEnd: () => void; onSkip: () => void }) {
   const { s, d } = useStore();
   const [i, setI] = useState(start);
-  const [vp, setVp] = useState({ w: innerWidth, h: innerHeight });
-  const [cam, setCam] = useState<Cam>({ x: 0, y: 0, z: innerWidth / W });
+  const [stageRef, st] = useStage();
+  const [cam, setCam] = useState<Cam>({ x: 0, y: 0, z: st.w / W });
   const [settled, setSettled] = useState(false);
-  const [card, setCard] = useState<Chapter | null>(null);
   const [paused, setPaused] = useState(false);
   const [elapsed, setElapsed] = useState(0);
   const [solvedSeen, setSolvedSeen] = useState(false);
@@ -167,93 +228,65 @@ function Film({ start, onEnd, onSkip }: { start: number; onEnd: () => void; onSk
   camRef.current = cam;
   const appRef = useRef<HTMLDivElement>(null);
   const scene = SCENES[i];
-  const base = vp.w / W;
-  const H = vp.h / base; // App-Höhe in App-Pixeln, damit sie den Schirm genau füllt
+  const base = st.w / W;
+  const H = st.h / base; // App-Höhe in App-Pixeln, damit sie die Bühne genau füllt
+  const narrow = innerWidth < narrowW;
   elapsedRef.current = elapsed;
   const solved = settled && !!scene.done && scene.done(s);
 
-  useEffect(() => {
-    const r = () => setVp({ w: innerWidth, h: innerHeight });
-    addEventListener('resize', r);
-    return () => removeEventListener('resize', r);
-  }, []);
-
-  // Szene betreten: Kapitelkarte, Zustand setzen, Kamera fahren
+  // Szene betreten: Zustand setzen, Kamera fahren
   useEffect(() => {
     setSettled(false);
     setElapsed(0);
     elapsedRef.current = 0;
     setSolvedSeen(false);
-    const prev = SCENES[i - 1];
-    const newChapter = !prev || prev.ch !== scene.ch;
     scene.enter?.(d);
-    if (newChapter) setCard(CHAPTERS[scene.ch]);
-    else setCard(null);
-    const t2 = window.setTimeout(() => aim(), newChapter ? 1500 : 250);
-    return () => clearTimeout(t2);
+    const t = window.setTimeout(() => aim(), scene.photo ? 50 : 300);
+    return () => clearTimeout(t);
   }, [i]);
 
-  // Kapitelkarte nach ihrer Animation ausblenden
-  useEffect(() => {
-    if (!card) return;
-    const t = setTimeout(() => setCard(null), 1900);
-    return () => clearTimeout(t);
-  }, [card]);
+  useEffect(() => { if (settled) aim(); }, [st.w, st.h]);
 
-  useEffect(() => { if (settled) aim(); }, [vp.w, vp.h]);
-
-  // Kamera auf das Ziel richten
   const aim = () => {
-    if (scene.conveyor) { setCam({ x: 0, y: 0, z: base }); setSettled(true); return; }
+    if (scene.photo) { setCam({ x: 0, y: 0, z: base }); setTimeout(() => setSettled(true), 700); return; }
     const root = appRef.current;
-    const sel = vp.w < 820 && scene.pulse ? scene.pulse : scene.focus; // Handy: auf das Klickziel zielen
+    const sel = narrow && scene.pulse ? scene.pulse : scene.focus; // Handy: auf das Klickziel zielen
     const el = sel ? root?.querySelector<HTMLElement>(`[data-tour="${sel}"]`) : null;
     if (!root || !el) { setCam({ x: 0, y: 0, z: base }); setTimeout(() => setSettled(true), 900); return; }
     reveal(el, camRef.current.z);
     requestAnimationFrame(() => {
       const c = camRef.current;
+      const sr = stageRef.current!.getBoundingClientRect();
       const b = el.getBoundingClientRect();
-      const a = { x: (b.left - c.x) / c.z, y: (b.top - c.y) / c.z, w: b.width / c.z, h: b.height / c.z };
-      const narrow = vp.w < 820;
-      const availW = narrow ? vp.w * 0.94 : vp.w * 0.54;
-      const availH = narrow ? vp.h * 0.5 : vp.h * 0.72;
-      let z = Math.min(availW / a.w, availH / a.h, base * (narrow ? 3.2 : scene.maxZoom ?? 1.5));
+      const a = { x: (b.left - sr.left - c.x) / c.z, y: (b.top - sr.top - c.y) / c.z, w: b.width / c.z, h: b.height / c.z };
+      let z = Math.min((st.w * 0.86) / a.w, (st.h * 0.82) / a.h, base * (narrow ? 2.6 : scene.maxZoom ?? 1.35));
       z = Math.max(z, base);
-      const centerX = a.x + a.w / 2;
-      const right = centerX > W / 2; // Ziel rechts → Text links
-      const sx = narrow ? vp.w / 2 : right ? vp.w * 0.64 : vp.w * 0.36;
-      const sy = narrow ? vp.h * 0.33 : vp.h * 0.47;
-      let x = sx - z * centerX;
-      let y = sy - z * (a.y + a.h / 2);
-      x = Math.min(0, Math.max(vp.w - z * W, x));
-      y = Math.min(0, Math.max(vp.h - z * H, y));
+      let x = st.w / 2 - z * (a.x + a.w / 2);
+      let y = st.h / 2 - z * (a.y + a.h / 2);
+      x = Math.min(0, Math.max(st.w - z * W, x));
+      y = Math.min(0, Math.max(st.h - z * H, y));
       setCam({ x, y, z });
       setTimeout(() => setSettled(true), 1150);
     });
   };
 
-  // Zeitleiste und Autoplay (zeitbasiert, Pause hält die Uhr an)
+  // Uhr für Szenen ohne Aufgabe (Pause hält sie an)
   useEffect(() => {
-    if (!settled || paused || card) return;
+    if (!settled || paused || scene.task) return;
     const t0 = performance.now();
-    let raf = 0;
     const startEl = elapsedRef.current;
-    const tick = () => {
-      setElapsed(startEl + (performance.now() - t0));
-      raf = requestAnimationFrame(tick);
-    };
+    let raf = 0;
+    const tick = () => { setElapsed(startEl + (performance.now() - t0)); raf = requestAnimationFrame(tick); };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [settled, paused, card, i]);
+  }, [settled, paused, i]);
 
-  useEffect(() => {
-    if (!scene.task && scene.dur && elapsed >= scene.dur) next();
-  }, [elapsed]);
+  useEffect(() => { if (!scene.task && scene.dur && elapsed >= scene.dur) next(); }, [elapsed]);
 
   useEffect(() => {
     if (solved && !solvedSeen) {
       setSolvedSeen(true);
-      const t = setTimeout(next, scene.focus === 'recipe' ? 1100 : 900);
+      const t = setTimeout(next, scene.focus === 'recipe' ? 1300 : 1000);
       return () => clearTimeout(t);
     }
   }, [solved]);
@@ -263,65 +296,85 @@ function Film({ start, onEnd, onSkip }: { start: number; onEnd: () => void; onSk
     if (i + 1 >= SCENES.length) return onEnd();
     setI(i + 1);
   };
-  const prev = () => { if (i > 0) { scene.leave?.(d); setI(i - 1); } };
-  const jump = (k: number) => { if (k !== i) { scene.leave?.(d); setI(k); } };
+  const go = (k: number) => { if (k !== i && k >= 0 && k < SCENES.length) { scene.leave?.(d); setPaused(false); setI(k); } };
+  const doIt = () => scene.auto?.(d);
 
   useEffect(() => {
     const k = (e: KeyboardEvent) => {
       if ((e.target as HTMLElement)?.tagName === 'INPUT') return;
       if (e.key === ' ') { e.preventDefault(); setPaused((p) => !p); }
-      if (e.key === 'ArrowRight' && (!scene.task || solved)) next();
-      if (e.key === 'ArrowLeft') prev();
+      if (e.key === 'ArrowRight') { if (scene.task && !solved) doIt(); else next(); }
+      if (e.key === 'ArrowLeft') go(i - 1);
     };
     addEventListener('keydown', k);
     return () => removeEventListener('keydown', k);
   });
 
   const progress = scene.task ? (solved ? 1 : 0) : Math.min(1, elapsed / (scene.dur ?? 1));
+  const chKeys = Object.keys(CHAPTERS) as ChKey[];
+  const chOf = (k: ChKey) => SCENES.map((sc, n) => (sc.ch === k ? n : -1)).filter((n) => n >= 0);
 
   return (
-    <div className={`film ${scene.conveyor ? "is-conveyor" : ""}`} onScroll={(e) => { e.currentTarget.scrollTop = 0; e.currentTarget.scrollLeft = 0; }} data-scene={i} data-settled={settled ? 1 : 0} data-card={card ? 1 : 0} data-el={Math.round(elapsed)}>
-      <div className="cam" style={{ transform: `translate3d(${cam.x}px, ${cam.y}px, 0) scale(${cam.z})`, height: H }} ref={appRef}>
-        <div className={`drift ${!scene.task && settled && !paused ? 'is-on' : ''}`} key={i} style={{ height: '100%' }}>
+    <div className="film" data-scene={i} data-settled={settled ? 1 : 0} data-el={Math.round(elapsed)}>
+      <div className={`stage ${scene.photo ? 'is-photo' : ''}`} ref={stageRef} onScroll={(e) => { e.currentTarget.scrollTop = 0; e.currentTarget.scrollLeft = 0; }}>
+        <div className="cam" style={{ transform: `translate3d(${cam.x}px, ${cam.y}px, 0) scale(${cam.z})`, height: H, ['--dev-scale' as string]: Math.min(1, (H - 36) / 746) }} ref={appRef} inert={scene.photo ? true : undefined}>
           <AppShell embedded />
         </div>
+        {!scene.photo && <Spot root={appRef} spot={scene.focus ?? scene.pulse} pulse={solved ? undefined : scene.pulse} on={settled} />}
+        {SCENES.map((sc, n) => sc.photo && (
+          <div key={n} className={`photo ${n === i ? 'is-on' : ''} ${n === i && settled && !paused ? 'is-moving' : ''}`} aria-hidden={n !== i}>
+            <img src={sc.photo.src} alt={sc.photo.alt} style={{ objectPosition: sc.photo.pos }} />
+            <div className="photo-ch">
+              <span className="mono">{CHAPTERS[sc.ch].n}</span>
+              <strong>{CHAPTERS[sc.ch].title}</strong>
+            </div>
+          </div>
+        ))}
       </div>
 
-      {!scene.conveyor && <Spot root={appRef} spot={scene.spot ?? scene.focus} pulse={solved ? undefined : scene.pulse} on={settled && !card} />}
-
-      {scene.conveyor && <div className="film-conv"><Conveyor key={i} /></div>}
-
-      {settled && !card && (
-        <Caption key={i} scene={scene} solved={solved} root={appRef} vpw={vp.w} vph={vp.h} paused={paused} />
-      )}
-
-      {card && <ChapterCard key={card.n} c={card} />}
-
-      <div className="film-bar">
-        <button className="fb-btn" onClick={() => setPaused((p) => !p)} aria-label={paused ? 'Abspielen' : 'Pause'}>
-          {paused ? Icon.play({ size: 16 }) : <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1" /><rect x="14" y="5" width="4" height="14" rx="1" /></svg>}
-        </button>
-        <button className="fb-btn" onClick={prev} disabled={i === 0} aria-label="Zurück">{Icon.back({ size: 16 })}</button>
-        <div className="timeline">
-          {Object.keys(CHAPTERS).map((ck) => {
-            const idx = SCENES.map((sc, k) => (sc.ch === ck ? k : -1)).filter((k) => k >= 0);
-            return (
-              <div key={ck} className="tl-ch-group" style={{ flexGrow: Math.max(2, idx.length) }}>
-                <span className={`tl-ch ${idx.includes(i) ? 'is-now' : idx[0] < i ? 'is-past' : ''}`}>{CHAPTERS[ck].title}</span>
-                <div className="tl-segs">
-                  {idx.map((k) => (
-                    <button key={k} className={`tl-seg ${k < i ? 'is-past' : k === i ? 'is-now' : ''}`} onClick={() => jump(k)} aria-label={`Szene ${k + 1}: ${SCENES[k].title}`}>
-                      <span className="tl-fill" style={{ width: k < i ? '100%' : k === i ? `${progress * 100}%` : 0 }} />
-                      {SCENES[k].task && <i className="tl-task" />}
-                    </button>
-                  ))}
-                </div>
+      <div className="band">
+        <div className="band-main" key={i}>
+          <div className="band-text">
+            <span className="band-meta mono">{CHAPTERS[scene.ch].n} {CHAPTERS[scene.ch].title} · Schritt {i + 1} von {SCENES.length}{paused ? ' · Pause' : ''}</span>
+            <h2>{scene.title.split(' ').map((w, k) => <span key={k} className="w" style={{ animationDelay: `${k * 45}ms` }}>{w} </span>)}</h2>
+            <p>{scene.text}</p>
+          </div>
+          <div className="band-act">
+            {scene.task ? (
+              <div className={`task ${solved ? 'is-solved' : ''}`}>
+                <span className="task-ic">{solved ? Icon.check({ size: 16 }) : <span className="tap" />}</span>
+                <span className="task-t"><small>{solved ? 'Erledigt' : 'Sie sind dran'}</small>{scene.task}</span>
+                {!solved && <button className="task-skip" onClick={doIt}>Für mich erledigen</button>}
               </div>
-            );
-          })}
+            ) : (
+              <button className="next-btn" onClick={next}>
+                <span className="next-fill" style={{ transform: `scaleX(${progress})` }} />
+                <span className="next-l">{i + 1 >= SCENES.length ? 'Zum Abschluss' : 'Weiter'} {Icon.arrow({ size: 18 })}</span>
+              </button>
+            )}
+          </div>
         </div>
-        <button className="fb-btn" onClick={next} disabled={!!scene.task && !solved} aria-label="Weiter">{Icon.arrow({ size: 16 })}</button>
-        <HoldToSkip onDone={onSkip} />
+        <div className="band-ctrl">
+          <button className="fb-btn" onClick={() => setPaused((p) => !p)} aria-label={paused ? 'Abspielen' : 'Pause'} disabled={!!scene.task}>
+            {paused ? Icon.play({ size: 15 }) : <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1" /><rect x="14" y="5" width="4" height="14" rx="1" /></svg>}
+          </button>
+          <button className="fb-btn" onClick={() => go(i - 1)} disabled={i === 0} aria-label="Zurück">{Icon.back({ size: 15 })}</button>
+          <div className="chapters">
+            {chKeys.map((k) => {
+              const idx = chOf(k);
+              const first = idx[0], last = idx[idx.length - 1];
+              const done = idx.filter((n) => n < i).length + (idx.includes(i) ? progress : 0);
+              const state = i > last ? 'is-past' : i >= first ? 'is-now' : '';
+              return (
+                <button key={k} className={`chap ${state}`} onClick={() => go(first)} aria-label={`Kapitel ${CHAPTERS[k].title}`}>
+                  <span className="chap-l"><span className="mono">{CHAPTERS[k].n}</span> {CHAPTERS[k].title}</span>
+                  <span className="chap-bar"><i style={{ width: `${(done / idx.length) * 100}%` }} /></span>
+                </button>
+              );
+            })}
+          </div>
+          <HoldToSkip onDone={onSkip} />
+        </div>
       </div>
     </div>
   );
@@ -338,61 +391,6 @@ function reveal(el: HTMLElement, z: number) {
   }
 }
 
-/** Untertitel direkt neben dem Ziel, Wörter blenden nacheinander ein. */
-function Caption({ scene, solved, root, vpw, vph, paused }: { scene: Scene; solved: boolean; root: React.RefObject<HTMLDivElement | null>; vpw: number; vph: number; paused: boolean }) {
-  const [pos, setPos] = useState<React.CSSProperties | null>(null);
-  const [compact, setCompact] = useState(false);
-  useEffect(() => { if (vpw >= 820 || scene.conveyor) return; const t = setTimeout(() => setCompact(true), 4500); return () => clearTimeout(t); }, [scene, vpw]);
-  useLayoutEffect(() => {
-    if (vpw < 820) { setPos({ left: 12, right: 12, bottom: 84 }); return; }
-    if (scene.conveyor) { setPos({ left: 'max(40px, 5vw)', bottom: 120, width: 560 }); return; }
-    const el = scene.focus ? root.current?.querySelector(`[data-tour="${scene.focus}"]`) : null;
-    if (!el) { setPos({ left: 32, bottom: 100, width: 440 }); return; }
-    const r = el.getBoundingClientRect();
-    const CW = 420, gap = 48;
-    const top = Math.max(28, Math.min(vph - 380, r.top + r.height / 2 - 150));
-    if (r.width > vpw * 0.5 && vph - r.bottom - 100 >= 260) setPos({ left: Math.max(24, r.left), top: r.bottom + 28, width: Math.min(560, vpw - 48) });
-    else if (r.left >= CW + gap + 24) setPos({ left: r.left - CW - gap, top, width: CW });
-    else if (vpw - r.right >= CW + gap + 24) setPos({ left: r.right + gap, top, width: CW });
-    else setPos({ left: 32, bottom: 100, width: CW });
-  }, [scene, vpw, vph]);
-
-  if (!pos) return null;
-  const words = (t: string, d0: number) => t.split(' ').map((w, k) => (
-    <span key={k} className="w" style={{ animationDelay: `${d0 + k * 32}ms` }}>{w} </span>
-  ));
-  return (
-    <div className={`caption ${scene.conveyor ? 'is-big' : ''} ${compact ? 'is-compact' : ''}`} style={pos} role="status" onClick={() => setCompact((c) => !c)}>
-      <span className="cap-ch mono">{CHAPTERS[scene.ch].n} · {CHAPTERS[scene.ch].title}{paused ? ' · Pause' : ''}</span>
-      <h2>{words(scene.title, 0)}</h2>
-      <p>{words(scene.text, 200)}</p>
-      {scene.task && (
-        <div className={`cap-task ${solved ? 'is-solved' : ''}`}>
-          <span className="task-ic">{solved ? Icon.check({ size: 16 }) : <span className="tap" />}</span>
-          <span><small>{solved ? 'Erledigt' : 'Ihr Zug'}</small>{scene.task}</span>
-        </div>
-      )}
-    </div>
-  );
-}
-
-function ChapterCard({ c }: { c: Chapter }) {
-  return (
-    <div className="chcard" aria-live="polite">
-      <svg className="chcard-loop" viewBox="-4 -4 212 108" aria-hidden="true">
-        <path d="M100 50 C 84 22, 66 12, 50 12 C 26 12, 11 30, 11 50 C 11 70, 26 88, 50 88 C 66 88, 84 78, 100 50 C 116 22, 134 12, 150 12 C 174 12, 189 30, 189 50 C 189 70, 174 88, 150 88 C 134 88, 116 78, 100 50 Z" />
-      </svg>
-      <div className="chcard-in">
-        <span className="chcard-n mono">{c.n}</span>
-        <div>
-          <h2>{c.title}</h2>
-          <p>{c.sub}</p>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 /** Ring um den wichtigen Bereich, Rest leicht abgedunkelt, pulsierendes Klickziel. Klicks gehen durch. */
 function Spot({ root, spot, pulse, on }: { root: React.RefObject<HTMLDivElement | null>; spot?: string; pulse?: string; on: boolean }) {
   const [r, setR] = useState<DOMRect | null>(null);
@@ -401,17 +399,20 @@ function Spot({ root, spot, pulse, on }: { root: React.RefObject<HTMLDivElement 
     let raf = 0;
     const tick = () => {
       const fr = root.current;
-      if (fr) {
+      const stage = fr?.parentElement?.getBoundingClientRect();
+      if (fr && stage) {
         const sEl = spot ? fr.querySelector(`[data-tour="${spot}"]`) : null;
         const pEl = pulse ? fr.querySelector(`[data-tour="${pulse}"]`) : null;
-        const a = sEl?.getBoundingClientRect() ?? null;
+        const rel = (b?: DOMRect | null) => (b ? new DOMRect(b.x - stage.x, b.y - stage.y, b.width, b.height) : null);
         let b = pEl?.getBoundingClientRect() ?? null;
         if (b && pEl) { // Ring nur zeigen, wenn das Ziel gerade wirklich klickbar ist
           const hit = document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2);
           if (!hit || !(pEl.contains(hit) || hit.closest('.pulse, .spot'))) b = null;
         }
+        const a = rel(sEl?.getBoundingClientRect());
+        const pb = rel(b);
         setR((o) => (same(o, a) ? o : a));
-        setPr((o) => (same(o, b) ? o : b));
+        setPr((o) => (same(o, pb) ? o : pb));
       }
       raf = requestAnimationFrame(tick);
     };
@@ -435,7 +436,7 @@ function End({ onRestart, onBack }: { onRestart: () => void; onBack: () => void 
       <div className="end-in">
         <LoopMark size={96} />
         <h1>Jetzt sind Sie dran.</h1>
-        <p>Die App gehört Ihnen. Klicken Sie sich frei durch Leitstand, Chargen, Batterien und Anlage. Uns interessiert vor allem: Was fehlt Ihnen, was brauchen Sie nicht?</p>
+        <p>Klicken Sie sich frei durch Leitstand, Chargen, Batterien und Anlage. Uns interessiert vor allem: Was fehlt Ihnen, was brauchen Sie nicht?</p>
         <div className="end-btns">
           <a className="btn btn-lime btn-lg" href="/app">App selbst ausprobieren {Icon.arrow({ size: 18 })}</a>
           <button className="btn btn-ghost-inv btn-lg" onClick={onRestart}>Noch einmal ansehen</button>
@@ -443,6 +444,7 @@ function End({ onRestart, onBack }: { onRestart: () => void; onBack: () => void 
         <button className="link-inv" onClick={onBack}>{Icon.back({ size: 14 })} Zurück zur letzten Szene</button>
         <p className="end-note">Auf dem Handy: <span className="mono">app.nexloop.eu/scanner</span> öffnet die Ansicht für das Handgerät.</p>
       </div>
+      <p className="end-credits">Fotos: Ari Gardinier, ThisisEngineering (Unsplash) · Heru Dharma, Tiger Lily, Willians Huerta (Pexels)</p>
     </div>
   );
 }

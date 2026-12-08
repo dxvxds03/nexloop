@@ -22,7 +22,7 @@ export function Anlage() {
         </div>
       </div>
 
-      <section className="card">
+      <section className="card" data-tour="flow">
         <div className="card-h"><h3>Prozesskette</h3><span className="muted">{sent && s.phase === 'verarbeitung' ? `verarbeitet ${CHARGE.id}` : 'bereit'}</span></div>
         <div className="flow">
           {flow.map((m, i) => (
