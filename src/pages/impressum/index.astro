@@ -45,6 +45,12 @@ const nachweise = fotos.filter((f) => genutzt.has(f.datei));
   <ul>
     {nachweise.map((f) => <li>{f.motiv}: <a href={f.seite}>{f.fotograf.replace(/\s*\((Pexels|Unsplash)\)$/, '')}</a> ({f.quelle === 'pexels' ? 'Pexels' : 'Unsplash'})</li>)}
   </ul>
+  <p>Videos von Pexels, genutzt unter der <a href="https://www.pexels.com/license/">Pexels-Lizenz</a>:</p>
+  <ul>
+    <li>Schrottplatz von oben (Startseite): <a href="https://www.pexels.com/video/39199056/">K (@kelly)</a> (Pexels)</li>
+    <li>Leiterplatte (Für Hersteller): <a href="https://www.pexels.com/video/6754820/">Tima Miroshnichenko</a> (Pexels)</li>
+    <li>Recyclinghof von oben (Für Recycler): <a href="https://www.pexels.com/video/39199048/">K (@kelly)</a> (Pexels)</li>
+  </ul>
 
   <h2>Urheberrecht</h2>
   <p>Texte, Grafiken und das Siegel „Built for Recycling“ auf dieser Seite hat das Projektteam selbst erstellt. Eine Weiterverwendung außerhalb des privaten Gebrauchs bitte vorher per E-Mail anfragen.</p>
