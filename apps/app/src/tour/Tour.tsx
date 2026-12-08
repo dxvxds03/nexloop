@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { memo, useCallback, useEffect, useRef, useState } from 'react';
 import { StoreProvider, useStore, type Action, type State } from '../store';
 import { AppShell } from '../app/App';
 import { Icon, Wordmark } from '../ui/brand';
@@ -11,6 +11,7 @@ import { Icon, Wordmark } from '../ui/brand';
  * ein Mauszeiger klickt selbst. Danach geht es direkt in die App.
  */
 
+const App = memo(AppShell); // rendert nur neu, wenn sich der Zustand der App ändert
 const W = 1440; // Breite, in der die App gerendert wird
 
 interface Scene {
@@ -285,10 +286,9 @@ function Film({ audio, onEnd }: { audio: React.RefObject<HTMLAudioElement | null
     if (!settled || paused) return;
     const t0 = performance.now();
     const startEl = elapsedRef.current;
-    let raf = 0;
-    const tick = () => { setElapsed(startEl + (performance.now() - t0)); raf = requestAnimationFrame(tick); };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
+    // 10 Takte pro Sekunde reichen für das Drehbuch, die Bewegung selbst läuft über CSS
+    const t = setInterval(() => setElapsed(startEl + (performance.now() - t0)), 100);
+    return () => clearInterval(t);
   }, [settled, paused, i]);
 
   const next = () => {
@@ -354,13 +354,12 @@ function Film({ audio, onEnd }: { audio: React.RefObject<HTMLAudioElement | null
         {!full && (
           <div className="shot-text" key={i}>
             <h2><Words text={scene.title} delay={350} /></h2>
-            {scene.text && <p>{scene.text}</p>}
           </div>
         )}
         <div className="win-pos">
           <div className="win" ref={winRef} onScroll={(e) => { e.currentTarget.scrollTop = 0; e.currentTarget.scrollLeft = 0; }}>
             <div className="cam" style={{ transform: `translate3d(${cam.x}px, ${cam.y}px, 0) scale(${cam.z})`, height: H, ['--dev-scale' as string]: Math.min(1, (H - 24) / 746) }} ref={appRef}>
-              <AppShell embedded />
+              <App embedded />
             </div>
             <div className={`cursor ${cursor.on && !full ? 'is-on' : ''}`} style={{ transform: `translate3d(${cursor.x}px, ${cursor.y}px, 0)` }} aria-hidden="true">
               {cursor.hit > 0 && <i key={cursor.hit} className="cursor-hit" />}
@@ -380,7 +379,6 @@ function Film({ audio, onEnd }: { audio: React.RefObject<HTMLAudioElement | null
               </div>
               <div className="illu-text">
                 <h2><Words text={sc.title} delay={450} /></h2>
-                {sc.text && <p>{sc.text}</p>}
               </div>
             </>
           )}
