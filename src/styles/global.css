@@ -128,3 +128,116 @@ html[data-v="t3-a"] [data-only~="t3-a"], html[data-v="t3-b"] [data-only~="t3-b"]
 html:not([data-v]) [data-only]:not([data-only$="-a"]) { display: none }
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; scroll-behavior: auto !important } }
+
+/* ───────────────────────────────────────────────────────────────────────────
+   Design v2 (Dezember 2026): ruhiger, großzügiger, bildgetrieben.
+   Große Grotesk-Statements mit grau abgesetztem Nachsatz (.soft), kleine Mono-Labels
+   mit Lime-Quadrat, abgerundete Panels und Karten, Pillen-Buttons mit Pfeil-Kreis.
+   ─────────────────────────────────────────────────────────────────────────── */
+:root { --soft: #8C998F; --r-l: 32px; --r-xl: 40px; --gutter: clamp(8px, 1.2vw, 16px) }
+
+h1 { font-weight: 700; letter-spacing: -0.035em; line-height: 1.02 }
+h2 { font-weight: 600; letter-spacing: -0.03em; line-height: 1.08 }
+h3 { font-weight: 600 }
+.soft { color: var(--soft) }
+.bg-ink .soft { color: #7F9386 }
+.lede { color: var(--muted) }
+
+/* Statement: großer, ruhiger Absatz wie in den Referenzen */
+.statement { font-size: clamp(24px, 2.6vw, 36px); font-weight: 500; line-height: 1.22; letter-spacing: -0.022em; text-wrap: pretty; max-width: 30ch }
+.statement.wide { max-width: 38ch }
+
+/* Label (Eyebrow) mit Lime-Quadrat */
+.eyebrow { display: inline-flex; align-items: center; gap: 10px; font-size: 12px; letter-spacing: .09em; color: var(--ink) }
+.eyebrow::before { content: ""; width: 8px; height: 8px; background: var(--lime); flex: none; box-shadow: inset 0 0 0 1px rgba(20,38,28,.18) }
+.bg-ink .eyebrow { color: #DDE6DA }
+.bg-lime .eyebrow::before { background: var(--ink) }
+h2.eyebrow, h3.eyebrow { letter-spacing: .09em }
+
+/* Abschnittskopf: Label links, Aussage rechts (automatisch bei <div class="wrap"> > .section-head) */
+.section-head { max-width: 820px }
+@media (min-width: 900px) {
+  [class="wrap"] > .section-head, .section-head.split, [class="wrap section-head"] {
+    max-width: none; grid-template-columns: minmax(200px, 1fr) 2.4fr; column-gap: clamp(32px, 5vw, 80px); row-gap: 0; align-items: start;
+  }
+  [class="wrap"] > .section-head > *, .section-head.split > *, [class="wrap section-head"] > * { grid-column: 2; max-width: 34ch }
+  [class="wrap"] > .section-head > :not(.eyebrow) ~ :not(.eyebrow), .section-head.split > :not(.eyebrow) ~ :not(.eyebrow), [class="wrap section-head"] > :not(.eyebrow) ~ :not(.eyebrow) { margin-top: 20px }
+  [class="wrap"] > .section-head > .lede, .section-head.split > .lede, [class="wrap section-head"] > .lede { max-width: 60ch }
+  [class="wrap"] > .section-head > .actions, .section-head.split > .actions, [class="wrap section-head"] > .actions { max-width: none }
+  [class="wrap"] > .section-head > .eyebrow, .section-head.split > .eyebrow, [class="wrap section-head"] > .eyebrow { grid-column: 1; grid-row: 1 / span 6; padding-top: .9em; max-width: none }
+}
+
+/* Buttons: Pille mit Pfeil-Kreis */
+.btn { font-weight: 600; font-size: 15.5px; letter-spacing: -0.005em; gap: 14px }
+.btn-lg { min-height: 54px; font-size: 16px }
+.btn:has(.arr) { padding-right: 8px }
+.btn .arr { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; font-size: 17px; line-height: 1; flex: none; background: var(--ink); color: var(--lime) }
+.btn:not(.btn-lg) .arr { width: 32px; height: 32px; font-size: 15px }
+.btn-dark .arr { background: var(--white); color: var(--ink) }
+.btn-ghost .arr { background: var(--ink); color: var(--white) }
+.btn:hover { transform: none }
+.btn:hover .arr { transform: translateX(2px) rotate(-45deg) }
+.btn .arr { transition: transform .2s }
+.on-dark .btn-ghost, .bg-ink .btn-ghost { color: var(--white); border-color: rgba(255,255,255,.45) }
+.on-dark .btn-ghost:hover, .bg-ink .btn-ghost:hover { border-color: var(--white) }
+.on-dark .btn-ghost .arr, .bg-ink .btn-ghost .arr { background: var(--white); color: var(--ink) }
+
+/* Panels: farbige Abschnitte als abgerundete Flächen mit Rand zum Fenster */
+.section.bg-mist, .section.bg-ink, .section.bg-lime, .section-tight.bg-mist, .section-tight.bg-ink, .section-tight.bg-lime {
+  margin-inline: var(--gutter); border-radius: var(--r-xl);
+}
+main > section + section.bg-mist, main > section + section.bg-ink, main > section + section.bg-lime,
+main > section.bg-mist + section, main > section.bg-ink + section, main > section.bg-lime + section { margin-top: var(--gutter) }
+
+/* Karten */
+.card { background: var(--mist); border: 0; border-radius: 24px; gap: 14px }
+.bg-mist .card { background: var(--white) }
+.bg-ink .card { background: rgba(255,255,255,.06); color: var(--white) }
+.bg-ink .card p { color: #B9C7BC }
+.card-link { box-shadow: none }
+.card-link:hover { transform: translateY(-3px); box-shadow: 0 18px 40px rgba(20,38,28,.10) }
+.card .num { justify-self: start; font-family: var(--f-mono); font-size: 12px; letter-spacing: .04em; color: var(--ink); border: 1px solid var(--line-strong); border-radius: 999px; padding: 3px 10px }
+.bg-ink .card .num { color: var(--white); border-color: rgba(255,255,255,.3) }
+
+/* Nummer im Kreis (01, 02 …) */
+.n-circle { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line-strong); display: grid; place-items: center; font-family: var(--f-mono); font-size: 13px; flex: none }
+.bg-ink .n-circle { border-color: rgba(255,255,255,.3) }
+
+/* Kennzahl */
+.stat-n { font-size: clamp(44px, 5.4vw, 76px); font-weight: 500; letter-spacing: -0.045em; line-height: .95 }
+.stat-l { font-family: var(--f-mono); font-size: 12.5px; letter-spacing: .06em; text-transform: uppercase }
+.src { font-size: 13px; color: var(--soft) }
+
+/* Bildkarte: Foto + Text in einer Karte */
+.pcard { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; background: var(--mist); border-radius: 26px; padding: 10px; text-decoration: none; color: inherit; transition: transform .2s, box-shadow .2s }
+.pcard.stack { grid-template-columns: 1fr }
+.pcard .foto { border-radius: 18px; aspect-ratio: 4 / 3 }
+.pcard-body { display: grid; gap: 10px; align-content: space-between; padding: 14px 14px 14px 4px }
+.pcard.stack .pcard-body { padding: 8px 14px 16px }
+.pcard p { color: var(--muted) }
+a.pcard:hover { transform: translateY(-3px); box-shadow: 0 18px 40px rgba(20,38,28,.10) }
+.bg-mist .pcard { background: var(--white) }
+@media (max-width: 620px) { .pcard { grid-template-columns: 1fr } .pcard-body { padding: 8px 12px 14px } }
+
+/* Foto bzw. Platzhalter, solange kein Foto geliefert ist */
+.foto { position: relative; overflow: hidden; background: var(--ink); width: 100% }
+.foto img { width: 100%; height: 100%; object-fit: cover }
+.foto-ph { background:
+  radial-gradient(120% 90% at 85% 10%, rgba(181,227,75,.38), transparent 55%),
+  radial-gradient(90% 80% at 10% 100%, rgba(46,125,79,.85), transparent 60%),
+  linear-gradient(160deg, #1E3A2A 0%, #14261C 70%) }
+.foto-ph svg { position: absolute; right: -12%; bottom: -18%; width: 78%; height: auto; opacity: .22 }
+.foto-ph svg path { fill: none; stroke: var(--lime); stroke-width: 6 }
+
+/* Design v2.1 (Davids Feedback 08.12.): klare Typografie ohne Unterstreichungen, mehr Versalien,
+   alle Flächen (auch Fußzeile) als eingerückte Panels mit gleichem Rand und gleichen Abständen. */
+:root { --pad: clamp(20px, 4vw, 40px) }
+.mark { text-decoration: none }
+h1 { text-transform: uppercase; letter-spacing: -0.03em; line-height: .96; font-weight: 700 }
+h3, .h3 { text-transform: uppercase; letter-spacing: -0.005em; font-size: clamp(16.5px, 1.35vw, 19px); line-height: 1.2; font-weight: 600 }
+.prose h3 { text-transform: none; font-size: clamp(20px, 1.8vw, 23px); letter-spacing: -0.015em }
+.btn { text-transform: uppercase; font-size: 13.5px; letter-spacing: .045em; font-weight: 600 }
+.btn-lg { font-size: 14px }
+.textlink { text-decoration: none; text-transform: uppercase; font-size: 13.5px; letter-spacing: .045em; border-bottom: 2px solid var(--lime); padding-bottom: 2px }
+.site-footer { margin: var(--gutter); border-radius: var(--r-xl); overflow: hidden }
+main > section:last-child { margin-bottom: 0 }
