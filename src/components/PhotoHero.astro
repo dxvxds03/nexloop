@@ -19,7 +19,7 @@ const hasFacts = Astro.slots.has('facts');
     )}
     <div class="ph-shade" aria-hidden="true"></div>
     {wordmark && (
-      <p class="ph-mark" aria-hidden="true">NEXL<svg class="oo" viewBox="-4 -4 212 108"><path d="M100 50 C 84 22, 66 12, 50 12 C 26 12, 11 30, 11 50 C 11 70, 26 88, 50 88 C 66 88, 84 78, 100 50 C 116 22, 134 12, 150 12 C 174 12, 189 30, 189 50 C 189 70, 174 88, 150 88 C 134 88, 116 78, 100 50 Z"/><circle cx="189" cy="50" r="12.5"/></svg>P</p>
+      <p class="ph-mark" aria-hidden="true">NEXL<svg class="oo" viewBox="-4 -4 212 108"><path class="loopline" d="M100 50 C 84 22, 66 12, 50 12 C 26 12, 11 30, 11 50 C 11 70, 26 88, 50 88 C 66 88, 84 78, 100 50 C 116 22, 134 12, 150 12 C 174 12, 189 30, 189 50 C 189 70, 174 88, 150 88 C 134 88, 116 78, 100 50 Z"/><circle class="loopdot" cx="189" cy="50" r="12.5"/></svg>P</p>
     )}
     <div class:list={['ph-body', { 'has-facts': hasFacts }]}>
       <div class="ph-copy"><slot /></div>
