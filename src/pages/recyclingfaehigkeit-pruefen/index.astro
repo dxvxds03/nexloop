@@ -1,0 +1,228 @@
+---
+// Landingpage für die Suchanfrage „Recyclingfähigkeit prüfen“ (und „Akku Recyclingfähigkeit prüfen“,
+// „Batterie recycelbar?“). Der Check steht ganz oben, darunter Erklärung, Vergleichstabelle, Siegel, FAQ.
+// Gemessen: check_submit und consumer_care (im BatterieCheck), cta_click über data-cta.
+import Site from '../../layouts/Site.astro';
+import BatterieCheck from '../../components/BatterieCheck.astro';
+import Foto from '../../components/Foto.astro';
+import Seal from '../../components/Seal.astro';
+import { SITE } from '../../lib/site';
+
+const URL_ = `${SITE.url}/recyclingfaehigkeit-pruefen/`;
+const TITLE = 'Recyclingfähigkeit prüfen: Batterie-Check für Akkus';
+const DESC = 'Prüfe in drei Fragen, wie gut sich dein Akku recyceln lässt: E-Bike, Handy, Werkzeug, E-Auto oder Heimspeicher. Mit Abgabe-Tipp, kostenlos und ohne Anmeldung.';
+
+const faktoren = [
+  { n: '01', t: 'Zellchemie', d: 'NMC-Akkus enthalten Nickel und Kobalt, die sich gut zurückgewinnen lassen. LFP-Akkus kommen ohne beide aus, ihr Recycling rechnet sich schwerer.' },
+  { n: '02', t: 'Aufbau', d: 'Verschraubte Module lassen sich sicher zerlegen. Verklebte und vergossene Packs müssen oft als Ganzes geschreddert werden.' },
+  { n: '03', t: 'Daten', d: 'Weiß der Recycler, welche Zellen verbaut sind, kann er das passende Verfahren wählen. Fehlen die Angaben, geht mehr Material verloren.' },
+  { n: '04', t: 'Rückgabe', d: 'Ein Akku kann nur recycelt werden, wenn er zurückkommt. Im Restmüll ist er verloren und kann Brände auslösen.' },
+];
+
+const typen = [
+  { a: 'E-Bike und E-Scooter', c: 'meist NMC', m: 'Nickel, Kobalt, Lithium, Kupfer', g: 'Fahrradhandel, Wertstoffhof' },
+  { a: 'Handy, Tablet, Laptop', c: 'meist LCO oder NMC', m: 'Kobalt, Lithium, Kupfer', g: 'Elektronikhandel, Sammelbox, Wertstoffhof' },
+  { a: 'Akkuwerkzeug, Gartengerät', c: 'meist NMC-Rundzellen', m: 'Nickel, Kobalt, Lithium', g: 'Baumarkt, Sammelbox, Wertstoffhof' },
+  { a: 'Elektroauto', c: 'NMC oder LFP', m: 'je nach Chemie Nickel, Kobalt oder Lithium, Eisenphosphat', g: 'Hersteller oder Autohaus' },
+  { a: 'Heimspeicher', c: 'heute meist LFP', m: 'Lithium, Kupfer, Aluminium', g: 'Installateur oder Hersteller' },
+];
+
+const faq = [
+  { q: 'Wie kann ich die Recyclingfähigkeit meines Akkus prüfen?', a: 'Drei Angaben reichen für eine erste Einschätzung: um welches Gerät es geht, welche Zellchemie auf dem Typenschild steht und ob der Hersteller Recyclingdaten hinterlegt hat, etwa mit dem Siegel „Built for Recycling“. Der Check oben auf dieser Seite fragt genau das ab und sagt dir auch, wo du den Akku abgibst.' },
+  { q: 'Sind Lithium-Ionen-Akkus recycelbar?', a: 'Ja. Lithium-Ionen-Akkus werden mechanisch zerkleinert und anschließend chemisch oder thermisch aufbereitet. So kommen Metalle wie Kobalt, Nickel, Kupfer und Lithium zurück. Wie viel zurückgewonnen wird, hängt von Zellchemie, Aufbau und den Daten ab, die dem Recycler vorliegen.' },
+  { q: 'Wo finde ich die Zellchemie meines Akkus?', a: 'Auf dem Typenschild des Akkus, im Datenblatt oder in der Bedienungsanleitung. Typische Angaben sind „Li-ion NMC“, „NCA“, „LiFePO4“ oder „LFP“. Steht nur „Li-ion“ da, ist es bei Geräte- und E-Bike-Akkus meist eine Nickel-Kobalt-Chemie.' },
+  { q: 'Lassen sich LFP-Akkus recyceln?', a: 'Ja, technisch gut. Weil LFP-Akkus kein Kobalt und kein Nickel enthalten, ist ihr Recycling aber weniger lohnend. Umso wichtiger sind genaue Angaben zum Akku, damit Lithium und andere Stoffe gezielt zurückgewonnen werden.' },
+  { q: 'Wo gebe ich einen alten Akku ab?', a: 'Kostenlos im Handel, der Batterien verkauft, an Sammelboxen oder am Wertstoffhof. E-Auto-Batterien und Heimspeicher nimmt der Hersteller, das Autohaus oder der Installateur zurück. Pole vorher abkleben, beschädigte oder aufgeblähte Akkus getrennt und nicht im Sammelbehälter abgeben.' },
+  { q: 'Was zeigt das Siegel „Built for Recycling“?', a: 'Das Siegel zeigt, dass der Hersteller die Daten für das Recycling hinterlegt hat, also Zellchemie, Aufbau und Sicherheitshinweise. In der höchsten Stufe ist der Akku zusätzlich so gebaut, dass er sich sicher zerlegen lässt. Per QR-Code siehst du die Stufe.' },
+  { q: 'Was ändert sich ab 2027?', a: 'Ab 18. Februar 2027 brauchen neue Akkus für E-Bikes und E-Scooter, Elektroautos und Speicher über 2 kWh in der EU einen digitalen Batteriepass. Akkus in neuen Geräten müssen sich dann in der Regel vom Nutzer selbst entnehmen und tauschen lassen.' },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebPage', '@id': `${URL_}#seite`, url: URL_, name: TITLE, description: DESC, inLanguage: 'de-DE',
+      isPartOf: { '@type': 'WebSite', url: SITE.url, name: SITE.name },
+      about: { '@type': 'Thing', name: 'Recyclingfähigkeit von Batterien' },
+      mainEntity: { '@id': `${URL_}#check` },
+      breadcrumb: { '@id': `${URL_}#pfad` },
+    },
+    {
+      '@type': 'WebApplication', '@id': `${URL_}#check`, name: 'Batterie-Check: Recyclingfähigkeit prüfen', url: URL_,
+      applicationCategory: 'UtilitiesApplication', operatingSystem: 'Alle', browserRequirements: 'Aktueller Webbrowser', inLanguage: 'de-DE',
+      isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+      provider: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+    },
+    {
+      '@type': 'BreadcrumbList', '@id': `${URL_}#pfad`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Startseite', item: `${SITE.url}/` },
+        { '@type': 'ListItem', position: 2, name: 'Für Verbraucher', item: `${SITE.url}/verbraucher/` },
+        { '@type': 'ListItem', position: 3, name: 'Recyclingfähigkeit prüfen', item: URL_ },
+      ],
+    },
+    {
+      '@type': 'FAQPage', '@id': `${URL_}#faq`,
+      mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    },
+  ],
+};
+---
+<Site title={TITLE} description={DESC} segment="endkunde" jsonLd={jsonLd}>
+  <!-- Hero mit Check: wer danach sucht, will sofort prüfen -->
+  <section class="section bg-ink glow rf-hero">
+    <div class="wrap rf-top">
+      <div class="rf-copy">
+        <h1>Wie recycelbar ist dein Akku?</h1>
+        <p class="lede">Prüfe die Recyclingfähigkeit deiner Batterie in drei Fragen und erfahre sofort, wo du sie abgibst. Kostenlos und ohne Anmeldung.</p>
+      </div>
+      <BatterieCheck pos="check-seite" />
+    </div>
+  </section>
+
+  <!-- Was Recyclingfähigkeit ausmacht -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head split">
+        <h2>Was Recyclingfähigkeit bei Akkus bedeutet. <span class="soft">Vier Dinge entscheiden, wie viel Material zurückkommt.</span></h2>
+      </div>
+      <div class="rf-why">
+        <Foto name="akku-sammelbox" class="rf-img" alt="auto" />
+        <ol class="rf-list">
+          {faktoren.map((f) => (
+            <li><span class="n-circle">{f.n}</span><div><h3>{f.t}</h3><p>{f.d}</p></div></li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- Vergleichstabelle -->
+  <section class="section bg-mist">
+    <div class="wrap">
+      <div class="section-head split">
+        <h2>Recyclingfähigkeit nach Akku-Typ. <span class="soft">Was typischerweise drinsteckt und wohin der Akku gehört.</span></h2>
+      </div>
+      <div class="rf-table-wrap">
+        <table class="rf-table">
+          <thead><tr><th scope="col">Akku</th><th scope="col">Typische Zellchemie</th><th scope="col">Wertvolle Stoffe</th><th scope="col">Abgabe</th></tr></thead>
+          <tbody>
+            {typen.map((t) => <tr><th scope="row">{t.a}</th><td>{t.c}</td><td>{t.m}</td><td>{t.g}</td></tr>)}
+          </tbody>
+        </table>
+      </div>
+      <p class="src">Typische Angaben für Geräte im Handel, einzelne Modelle weichen ab. Die genaue Chemie steht auf dem Typenschild.</p>
+    </div>
+  </section>
+
+  <!-- Siegel -->
+  <section class="section">
+    <div class="wrap rf-seal">
+      <div class="rf-seal-pic"><Seal level={3} size={240} /></div>
+      <div>
+        <h2>Woran du einen gut recycelbaren Akku erkennst.</h2>
+        <ol class="rf-steps">
+          <li><span class="n-circle">01</span><div><h3>Siegel „Built for Recycling“</h3><p>Der Hersteller hat Chemie, Aufbau und Sicherheitshinweise für den Recycler hinterlegt.</p></div></li>
+          <li><span class="n-circle">02</span><div><h3>Batteriepass per QR-Code</h3><p>Ab 18. Februar 2027 Pflicht für neue E-Bike-, Auto- und Speicherakkus in der EU.</p></div></li>
+          <li><span class="n-circle">03</span><div><h3>Austauschbarer Akku</h3><p>Lässt sich der Akku ohne Spezialwerkzeug entnehmen, kommt er leichter ins Recycling.</p></div></li>
+        </ol>
+        <div class="actions"><a class="btn btn-ghost btn-lg" href="/siegel/" data-cta="check-seite-siegel-mehr" data-cta-pos="siegel">Die vier Siegel-Stufen<span class="arr" aria-hidden="true">→</span></a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section bg-mist">
+    <div class="wrap rf-faq">
+      <h2>Häufige Fragen zur Recyclingfähigkeit.</h2>
+      <div class="rf-qa">
+        {faq.map((f, i) => (
+          <details open={i === 0}>
+            <summary><h3>{f.q}</h3><span class="rf-plus" aria-hidden="true"></span></summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Weiterlesen -->
+  <section class="section">
+    <div class="wrap">
+      <h2 class="rf-more-h">Mehr zum Thema.</h2>
+      <div class="grid g3">
+        <a class="pcard stack" href="/blog/e-bike-akku-entsorgen/" data-cta="check-seite-ende-blog-ebike" data-cta-pos="ende">
+          <Foto name="rundzellen-nah" />
+          <div class="pcard-body"><h3>E-Bike-Akku richtig entsorgen</h3><p>Wohin mit dem alten Akku, und was sich ab 2027 ändert.</p></div>
+        </a>
+        <a class="pcard stack" href="/blog/lfp-batterien-recycling/" data-cta="check-seite-ende-blog-lfp" data-cta-pos="ende">
+          <Foto name="industriebatterien-pruefung" />
+          <div class="pcard-body"><h3>LFP-Akkus recyceln</h3><p>Warum Lithium-Eisenphosphat für Recycler schwieriger ist.</p></div>
+        </a>
+        <a class="pcard stack" href="/verbraucher/" data-cta="check-seite-ende-verbraucher" data-cta-pos="ende">
+          <Foto name="elektroschrott" />
+          <div class="pcard-body"><h3>Warum Akku-Recycling zählt</h3><p>Rohstoffe, Brandgefahr und was du selbst tun kannst.</p></div>
+        </a>
+      </div>
+      <p class="src rf-src">Quellen: Verordnung (EU) 2023/1542 über Batterien und Altbatterien; <a href="https://www.verbraucherzentrale.de/wissen/umwelt-haushalt/abfall/nach-gebrauch-zurueck-rueckgabepflicht-fuer-batterien-und-akkus-10411" rel="noopener">Verbraucherzentrale: Rückgabepflicht für Batterien und Akkus</a>; <a href="https://www.umweltbundesamt.de/themen/abfall-ressourcen/produktverantwortung-in-der-abfallwirtschaft/batterien" rel="noopener">Umweltbundesamt: Batterien</a>.</p>
+    </div>
+  </section>
+</Site>
+
+<style>
+  .rf-hero { padding-block: clamp(40px, 6vw, 88px) }
+  .rf-top { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(28px, 5vw, 72px); align-items: start }
+  .rf-copy { position: sticky; top: 110px; display: grid; gap: 22px; padding-top: 8px }
+  .rf-copy h1 { color: var(--white); font-size: clamp(42px, 6.2vw, 84px); hyphens: manual }
+  .rf-copy .lede { color: rgba(255,255,255,.82) }
+
+  .rf-why { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 4vw, 56px); align-items: stretch; margin-top: clamp(28px, 4vw, 48px) }
+  .rf-why :global(.rf-img) { border-radius: var(--r-xl); height: 100%; min-height: 420px }
+  .rf-list, .rf-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 26px; align-content: center }
+  .rf-list li, .rf-steps li { display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: start }
+  .rf-list h3, .rf-steps h3 { margin: 4px 0 6px }
+  .rf-list p, .rf-steps p { color: var(--muted) }
+
+  .rf-table-wrap { margin-top: clamp(28px, 4vw, 48px); overflow-x: auto; background: var(--white); border-radius: 28px; corner-shape: squircle; padding: 8px clamp(8px, 2vw, 24px) }
+  .rf-table { width: 100%; border-collapse: collapse; min-width: 720px; font-size: 16px }
+  .rf-table th, .rf-table td { text-align: left; padding: 18px 14px; border-bottom: 1px solid var(--line); vertical-align: top; line-height: 1.4 }
+  .rf-table thead th { font-family: var(--f-mono); font-size: 12px; font-weight: 500; letter-spacing: .07em; text-transform: uppercase; color: var(--muted) }
+  .rf-table tbody tr:last-child > * { border-bottom: 0 }
+  .rf-table tbody th { font-weight: 700 }
+  .rf-table td { color: var(--muted) }
+  .rf-table + .src, .rf-table-wrap + .src { margin-top: 14px }
+
+  .rf-seal { display: grid; grid-template-columns: auto 1fr; gap: clamp(32px, 6vw, 96px); align-items: center }
+  .rf-seal h2 { margin-bottom: 28px }
+  .rf-seal .actions { margin-top: 32px }
+
+  .rf-faq { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(28px, 5vw, 72px); align-items: start }
+  .rf-qa { display: grid; gap: 10px }
+  .rf-qa details { background: var(--white); border-radius: 24px; corner-shape: squircle; padding: 4px 24px }
+  .rf-qa summary { list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 18px; padding: 18px 0; cursor: pointer }
+  .rf-qa summary::-webkit-details-marker { display: none }
+  .rf-qa summary h3 { font-size: clamp(17px, 1.5vw, 19px); line-height: 1.3 }
+  .rf-plus { position: relative; flex: none; width: 34px; height: 34px; border-radius: 50%; corner-shape: round; background: var(--ink) }
+  .rf-plus::before, .rf-plus::after { content: ""; position: absolute; left: 50%; top: 50%; width: 12px; height: 2px; background: var(--lime); translate: -50% -50%; transition: rotate .2s }
+  .rf-plus::after { rotate: 90deg }
+  details[open] .rf-plus::after { rotate: 0deg }
+  .rf-qa details p { color: var(--muted); padding: 0 0 20px; max-width: 64ch; line-height: 1.6 }
+
+  .rf-more-h { margin-bottom: clamp(24px, 3vw, 40px) }
+  .rf-src { margin-top: 32px }
+  .rf-src a { color: var(--muted); text-decoration: none; font-weight: 600 }
+  .rf-src a:hover { color: var(--ink) }
+
+  @media (max-width: 980px) {
+    .rf-top, .rf-why, .rf-faq, .rf-seal { grid-template-columns: 1fr }
+    .rf-copy { position: static }
+    .rf-why :global(.rf-img) { min-height: 0; aspect-ratio: 16 / 10 }
+    .rf-seal-pic { justify-self: center }
+  }
+  @media (max-width: 640px) {
+    .rf-copy { gap: 16px }
+    .rf-copy h1 { font-size: clamp(34px, 10.5vw, 44px) }
+    .rf-seal-pic :global(svg) { width: 170px; height: 170px }
+    .rf-qa details { padding: 2px 18px }
+  }
+</style>
