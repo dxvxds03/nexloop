@@ -1,8 +1,62 @@
 ---
-// Gerüst aus dem Fundament. Ausbau im Arbeitspaket: Recht + Über uns
-import Site from '../../layouts/Site.astro';
-import PagePending from '../../components/PagePending.astro';
+import Rechtsseite from '../impressum/_Rechtsseite.astro';
+import { TEAM, ANSCHRIFT, MAIL, KURS, STAND, LOESCHDATUM } from '../impressum/_angaben';
 ---
-<Site title="Datenschutz" segment="allgemein">
-  <PagePending title="Datenschutz" paket="Recht + Über uns" />
-</Site>
+<Rechtsseite title="Datenschutz" eyebrow="Datenschutzerklärung" description="Wie nexloop.eu mit Daten umgeht: cookiefreie Statistik mit Plausible, Anfrageformulare ohne Weitergabe, keine gespeicherten Newsletter-Adressen.">
+  <div class="hinweis">
+    <strong>Kurz gesagt:</strong> Diese Seite setzt keine Cookies. Wir zählen Besuche und Klicks anonym mit Plausible. Was Sie in eine Pilotanfrage schreiben, speichern wir nur für dieses studentische Projekt und löschen es spätestens am {LOESCHDATUM}. Ihre E-Mail-Adresse im Newsletter-Formular speichern wir gar nicht, denn es gibt keinen Newsletter.
+  </div>
+
+  <h2>1. Wer verantwortlich ist</h2>
+  <p>Verantwortlich im Sinne der Datenschutz-Grundverordnung (DSGVO) ist das Projektteam NEXLOOP:</p>
+  <address>
+    {TEAM.join(', ')}<br />
+    {ANSCHRIFT.map((zeile) => <>{zeile}<br /></>)}
+    E-Mail: <a href={`mailto:${MAIL.allgemein}`}>{MAIL.allgemein}</a>
+  </address>
+  <p>NEXLOOP ist ein fiktives Gründungsprojekt im Kurs {KURS} an der Universität Paderborn. Die Website ist ein sogenannter Smoke-Test: Sie stellt ein geplantes Angebot vor, um zu messen, ob Hersteller, Recycler und Verbraucher daran Interesse haben. Einen Datenschutzbeauftragten müssen wir nicht benennen.</p>
+
+  <h2>2. Hosting und Auslieferung der Seite</h2>
+  <p>Die Seite wird über Cloudflare ausgeliefert (Cloudflare, Inc., 101 Townsend St., San Francisco, CA 94107, USA). Damit die Seite in Ihrem Browser ankommt, verarbeitet Cloudflare bei jedem Aufruf technische Daten: IP-Adresse, Zeitpunkt, aufgerufene Adresse, übertragene Datenmenge, Browser und Betriebssystem sowie die zuvor besuchte Seite, sofern Ihr Browser sie mitsendet. Cloudflare schützt die Seite außerdem vor Angriffen.</p>
+  <p>Rechtsgrundlage ist unser berechtigtes Interesse an einer sicheren und schnellen Auslieferung (Art. 6 Abs. 1 lit. f DSGVO). Cloudflare verarbeitet die Daten in unserem Auftrag (Art. 28 DSGVO). Dabei können Daten in die USA übertragen werden; Cloudflare ist nach dem EU-US Data Privacy Framework zertifiziert, auf dessen Angemessenheitsbeschluss sich die Übertragung stützt (Art. 45 DSGVO). Wir selbst werten diese Zugriffsdaten nicht personenbezogen aus. Mehr dazu in der <a href="https://www.cloudflare.com/de-de/privacypolicy/" rel="noopener">Datenschutzerklärung von Cloudflare</a>.</p>
+
+  <h2>3. Statistik mit Plausible Analytics</h2>
+  <p>Um zu verstehen, welche Seiten und Angebote Interesse wecken, nutzen wir Plausible Analytics (Plausible Insights OÜ, Västriku tn 2, 50403 Tartu, Estland). Plausible setzt keine Cookies und speichert nichts auf Ihrem Gerät. Ihre IP-Adresse wird nicht gespeichert: Sie wird nur kurz zusammen mit Browserkennung, Domain und einem täglich wechselnden Zufallswert zu einer Kennung verrechnet, die nach 24 Stunden nicht mehr zuzuordnen ist. Wiederkehrende Besuche an verschiedenen Tagen lassen sich so nicht verknüpfen.</p>
+  <p>Erfasst werden: aufgerufene Seite, verweisende Seite und Kampagnenparameter (zum Beispiel <span class="mono">utm_source</span>), Land und Region, Browser, Betriebssystem und Gerätetyp, Verweildauer und Scrolltiefe. Dazu zählen wir bestimmte Handlungen als anonyme Ereignisse, etwa Klicks auf Schaltflächen, das Absenden eines Formulars, die Wahl im Akku-Check und welche Seitenvariante angezeigt wurde. Was Sie in Formulare schreiben, geht nicht an Plausible.</p>
+  <p>Das Skript prüft beim Laden, ob im Speicher Ihres Browsers ein Merker <span class="mono">plausible_ignore</span> gesetzt ist. Diesen Merker setzen nur wir im Team, um unsere eigenen Besuche aus der Statistik zu nehmen. Bei Ihnen wird nichts geschrieben.</p>
+  <p>Die Daten liegen auf Servern in der EU (Rechenzentrum der Hetzner Online GmbH in Falkenstein, Deutschland). Plausible verarbeitet sie in unserem Auftrag; der Auftragsverarbeitungsvertrag ist Teil der Nutzungsbedingungen. Rechtsgrundlage ist unser berechtigtes Interesse, die Nachfrage nach der Geschäftsidee zu messen (Art. 6 Abs. 1 lit. f DSGVO). Wir löschen die Statistik nach Abschluss des Projekts, spätestens am {LOESCHDATUM}. Mehr dazu in der <a href="https://plausible.io/data-policy" rel="noopener">Datenrichtlinie von Plausible</a>.</p>
+
+  <h2>4. Pilotanfragen von Herstellern und Recyclern</h2>
+  <p>Wenn Sie eine Pilotanfrage abschicken, speichern wir Ihre Angaben: Firma, Rolle, E-Mail-Adresse, Ihre Antwort auf die Frage nach dem Beweggrund, freiwillige Angaben zu Preisvorstellungen, den gewählten Tarif und ob Sie Rückfragen erlauben. Dazu speichern wir, wann und auf welcher Seite Sie das Formular abgeschickt haben, welche Seitenvariante Sie gesehen haben und über welche Kampagne Sie gekommen sind (Kampagnenparameter wie <span class="mono">utm_source</span>). Ihre IP-Adresse speichern wir nicht. Die Daten liegen in einer Datenbank bei Cloudflare (Cloudflare D1) mit Speicherort in der EU, auf die nur das Projektteam Zugriff hat.</p>
+  <p>Wir nutzen die Angaben, um auszuwerten, welche Angebote und Preise auf Interesse stoßen (Art. 6 Abs. 1 lit. f DSGVO; unser berechtigtes Interesse ist die Prüfung der Geschäftsidee im Rahmen des Kurses). Nur wenn Sie Rückfragen ausdrücklich erlauben, schreiben wir Sie an und bitten um ein kurzes Gespräch (Art. 6 Abs. 1 lit. a DSGVO). Diese Einwilligung können Sie jederzeit per E-Mail widerrufen.</p>
+  <p>Nach dem Absenden erfahren Sie, dass NEXLOOP ein studentisches Testprojekt ist. Es entsteht kein Vertrag, und wir erheben nie Zahlungsdaten. Ergebnisse geben wir im Kurs nur zusammengefasst weiter, ohne Namen von Personen oder Firmen. Wir löschen alle Anfragen spätestens am {LOESCHDATUM}, auf Wunsch sofort.</p>
+
+  <h2>5. Akku-Check</h2>
+  <p>Im Akku-Check wählen Sie zwischen zwei Produkten und nennen auf Wunsch einen Grund. Ihre Wahl und Ihr Grund werden zusammen mit Seitenvariante, Zeitpunkt und Kampagnenparametern in derselben Datenbank gespeichert und als Ereignis in Plausible gezählt. Wir fragen dabei weder Namen noch E-Mail-Adresse ab, die Antworten lassen sich also keiner Person zuordnen. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Gelöscht wird spätestens am {LOESCHDATUM}.</p>
+
+  <h2>6. Newsletter-Formular</h2>
+  <p>Es gibt keinen Newsletter. Das Formular misst nur, wie viele Besucher sich anmelden würden. Wenn Sie es absenden, zählen wir das als anonymes Ereignis in Plausible. Ihre E-Mail-Adresse verlässt Ihren Browser nicht: Sie wird nicht an uns übertragen, nicht gespeichert und nicht angeschrieben. Direkt nach dem Absenden sehen Sie einen Hinweis darauf.</p>
+
+  <h2>7. Kontaktformular und E-Mail</h2>
+  <p>Wenn Sie uns über das Kontaktformular schreiben, speichern wir Ihren Namen (freiwillig), Ihre E-Mail-Adresse, Ihre Nachricht und den Zeitpunkt in der oben genannten Datenbank. Wenn Sie uns eine E-Mail schreiben, leitet Cloudflare Email Routing sie an das Postfach des Projektteams weiter. Wir nutzen Ihre Nachricht nur, um zu antworten (Art. 6 Abs. 1 lit. f DSGVO), und löschen sie spätestens am {LOESCHDATUM}.</p>
+  <p>Gegen Spam enthalten unsere Formulare ein unsichtbares Feld, das nur Bots ausfüllen. Dafür nutzen wir keinen externen Dienst und keine Cookies.</p>
+
+  <h2>8. Was es hier nicht gibt</h2>
+  <ul>
+    <li>keine Cookies und keinen Cookie-Banner</li>
+    <li>keine Werbe-Tracker, kein Google Analytics, kein Meta-Pixel</li>
+    <li>keine eingebetteten Inhalte von sozialen Netzwerken; Links zu unseren Profilen sind einfache Links</li>
+    <li>keine externen Schriften: Alle Schriften liegen auf unserem eigenen Server</li>
+    <li>keine automatisierten Entscheidungen und kein Profiling</li>
+  </ul>
+
+  <h2>9. Ihre Rechte</h2>
+  <p>Sie haben das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18) und Datenübertragbarkeit (Art. 20). Eine Einwilligung können Sie jederzeit für die Zukunft widerrufen (Art. 7 Abs. 3).</p>
+  <p><strong>Widerspruchsrecht:</strong> Soweit wir Daten auf Grundlage unseres berechtigten Interesses verarbeiten, können Sie aus Gründen, die sich aus Ihrer besonderen Situation ergeben, jederzeit widersprechen (Art. 21 DSGVO). Eine E-Mail an <a href={`mailto:${MAIL.allgemein}`}>{MAIL.allgemein}</a> genügt.</p>
+  <p>Sie können sich außerdem bei einer Datenschutz-Aufsichtsbehörde beschweren (Art. 77 DSGVO), zum Beispiel bei der für uns zuständigen Landesbeauftragten für Datenschutz und Informationsfreiheit Nordrhein-Westfalen, Kavalleriestraße 2–4, 40213 Düsseldorf, <a href="https://www.ldi.nrw.de/" rel="noopener">www.ldi.nrw.de</a>.</p>
+
+  <h2>10. Pflicht zur Angabe</h2>
+  <p>Sie müssen uns keine Daten geben. Ohne die Pflichtfelder einer Pilotanfrage können wir sie aber nicht auswerten oder beantworten.</p>
+
+  <p class="eyebrow">Stand: {STAND}</p>
+</Rechtsseite>

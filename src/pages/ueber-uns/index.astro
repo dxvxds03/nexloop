@@ -1,8 +1,24 @@
 ---
-// Gerüst aus dem Fundament. Ausbau im Arbeitspaket: Recht + Über uns
-import Site from '../../layouts/Site.astro';
-import PagePending from '../../components/PagePending.astro';
+import Rechtsseite from '../impressum/_Rechtsseite.astro';
+import { TEAM, KURS } from '../impressum/_angaben';
 ---
-<Site title="Über uns" segment="allgemein">
-  <PagePending title="Über uns" paket="Recht + Über uns" />
-</Site>
+<Rechtsseite title="Über uns" eyebrow="Das Team hinter NEXLOOP" description="NEXLOOP ist ein studentisches Gründungsprojekt an der Universität Paderborn: fünf Studierende, eine Idee für recyclinggerechte Batterien.">
+  <p>Batterien aus E-Autos, Speichern und Geräten werden in den nächsten Jahren in großer Zahl recycelt. Doch Recycler wissen oft nicht, was in einer Batterie steckt und wie sie gebaut ist. Und Hersteller, die ab 2031 Mindestanteile an Rezyklat einsetzen müssen (<a href="https://eur-lex.europa.eu/eli/reg/2023/1542/oj?locale=de" rel="noopener">Art. 8 EU-Batterieverordnung</a>), haben kaum Einfluss darauf, ob ihr eigenes Material zu ihnen zurückfindet.</p>
+  <p>NEXLOOP setzt genau dort an. Unser Siegel „Build for Recycling“ zeigt in Stufen, wie gut eine Batterie für das Recycling vorbereitet ist: von offenen Recyclingdaten bis zur recyclinggerechten Bauweise. Recycler bekommen Zugang zu den Daten, die sie für die Zerlegung und Rückgewinnung brauchen. So soll jede Batterie ihren Weg zurück finden.</p>
+
+  <div class="hinweis">
+    <strong>Ehrlich gesagt:</strong> NEXLOOP ist ein studentisches Gründungsprojekt im Kurs {KURS} an der Universität Paderborn. Das Unternehmen gibt es (noch) nicht. Mit dieser Website prüfen wir, ob Hersteller, Recycler und Verbraucher unsere Idee wirklich brauchen und was sie ihnen wert wäre. Wer eine Anfrage schickt, erfährt das direkt danach, und wir sammeln nie Zahlungsdaten.
+  </div>
+
+  <h2>Das Team</h2>
+  <p>Wir sind fünf Studierende der Universität Paderborn:</p>
+  <ul>
+    {TEAM.map((name) => <li>{name}</li>)}
+  </ul>
+
+  <h2>Wie wir arbeiten</h2>
+  <p>Bevor wir etwas bauen, fragen wir nach. Wir sprechen mit Recyclern, Forschungseinrichtungen und Batterieherstellern und testen unsere Annahmen an echten Rückmeldungen. Diese Website ist Teil davon: Sie zeigt das geplante Angebot so, wie es eines Tages aussehen könnte, und misst, welche Teile davon auf Interesse stoßen.</p>
+
+  <h2>Mitmachen</h2>
+  <p>Sie arbeiten in der Batterieherstellung, im Recycling oder forschen dazu und möchten uns Ihre Sicht schildern? Wir freuen uns über ein kurzes Gespräch. Schreiben Sie uns über die <a href="/kontakt/">Kontaktseite</a>.</p>
+</Rechtsseite>
