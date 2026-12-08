@@ -4,6 +4,7 @@
 import Site from '../../layouts/Site.astro';
 import Seal from '../../components/Seal.astro';
 import Cta from '../../components/Cta.astro';
+import PhotoHero from '../../components/PhotoHero.astro';
 import NewsletterForm from '../../components/NewsletterForm.astro';
 import { PLANS, eur } from './_tarife';
 
@@ -65,30 +66,24 @@ const jsonLd = {
   jsonLd={jsonLd}
 >
   <!-- Hero (Test T1, drei Varianten) -->
-  <section class="hero">
-    <div class="wrap hero-grid">
-      <div class="hero-copy">
-        <p class="eyebrow">Für Batteriehersteller, OEMs und Verbauer</p>
-        {heroes.map((h) => (
-          <div class="hero-variant" data-only={h.v}>
-            <h1>{h.h1[0]} <span class="mark">{h.h1[1]}</span></h1>
-            <p class="lede">{h.lede}</p>
-          </div>
-        ))}
-        <div class="actions">
-          <Cta href="/hersteller/pilot/" id="hersteller-hero-pilot" pos="hero">Pilotplatz anfragen</Cta>
-          <Cta href="/hersteller/preise/" id="hersteller-hero-preise" pos="hero" variant="ghost" arrow={false}>Preise ansehen</Cta>
-        </div>
-        <p class="small">Level 1 zum Start kostenlos. Unverbindlich, keine Zahlungsdaten.</p>
+  <PhotoHero image="hero-hersteller">
+    <p class="eyebrow">Für Batteriehersteller, OEMs und Verbauer</p>
+    {heroes.map((h) => (
+      <div class="hero-variant" data-only={h.v}>
+        <h1>{h.h1[0]} <span class="mark">{h.h1[1]}</span></h1>
+        <p class="lede">{h.lede}</p>
       </div>
-      <div class="hero-visual" aria-hidden="true">
-        <div class="disc"></div>
-        <div class="seal-main"><Seal level={2} size={320} /></div>
-        <div class="seal-b"><Seal level={3} size={140} /></div>
-        {heroes.map((h) => <span class="data-pill tag" data-only={h.v}>{h.pill}</span>)}
-      </div>
+    ))}
+    <div class="actions">
+      <Cta href="/hersteller/pilot/" id="hersteller-hero-pilot" pos="hero">Pilotplatz anfragen</Cta>
+      <Cta href="/hersteller/preise/" id="hersteller-hero-preise" pos="hero" variant="ghost" arrow={false}>Preise ansehen</Cta>
     </div>
-  </section>
+    <p class="small">Level 1 zum Start kostenlos. Unverbindlich, keine Zahlungsdaten.</p>
+    <Fragment slot="facts">
+      <div class="fact"><b>2031</b><span>Mindestanteile an Rezyklat in neuen Batterien werden Pflicht.</span></div>
+      <div class="fact fact-seal"><Seal level={2} size={64} /><span>Siegel in vier Stufen, Level 1 kostenlos.</span></div>
+    </Fragment>
+  </PhotoHero>
 
   <!-- Nutzen -->
   <section class="section-tight">
@@ -226,6 +221,8 @@ const jsonLd = {
 </Site>
 
 <style>
+  .fact-seal { grid-template-columns: 64px 1fr; align-items: center; gap: 12px }
+
   .hero { padding-block: clamp(48px, 7vw, 96px) clamp(40px, 5vw, 64px); overflow: hidden }
   .hero-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(32px, 5vw, 64px); align-items: center }
   .hero-copy { display: grid; gap: 24px }

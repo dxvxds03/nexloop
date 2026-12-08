@@ -7,6 +7,7 @@
 // Die Seite des Siegel-Akkus (links/rechts) wird je Besuch zufällig gezogen, um Positionseffekte auszugleichen.
 // Nichts davon geht an D1: Wahl und Grund sind nur anonyme Plausible-Events (so steht es im Datenschutz).
 import Site from '../../layouts/Site.astro';
+import PhotoHero from '../../components/PhotoHero.astro';
 import Seal from '../../components/Seal.astro';
 import Akku from './_Akku.astro';
 import { ARME, GRUNDPREIS, euro } from './_preise';
@@ -48,13 +49,12 @@ const description =
   experiment="t3"
   headerCta={{ href: '#check', label: 'Akku-Check starten', id: 'akku-check-header-start' }}
 >
-  <section class="section-tight intro">
-    <div class="wrap section-head">
-      <p class="eyebrow">Akku-Check · 30 Sekunden</p>
-      <h1>Welchen Akku würdest du <span class="mark">kaufen?</span></h1>
-      <p class="lede">Stell dir vor, der Akku deines E-Bikes ist am Ende und du brauchst Ersatz. Im Shop findest du zwei passende Modelle. Welchen nimmst du?</p>
-    </div>
-  </section>
+  <PhotoHero image="hero-akku-check" size="m">
+    <p class="eyebrow">Akku-Check · 30 Sekunden</p>
+    <h1>Welchen Akku würdest du <span class="mark">kaufen?</span></h1>
+    <p class="lede">Stell dir vor, der Akku deines E-Bikes ist am Ende und du brauchst Ersatz. Im Shop findest du zwei passende Modelle. Welchen nimmst du?</p>
+    <div class="actions"><a class="btn btn-primary btn-lg" href="#check" data-cta="akku-check-hero-start" data-cta-pos="hero">Zum Vergleich<span class="arr" aria-hidden="true">↓</span></a></div>
+  </PhotoHero>
 
   <section id="check" class="section-tight bg-mist check">
     <div class="wrap">
