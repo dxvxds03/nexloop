@@ -22,15 +22,13 @@ const jsonLd = {
         <h1>Batterien im <span class="mark">Kreislauf.</span></h1>
         <p class="lede">Was die EU-Batterieverordnung verlangt und was das für Hersteller, Recycler und alle mit Akku heißt.</p>
       </div>
-      <div class="grid g3 posts">
-        {posts.map((p) => (
-          <a class="pcard stack post" href={`/blog/${p.id}/`} data-cta={`wissen-liste-${p.id}`} data-cta-pos="liste">
-            {p.data.image && <img class="thumb" src={p.data.image.replace('-1600.webp', '-800.webp')} alt="" width="800" height="500" loading="lazy" decoding="async">}
-            <div class="pcard-body">
-              <h2 class="h3">{p.data.title}</h2>
-              <p>{p.data.teaser ?? p.data.description}</p>
-              <span class="go" aria-hidden="true">→</span>
-            </div>
+      <div class="mag">
+        {posts.map((p, k) => (
+          <a class:list={['post', { big: k < 2 }]} href={`/blog/${p.id}/`} data-cta={`wissen-liste-${p.id}`} data-cta-pos="liste">
+            {p.data.image && <span class="pic"><img src={k < 2 ? p.data.image : p.data.image.replace('-1600.webp', '-800.webp')} alt="" width="1600" height="1000" loading={k < 2 ? 'eager' : 'lazy'} decoding="async"></span>}
+            <h2>{p.data.title}</h2>
+            {k < 2 && <p>{p.data.teaser ?? p.data.description}</p>}
+            <span class="more">Weiterlesen <span aria-hidden="true">→</span></span>
           </a>
         ))}
       </div>
@@ -40,12 +38,19 @@ const jsonLd = {
 </Site>
 
 <style>
-  .posts { align-items: stretch }
-  .post { text-decoration: none; color: inherit; transition: transform .2s ease; display: grid; grid-template-rows: auto 1fr; align-content: stretch }
-  .post:hover { transform: translateY(-3px) }
-  .post .thumb { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 18px; display: block }
-  .post .pcard-body { display: grid; gap: 10px; align-content: start !important; justify-content: stretch; position: relative; padding-bottom: 44px }
-  .post h2 { margin: 0; text-transform: none; font-size: clamp(19px, 1.7vw, 23px); letter-spacing: -0.015em; line-height: 1.2 }
-  .post p { margin: 0; color: var(--muted) }
-  .post .go { position: absolute; bottom: 0; right: 0; width: 36px; height: 36px; border-radius: 50%; background: var(--ink); color: var(--lime); display: grid; place-items: center }
+  .mag { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(40px, 4vw, 56px) clamp(20px, 2.4vw, 32px) }
+  .post { grid-column: span 1; display: grid; gap: 14px; align-content: start; text-decoration: none; color: inherit }
+  .post.big { grid-column: span 2 }
+  .pic { display: block; overflow: hidden; border-radius: 22px; aspect-ratio: 4 / 3 }
+  .post.big .pic { aspect-ratio: 16 / 10 }
+  .pic img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s ease }
+  .post:hover .pic img { transform: scale(1.04) }
+  .post h2 { margin: 6px 0 0; text-transform: none; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.22; letter-spacing: -0.015em }
+  .post.big h2 { font-size: clamp(24px, 2.3vw, 32px); letter-spacing: -0.025em }
+  .post p { margin: 0; color: var(--muted); max-width: 52ch }
+  .more { font-weight: 700; font-size: 14px; text-transform: uppercase; letter-spacing: .06em }
+  .more span { display: inline-block; transition: transform .2s }
+  .post:hover .more span { transform: translateX(4px) }
+  @media (max-width: 1000px) { .mag { grid-template-columns: repeat(2, 1fr) } .post.big { grid-column: span 2 } }
+  @media (max-width: 640px) { .mag { grid-template-columns: 1fr } .post.big, .post { grid-column: auto } }
 </style>

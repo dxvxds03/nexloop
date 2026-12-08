@@ -219,13 +219,13 @@ const serviceLd = {
   </section>
 
   <!-- Abschluss -->
-  <section class="section bg-ink">
+  <section class="section bg-lime">
     <div class="wrap closing">
       <div class="section-head" style="margin-bottom:0">
         <h2>Testen Sie NEXLOOP mit Ihrem Material.</h2>
         <p class="lede">Erzählen Sie uns in zwei Minuten, was Sie verarbeiten und was Ihnen fehlt. Wir melden uns innerhalb von zwei Werktagen.</p>
         <div class="actions">
-          <Cta href="/recycler/pilot/" id="recycler-ende-pilot" pos="ende">Jetzt anfragen</Cta>
+          <Cta href="/recycler/pilot/" id="recycler-ende-pilot" pos="ende" variant="dark">Jetzt anfragen</Cta>
         </div>
       </div>
     </div>
@@ -315,6 +315,7 @@ const serviceLd = {
 
   .closing { display: grid; grid-template-columns: 1fr; gap: clamp(32px, 5vw, 72px); align-items: end }
   .closing :global(.btn-ghost) { color: var(--white); border-color: rgba(255,255,255,.4) }
+  .closing .lede { color: var(--ink) }
   .nl-box { display: grid; gap: 10px; border-top: 1px solid rgba(255,255,255,.2); padding-top: 24px }
   @media (max-width: 860px) { .closing { grid-template-columns: 1fr } }
 </style>
