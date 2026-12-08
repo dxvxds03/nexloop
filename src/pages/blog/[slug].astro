@@ -5,7 +5,7 @@
 import Site from '../../layouts/Site.astro';
 import Cta from '../../components/Cta.astro';
 import { getCollection, getEntry, render } from 'astro:content';
-import { articleJsonLd, SEGMENT_LABEL } from './_jsonld';
+import { articleJsonLd } from './_jsonld';
 import { SITE } from '../../lib/site';
 
 export async function getStaticPaths() {
@@ -28,12 +28,7 @@ const iso = (date: Date) => date.toISOString().slice(0, 10);
 
   <article class="section" data-article={post.id}>
     <div class="wrap">
-      <nav class="crumbs small" aria-label="Brotkrumen"><a href="/blog/">Blog</a> <span aria-hidden="true">/</span> {SEGMENT_LABEL[d.segment]}</nav>
       <header class="head">
-        <p class="eyebrow">
-          {SEGMENT_LABEL[d.segment]} · <time datetime={iso(d.date)}>{fmt(d.date)}</time>
-          {d.readingMinutes && <> · {d.readingMinutes} Min. Lesezeit</>}
-        </p>
         <h1>{d.title}</h1>
         {d.teaser && <p class="lede">{d.teaser}</p>}
         <p class="byline">Von <strong>{d.author}</strong></p>
@@ -93,7 +88,6 @@ const iso = (date: Date) => date.toISOString().slice(0, 10);
           {related.map((p) => (
             <a class="card card-link" href={`/blog/${p!.id}/`} data-cta={`wissen-weiterlesen-${p!.id}`} data-cta-pos="weiterlesen">
               {p!.data.image && <img class="thumb" src={p!.data.image} alt="" width="800" height="450" loading="lazy" decoding="async">}
-              <span class="eyebrow">{SEGMENT_LABEL[p!.data.segment]}</span>
               <h3>{p!.data.title}</h3>
               <p>{p!.data.teaser ?? p!.data.description}</p>
             </a>
