@@ -37,9 +37,9 @@ const timeline = [
   <PhotoHero image="schrott-halle" alt="" wordmark size="xl" pos="50% 40%">
     <h1>Jede Batterie kennt ihren Weg zurück.</h1>
     <div class="actions who">
-      <Cta href="/hersteller/" id="home-hero-hersteller" pos="hero" size="md">Ich bin Hersteller</Cta>
-      <Cta href="/recycler/" id="home-hero-recycler" pos="hero" size="md">Ich bin Recycler</Cta>
-      <Cta href="/verbraucher/" id="home-hero-verbraucher" pos="hero" size="md">Ich bin Verbraucher</Cta>
+      <Cta href="/hersteller/" id="home-hero-hersteller" pos="hero">Ich bin Hersteller</Cta>
+      <Cta href="/recycler/" id="home-hero-recycler" pos="hero">Ich bin Recycler</Cta>
+      <Cta href="/verbraucher/" id="home-hero-verbraucher" pos="hero">Ich bin Verbraucher</Cta>
     </div>
   </PhotoHero>
 
@@ -244,8 +244,8 @@ const timeline = [
   .end-band { display: grid; gap: 28px }
   .end-band h2 { margin: 0; font-size: clamp(40px, 6vw, 84px) }
   .end-ctas { display: flex; flex-wrap: wrap; gap: 12px }
-  .who { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 10px }
-  .who :global(.btn) { justify-content: space-between; width: 100% }
-  @media (max-width: 900px) { .who { grid-template-columns: 1fr } }
+  .who { display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 12px; justify-self: start; margin-top: 6px }
+  .who :global(.btn) { justify-content: space-between; gap: 18px }
+  @media (max-width: 900px) { .who { grid-auto-flow: row; justify-self: stretch } }
   @media (max-width: 640px) { .who :global(.btn) { width: 100%; justify-content: space-between } }
 </style>

@@ -1,12 +1,30 @@
 ---
-import Rechtsseite from '../impressum/_Rechtsseite.astro';
+// Kontakt (David, 08.12.): schlicht, aber gestaltet. Kein Formular, nur E-Mail und „Jetzt anfragen“.
+import Site from '../../layouts/Site.astro';
+import Foto from '../../components/Foto.astro';
 import { MAIL } from '../impressum/_angaben';
 ---
-<Rechtsseite title="Kontakt" description="So erreichen Sie das Team von NEXLOOP per E-Mail.">
-  <p class="mail-big"><a href={`mailto:${MAIL.allgemein}`} data-cta="kontakt-mail" data-cta-pos="kontakt">{MAIL.allgemein}</a></p>
-</Rechtsseite>
+<Site title="Kontakt" description="So erreichen Sie das Team von NEXLOOP per E-Mail.">
+  <section class="section-tight">
+    <div class="wrap kontakt">
+      <div class="k-copy">
+        <h1>Sprechen Sie <span class="mark">uns an.</span></h1>
+        <p class="lede">Fragen zum Siegel, zu Recyclingdaten oder zum Projekt? Wir antworten in der Regel innerhalb von zwei Werktagen.</p>
+        <a class="k-mail" href={`mailto:${MAIL.allgemein}`} data-cta="kontakt-mail" data-cta-pos="kontakt">{MAIL.allgemein}</a>
+        <div class="actions"><a class="btn btn-primary btn-lg" href="/anfrage/" data-cta="kontakt-anfragen" data-cta-pos="kontakt">Jetzt anfragen<span class="arr" aria-hidden="true">→</span></a></div>
+      </div>
+      <Foto name="labor-laptop" class="k-img" />
+    </div>
+  </section>
+</Site>
 <style>
-  .mail-big { font-size: clamp(26px, 3.6vw, 44px); font-weight: 700; letter-spacing: -0.02em; margin: 8px 0 0 }
-  .mail-big a { text-decoration: none; color: var(--ink) }
-  .mail-big a:hover { color: var(--leaf, #2E7D4F) }
+  .kontakt { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 96px); align-items: center; min-height: 64vh }
+  .k-copy { display: grid; gap: 22px; align-content: center }
+  .k-copy h1 { margin: 0; font-size: clamp(42px, 6vw, 88px) }
+  .k-copy .lede { margin: 0; max-width: 44ch }
+  .k-mail { justify-self: start; font-size: clamp(24px, 2.6vw, 36px); font-weight: 700; letter-spacing: -0.02em; color: var(--ink); text-decoration: none; padding: 14px 24px; border-radius: 999px; background: var(--mist); transition: background .2s }
+  .k-mail:hover { background: var(--lime) }
+  .k-copy .actions { margin-top: 6px }
+  .kontakt :global(.k-img) { border-radius: var(--r-xl); aspect-ratio: 4 / 5; height: 100%; max-height: 680px }
+  @media (max-width: 900px) { .kontakt { grid-template-columns: 1fr; min-height: 0 } .kontakt :global(.k-img) { aspect-ratio: 16 / 10 } .k-mail { font-size: 21px; padding: 12px 18px } }
 </style>
