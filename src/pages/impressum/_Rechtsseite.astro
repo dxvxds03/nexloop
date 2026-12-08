@@ -1,0 +1,24 @@
+---
+// Textseite für Impressum, Datenschutz, Über uns und Kontakt (Paket 6).
+import Site from '../../layouts/Site.astro';
+interface Props { title: string; description: string; eyebrow?: string; lede?: string }
+const { title, description, eyebrow, lede } = Astro.props;
+---
+<Site title={title} description={description} segment="allgemein">
+  <section class="section-tight">
+    <div class="wrap">
+      <div class="section-head">
+        {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+        <h1>{title}</h1>
+        {lede && <p class="lede">{lede}</p>}
+      </div>
+      <article class="prose recht"><slot /></article>
+    </div>
+  </section>
+</Site>
+
+<style>
+  .recht :global(address) { font-style: normal }
+  .recht :global(.hinweis) { background: var(--mist); color: var(--ink); border-left: 4px solid var(--lime); border-radius: var(--r-s); padding: 16px 20px }
+  .recht :global(.mono) { font-family: var(--f-mono); font-size: .92em }
+</style>

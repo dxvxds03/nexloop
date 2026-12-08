@@ -1,8 +1,34 @@
 ---
-// Gerüst aus dem Fundament. Ausbau im Arbeitspaket: Recht + Über uns
-import Site from '../../layouts/Site.astro';
-import PagePending from '../../components/PagePending.astro';
+import Rechtsseite from './_Rechtsseite.astro';
+import { TEAM, ANSCHRIFT, MAIL, KURS } from './_angaben';
 ---
-<Site title="Impressum" segment="allgemein">
-  <PagePending title="Impressum" paket="Recht + Über uns" />
-</Site>
+<Rechtsseite title="Impressum" eyebrow="Anbieterkennzeichnung" description="Impressum von nexloop.eu: Angaben nach § 5 DDG und § 18 Abs. 2 MStV zum studentischen Projekt NEXLOOP an der Universität Paderborn.">
+  <div class="hinweis">
+    <strong>NEXLOOP ist ein studentisches Testprojekt.</strong> Die Website entsteht im Kurs {KURS} an der Universität Paderborn. Es gibt kein Unternehmen NEXLOOP, und über diese Seite werden keine Produkte verkauft und keine Verträge geschlossen. Tarife, Preise und Anfrageformulare dienen dazu, das Interesse an der Geschäftsidee zu messen.
+  </div>
+
+  <h2>Angaben gemäß § 5 DDG</h2>
+  <p>NEXLOOP, ein Projektteam aus</p>
+  <ul>
+    {TEAM.map((name) => <li>{name}</li>)}
+  </ul>
+  <address>
+    {ANSCHRIFT.map((zeile) => <>{zeile}<br /></>)}
+  </address>
+  <p>Weil NEXLOOP ein Studienprojekt ist, bitten wir darum, uns per E-Mail statt per Post zu schreiben.</p>
+
+  <h2>Kontakt</h2>
+  <p>E-Mail: <a href={`mailto:${MAIL.allgemein}`}>{MAIL.allgemein}</a></p>
+
+  <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
+  <p>{TEAM.join(', ')}, Anschrift wie oben.</p>
+
+  <h2>Haftung für Inhalte</h2>
+  <p>Wir erstellen die Inhalte dieser Seite mit Sorgfalt. Weil NEXLOOP ein Lehr- und Testprojekt ist, beschreiben die Seiten ein geplantes Angebot und kein bestehendes. Fachliche Angaben, etwa zur EU-Batterieverordnung, ersetzen keine Rechts- oder Fachberatung.</p>
+
+  <h2>Haftung für Links</h2>
+  <p>Diese Seite verlinkt auf Websites Dritter. Für deren Inhalte sind ausschließlich deren Betreiber verantwortlich. Zum Zeitpunkt der Verlinkung haben wir keine Rechtsverstöße erkannt. Sollten wir von einem Verstoß erfahren, entfernen wir den Link.</p>
+
+  <h2>Urheberrecht</h2>
+  <p>Texte, Grafiken und das Siegel „Build for Recycling“ auf dieser Seite hat das Projektteam selbst erstellt. Eine Weiterverwendung außerhalb des privaten Gebrauchs bitte vorher per E-Mail anfragen.</p>
+</Rechtsseite>
