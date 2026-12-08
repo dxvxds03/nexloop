@@ -326,3 +326,5 @@ main > section:last-child { margin-bottom: 0 }
   50% { transform: translate3d(6%, calc(var(--gy, 0) * 1px - 3%), 0) rotate(8deg) scale(1.08) }
   100% { transform: translate3d(-5%, calc(var(--gy, 0) * 1px + 4%), 0) rotate(-6deg) scale(1.03) }
 }
+.ph-copy:has(> .who) { justify-self: start; width: fit-content; max-width: 100% }
+@media (min-width: 901px) { .ph-wm .ph-copy h1 { font-size: clamp(38px, 6.4vw, 94px) !important } }

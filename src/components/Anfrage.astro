@@ -1,0 +1,29 @@
+---
+// Ziel aller „Jetzt anfragen“-Buttons (David, 08.12.): kein Formular, nur der Klick zählt.
+// Zählt einmal das Event „anfrage“ mit von (Seite/Zielgruppe) und plan (falls ?plan= gesetzt).
+import Site from '../layouts/Site.astro';
+import type { Segment } from '../lib/site';
+interface Props { von: string; segment?: Segment }
+const { von, segment = 'allgemein' } = Astro.props;
+---
+<Site title="Anfrage" segment={segment} noindex>
+  <section class="section bg-lime glow anfrage" data-von={von}>
+    <div class="wrap">
+      <h1>Danke für Ihr Interesse.</h1>
+      <p class="lede">NEXLOOP ist ein studentisches Projekt an der Universität Paderborn. Mit Ihrem Klick helfen Sie uns zu messen, wie groß das Interesse an unserem Siegel ist. Ein buchbares Angebot gibt es noch nicht.</p>
+      <div class="actions"><a class="btn btn-dark btn-lg" href="/" data-cta={`anfrage-${von}-start`} data-cta-pos="anfrage">Zur Startseite<span class="arr" aria-hidden="true">→</span></a></div>
+    </div>
+  </section>
+</Site>
+<script>
+  import { track } from '../lib/track';
+  const el = document.querySelector<HTMLElement>('.anfrage')!;
+  const plan = new URLSearchParams(location.search).get('plan') || '';
+  track('anfrage', { von: el.dataset.von || '', ...(plan ? { plan } : {}) });
+</script>
+<style>
+  .anfrage { min-height: 62vh; display: grid; align-items: center }
+  .anfrage h1 { font-size: clamp(44px, 7vw, 104px); margin: 0 0 24px; max-width: 14ch }
+  .anfrage .lede { color: var(--ink); max-width: 56ch }
+  .anfrage .actions { margin-top: 32px }
+</style>
