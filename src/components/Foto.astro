@@ -18,8 +18,8 @@ if (has(`${name}-1600.webp`)) {
   const ext = ['webp', 'jpg', 'jpeg', 'png'].find((e) => has(`${name}.${e}`));
   if (ext) src = `/bilder/fotos/${name}.${ext}`;
 }
-// Alt-Text: ausdrücklich übergeben, sonst leer (dekorativ). alt="auto" nimmt den Text aus fotos.json.
-const altText = alt === 'auto' ? (fotos.find((f) => f.datei === name)?.alt ?? '') : (alt ?? '');
+// Alt-Text: ausdrücklich übergeben (alt="" = dekorativ), sonst der Text aus fotos.json (auch bei alt="auto").
+const altText = alt === undefined || alt === 'auto' ? (fotos.find((f) => f.datei === name)?.alt ?? '') : alt;
 ---
 {src ? (
   <div class:list={['foto', cls]} style={style}>
