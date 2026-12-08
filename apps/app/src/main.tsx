@@ -13,15 +13,23 @@ const VIEW_PATH: Record<View, string> = {
 const viewFromPath = (p: string): View =>
   (Object.entries(VIEW_PATH).sort((a, b) => b[1].length - a[1].length).find(([, path]) => p.startsWith(path))?.[0] as View) ?? 'leitstand';
 
+/** Safari verliert das Favicon nach pushState/popstate; Icon-Links neu einhängen holt es zurück. */
+const refreshIcons = () =>
+  document.querySelectorAll<HTMLLinkElement>('link[rel~="icon"]').forEach((l) => {
+    const c = l.cloneNode() as HTMLLinkElement;
+    l.remove();
+    document.head.appendChild(c);
+  });
+
 /** App direkt (ohne Präsentation): Ansicht wird in der Adresse gespiegelt. */
 function UrlSync() {
   const { s, d } = useStore();
   useEffect(() => {
     const want = VIEW_PATH[s.view];
-    if (location.pathname !== want) history.pushState(null, '', want);
+    if (location.pathname !== want) { history.pushState(null, '', want); refreshIcons(); }
   }, [s.view]);
   useEffect(() => {
-    const on = () => d({ type: 'go', view: viewFromPath(location.pathname) });
+    const on = () => { d({ type: 'go', view: viewFromPath(location.pathname) }); refreshIcons(); };
     addEventListener('popstate', on);
     return () => removeEventListener('popstate', on);
   }, []);
