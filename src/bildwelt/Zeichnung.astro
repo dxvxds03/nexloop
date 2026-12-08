@@ -1,0 +1,24 @@
+---
+// Bindet eine technische Zeichnung aus public/bilder/zeichnungen/ als Inline-SVG ein,
+// damit die CI-Schriften (Bricolage, IBM Plex Mono) der Seite greifen. Alt-Text kommt aus zeichnungen.json.
+// Nutzung: <Zeichnung name="recyclingprozess-lfp" />  oder dekorativ: <Zeichnung name="…" dekorativ />
+import katalog from './zeichnungen.json';
+interface Props { name: string; dekorativ?: boolean; class?: string; maxWidth?: string }
+const { name, dekorativ = false, class: cls = '', maxWidth } = Astro.props;
+const dateien = import.meta.glob('/public/bilder/zeichnungen/*.svg', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
+const roh = dateien[`/public/bilder/zeichnungen/${name}.svg`];
+const eintrag = katalog.find((k) => k.datei === name);
+if (!roh || !eintrag) throw new Error(`Zeichnung „${name}“ fehlt. Bauen mit: node scripts/bildwelt/bauen.mjs`);
+let svg = roh.replace(/ width="\d+" height="\d+"/, '');
+if (dekorativ) svg = svg.replace('role="img"', 'aria-hidden="true" focusable="false"').replace(/ aria-label="[^"]*"/, '').replace(/<title>.*?<\/title><desc>.*?<\/desc>/s, '');
+else svg = svg.replace(/ aria-label="[^"]*"/, ` aria-label="${eintrag.alt.replace(/"/g, '&quot;')}"`);
+---
+<figure class:list={['zeichnung', cls]} style={maxWidth ? `max-width:${maxWidth}` : undefined}>
+  <Fragment set:html={svg} />
+  <slot />
+</figure>
+<style>
+  .zeichnung { margin: 0; width: 100% }
+  .zeichnung :global(svg) { display: block; width: 100%; height: auto }
+  .zeichnung :global(figcaption) { font-family: var(--f-mono); font-size: 13px; color: var(--muted); margin-top: 10px }
+</style>

@@ -11,6 +11,8 @@ keywords:
 date: "2026-12-21"
 updated: "2026-12-21"
 author: "David Schander"
+image: "/img/wissen/built-for-recycling-siegel.webp"
+imageAlt: "Batteriepack in Frontansicht mit dem Siegel Built for Recycling Level 3 auf silbern glitzernder Folie, daneben Modellnummer, Link zum Datensatz und QR-Code."
 readingMinutes: 6
 teaser: "Ein Siegel in vier Stufen, das zeigt, ob eine Batterie fürs Recycling dokumentiert, in einen Rücklauf eingebunden oder sogar dafür gebaut ist."
 related: ["batteriepass-2027", "rezyklatanteil-batterien-2031", "e-bike-akku-entsorgen"]
