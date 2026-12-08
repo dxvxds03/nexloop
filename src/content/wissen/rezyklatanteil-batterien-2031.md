@@ -10,7 +10,7 @@ keywords:
   secondary: ["Rezyklatquote Batterieverordnung", "Mindestrezyklatanteil 2031", "recycled content Batterie", "Batterieverordnung Artikel 8", "Rezyklat Lithium Kobalt Nickel"]
 date: "2026-12-21"
 updated: "2026-12-21"
-author: "NEXLOOP Redaktion"
+author: "David Schander"
 readingMinutes: 7
 teaser: "Ab August 2031 schreibt die EU Mindestanteile an recyceltem Kobalt, Lithium und Nickel vor. Wer das Material dann sicher haben will, muss den Rückweg seiner Batterien heute organisieren."
 related: ["batteriepass-2027", "lithium-recycling-quote", "build-for-recycling-siegel"]

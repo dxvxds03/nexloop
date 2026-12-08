@@ -10,7 +10,7 @@ keywords:
   secondary: ["Build for Recycling", "Siegel recyclingfähige Batterie", "Batterie Recyclingfähigkeit", "Design for Recycling Batterie", "recyclinggerechte Batterie"]
 date: "2026-12-21"
 updated: "2026-12-21"
-author: "NEXLOOP Redaktion"
+author: "David Schander"
 readingMinutes: 6
 teaser: "Ein Siegel in vier Stufen, das zeigt, ob eine Batterie fürs Recycling dokumentiert, in einen Rücklauf eingebunden oder sogar dafür gebaut ist."
 related: ["batteriepass-2027", "rezyklatanteil-batterien-2031", "e-bike-akku-entsorgen"]

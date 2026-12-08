@@ -19,7 +19,9 @@ const wissen = defineCollection({
     teaser: z.string().optional(),
     hypotheses: z.array(z.string()).default([]),
     keywords: z.object({ primary: z.string(), secondary: z.array(z.string()).default([]) }).optional(),
-    author: z.string().default('NEXLOOP Redaktion'),
+    author: z.string(),               // Teammitglied (Namen wie in src/pages/impressum/_angaben.ts)
+    image: z.string().startsWith('/').optional(),   // Artikelbild unter public/, z. B. /img/wissen/<slug>.webp (16:9, mind. 1600 px breit)
+    imageAlt: z.string().optional(),  // Pflicht, sobald image gesetzt ist
     related: z.array(z.string()).default([]),
     cta: z
       .object({
@@ -36,7 +38,7 @@ const wissen = defineCollection({
     sources: z
       .array(z.object({ title: z.string(), publisher: z.string(), url: z.string().url(), date: z.string() }))
       .default([]),
-  }),
+  }).refine((d) => !d.image || !!d.imageAlt, { message: 'imageAlt fehlt zum Artikelbild', path: ['imageAlt'] }),
 });
 
 export const collections = { wissen };
