@@ -274,3 +274,54 @@ main > section:last-child { margin-bottom: 0 }
   [class="wrap"] > .section-head > *, .section-head.split > *, [class="wrap section-head"] > * { grid-column: 1; max-width: 26ch }
   [class="wrap"] > .section-head > .lede, .section-head.split > .lede, [class="wrap section-head"] > .lede { max-width: 60ch }
 }
+
+/* v3.1 (David 08.12. spät): fetter, einfacher Pfeil in allen Buttons */
+.btn .arr, .go { font-size: 0 !important; color: inherit; display: flex !important; align-items: center; justify-content: center }
+.btn .arr::before, .go::before { content: ""; display: block; width: 23px; height: 23px; background: var(--arr, currentColor);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h15M13 5.5l6.5 6.5-6.5 6.5'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h15M13 5.5l6.5 6.5-6.5 6.5'/%3E%3C/svg%3E") center / contain no-repeat }
+.btn .arr { color: var(--lime) }
+.btn-dark .arr { color: var(--ink) }
+.btn-ghost .arr { color: var(--white) }
+.on-dark .btn-ghost .arr, .bg-ink .btn-ghost .arr { color: var(--ink) }
+.go { color: var(--lime) }
+.btn:not(.btn-lg) .arr::before { width: 19px; height: 19px }
+.btn .arr.down::before { transform: rotate(90deg) }
+.btn:hover .arr.down { transform: translateY(2px) }
+
+/* Animationen: nur wenn JS läuft und Bewegung erlaubt ist (src/lib/motion.ts) */
+.motion .rv { opacity: 0; transform: translateY(22px); transition: opacity .7s cubic-bezier(.2,.7,.2,1) var(--rv-d, 0ms), transform .7s cubic-bezier(.2,.7,.2,1) var(--rv-d, 0ms) }
+.motion .rv.in { opacity: 1; transform: none }
+@media (prefers-reduced-motion: no-preference) {
+  .ph .ph-img { animation: ph-zoom 2.4s cubic-bezier(.2,.7,.2,1) both }
+  .ph .ph-copy > *, .ph .ph-mark { animation: ph-up .9s cubic-bezier(.2,.7,.2,1) both }
+  .ph .ph-copy > :nth-child(2) { animation-delay: .12s }
+  .ph .ph-copy > :nth-child(3) { animation-delay: .24s }
+  .ph .ph-copy > :nth-child(4) { animation-delay: .36s }
+  .pcard .foto img, .pcard .foto, .pcard img { transition: transform .6s cubic-bezier(.2,.7,.2,1) }
+  a.pcard:hover .foto img, a.pcard:hover img { transform: scale(1.04) }
+}
+@keyframes ph-zoom { from { transform: scale(1.08) } to { transform: none } }
+@keyframes ph-up { from { opacity: 0; transform: translateY(24px) } to { opacity: 1; transform: none } }
+/* Hero-Animation erst nach dem Ladebildschirm */
+.nx-loading .ph .ph-img, .nx-loading .ph .ph-copy > *, .nx-loading .ph .ph-mark { animation-play-state: paused }
+
+/* Bewegter Verlauf, punktuell (David 08.12.): nur auf ausgewählten Flächen mit class="glow".
+   Driftet langsam und verschiebt sich beim Scrollen (--gy aus src/lib/motion.ts). */
+.glow { position: relative; isolation: isolate; overflow: hidden }
+.glow::before { content: ""; position: absolute; inset: -30%; z-index: -1; pointer-events: none; filter: blur(48px);
+  background:
+    radial-gradient(closest-side at 25% 30%, rgba(255,255,255,.5), rgba(255,255,255,0)),
+    radial-gradient(closest-side at 78% 72%, rgba(46,125,79,.32), rgba(46,125,79,0));
+  transform: translate3d(0, calc(var(--gy, 0) * 1px), 0) }
+.bg-ink.glow::before { background:
+    radial-gradient(closest-side at 22% 28%, rgba(181,227,75,.22), rgba(181,227,75,0)),
+    radial-gradient(closest-side at 80% 78%, rgba(46,125,79,.5), rgba(46,125,79,0)) }
+@media (prefers-reduced-motion: no-preference) {
+  .glow::before { animation: glow-drift 16s ease-in-out infinite alternate }
+}
+@keyframes glow-drift {
+  0% { transform: translate3d(0, calc(var(--gy, 0) * 1px), 0) rotate(0deg) scale(1) }
+  50% { transform: translate3d(6%, calc(var(--gy, 0) * 1px - 3%), 0) rotate(8deg) scale(1.08) }
+  100% { transform: translate3d(-5%, calc(var(--gy, 0) * 1px + 4%), 0) rotate(-6deg) scale(1.03) }
+}

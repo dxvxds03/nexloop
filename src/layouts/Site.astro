@@ -3,6 +3,7 @@
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import Loader from '../components/Loader.astro';
 import { isProduction } from '../lib/env';
 import { SITE, type Segment } from '../lib/site';
 import { EXPERIMENTS, type ExperimentId } from '../experiments';
@@ -89,6 +90,7 @@ const org = {
   <slot name="head" />
 </head>
 <body>
+  <Loader />
   <a class="skip" href="#inhalt">Zum Inhalt springen</a>
   <Header />
   <main id="inhalt"><slot /></main>
@@ -96,6 +98,7 @@ const org = {
   <script>
     import '../lib/track';
     import '../lib/forms';
+    import '../lib/motion';
   </script>
 </body>
 </html>
