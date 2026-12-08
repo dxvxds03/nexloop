@@ -13,7 +13,7 @@ updated: "2026-12-21"
 author: "Yasin Güzel"
 readingMinutes: 7
 teaser: "Ab Ende 2027 gilt die erste Lithium-Rückgewinnungsquote. Viele Anlagen in der EU gewinnen Lithium bisher nur im Pilotmaßstab zurück."
-related: ["lfp-batterien-recycling", "batteriepass-2027", "rezyklatanteil-batterien-2031"]
+related: ["batterierecycling-verfahren", "lfp-batterien-recycling", "batteriepass-2027", "rezyklatanteil-batterien-2031"]
 cta:
   id: "wissen-lithium-ende-recycler"
   segment: "recycler"

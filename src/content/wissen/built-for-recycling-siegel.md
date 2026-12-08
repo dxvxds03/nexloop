@@ -13,7 +13,7 @@ updated: "2026-12-21"
 author: "David Schander"
 readingMinutes: 6
 teaser: "Ein Siegel in vier Stufen, das zeigt, ob eine Batterie fürs Recycling dokumentiert, in einen Rücklauf eingebunden oder sogar dafür gebaut ist."
-related: ["batteriepass-2027", "rezyklatanteil-batterien-2031", "e-bike-akku-entsorgen"]
+related: ["design-for-recycling-batterien", "batteriepass-2027", "rezyklatanteil-batterien-2031", "e-bike-akku-entsorgen"]
 cta:
   id: "wissen-siegel-ende-siegel"
   segment: "allgemein"

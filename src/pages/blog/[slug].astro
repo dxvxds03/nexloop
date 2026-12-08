@@ -15,7 +15,7 @@ export async function getStaticPaths() {
 const { post } = Astro.props;
 const d = post.data;
 const { Content } = await render(post);
-const related = (await Promise.all(d.related.map((id) => getEntry('wissen', id)))).filter((p) => p && !p.data.draft);
+const related = (await Promise.all(d.related.map((id) => getEntry('wissen', id)))).filter((p) => p && !p.data.draft).slice(0, 3);
 const fmt = (date: Date) => date.toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric' });
 const iso = (date: Date) => date.toISOString().slice(0, 10);
 ---
