@@ -3,7 +3,7 @@
 // Text unten links, Faktenkarten unten rechts (Slot "facts"). Text steht immer auf dunklem Verlauf.
 import Foto from './Foto.astro';
 interface Props { image: string; alt?: string; wordmark?: boolean; size?: 'xl' | 'l' | 'm'; pos?: string }
-const { image, alt = '', wordmark = false, size = 'l', pos } = Astro.props;
+const { image, alt, wordmark = false, size = 'l', pos } = Astro.props;
 const hasFacts = Astro.slots.has('facts');
 ---
 <section class:list={['ph', `ph-${size}`, { 'ph-wm': wordmark }]}>

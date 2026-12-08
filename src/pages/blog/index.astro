@@ -15,7 +15,7 @@ const jsonLd = {
   blogPost: posts.map((p) => ({ '@type': 'BlogPosting', headline: p.data.title, url: `${SITE.url}/blog/${p.id}/`, datePublished: p.data.date.toISOString().slice(0, 10) })),
 };
 ---
-<Site title="Blog: Batteriepass, Rezyklat, Recycling" description="Batteriepass, Rezyklatanteil, Lithium-Recyclingquote, LFP und E-Bike-Akkus: Wissen zur Kreislaufwirtschaft von Batterien, mit Quellen belegt." jsonLd={jsonLd}>
+<Site title="Blog: Batterierecycling, Batteriepass, Batterieverordnung" description="Wissen zu Batterierecycling, EU-Batterieverordnung, Batteriepass, Rezyklatanteil, Black Mass und Design for Recycling, mit Quellen belegt." jsonLd={jsonLd}>
   <section class="section">
     <div class="wrap">
       <div class="section-head">

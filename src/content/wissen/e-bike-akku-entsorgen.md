@@ -13,7 +13,7 @@ updated: "2026-12-21"
 author: "Thierry-Lionel Tchokotheu Tchankam"
 readingMinutes: 5
 teaser: "Dein E-Bike-Akku gehört nicht in den Müll, sondern zum Händler oder auf den Wertstoffhof. Was danach mit ihm passiert und woran du einen recyclingfreundlichen Akku erkennen kannst."
-related: ["built-for-recycling-siegel", "batteriepass-2027"]
+related: ["batterierecycling-verfahren", "built-for-recycling-siegel", "batteriepass-2027"]
 cta:
   id: "wissen-ebike-ende-akkucheck"
   segment: "endkunde"

@@ -16,19 +16,31 @@ interface Props {
   ogImage?: string;
   headerCta?: { href: string; label: string; id: string };
   jsonLd?: Record<string, unknown>;
+  ogType?: 'website' | 'article';
 }
 const {
   title, description = SITE.description, segment = 'allgemein', experiment, noindex = false,
-  ogImage = `${SITE.url}/og-image.png`, headerCta, jsonLd,
+  ogImage = `${SITE.url}/og-image.png`, headerCta, jsonLd, ogType = 'website',
 } = Astro.props;
-const fullTitle = title === SITE.name ? `${SITE.name} – Built for Recycling` : `${title} | ${SITE.name}`;
+const fullTitle = title === SITE.name ? SITE.homeTitle : `${title} | ${SITE.name}`;
 const canonical = new URL(Astro.url.pathname, SITE.url).href;
 const arms = experiment ? EXPERIMENTS[experiment].arms.join(',') : undefined;
 // Seiten ohne eigenes Experiment übernehmen eine mitgebrachte Variante (?v=…) unverändert, teilen aber nie neu zu.
 const knownArms = Object.values(EXPERIMENTS).flatMap((e) => e.arms as readonly string[]).join(',');
+// Organisation und Website als ein @graph; Artikel verweisen über @id auf die Organisation.
 const org = {
-  '@context': 'https://schema.org', '@type': 'Organization', name: SITE.name, url: SITE.url,
-  logo: `${SITE.url}/icon-512.png`, email: SITE.email, slogan: SITE.claim,
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization', '@id': `${SITE.url}/#organization`, name: SITE.name, url: SITE.url,
+      logo: `${SITE.url}/icon-512.png`, email: SITE.email, slogan: SITE.claim, description: SITE.description,
+      knowsAbout: SITE.topics,
+    },
+    {
+      '@type': 'WebSite', '@id': `${SITE.url}/#website`, name: SITE.name, url: `${SITE.url}/`,
+      inLanguage: 'de-DE', publisher: { '@id': `${SITE.url}/#organization` },
+    },
+  ],
 };
 ---
 <!doctype html>
@@ -46,13 +58,14 @@ const org = {
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
   <link rel="sitemap" href="/sitemap.xml">
-  <meta property="og:type" content="website">
+  <meta property="og:type" content={ogType}>
   <meta property="og:site_name" content={SITE.name}>
   <meta property="og:locale" content="de_DE">
   <meta property="og:title" content={fullTitle}>
   <meta property="og:description" content={description}>
   <meta property="og:url" content={canonical}>
   <meta property="og:image" content={ogImage}>
+  <meta property="og:image:alt" content={fullTitle}>
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
   {!arms && (

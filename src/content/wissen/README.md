@@ -1,6 +1,6 @@
 # Wissen: Artikel für /blog/
 
-Sechs Startartikel für den Blog-Teil des Smoke-Tests (Plan: „NEXLOOP Smoke-Test: Validierungs- und Umsetzungsplan“, Abschnitt Traffic / Blog-Plan). Jede Datei ist ein Markdown-Artikel mit Frontmatter. `src/pages/blog/[slug].astro` rendert daraus Seite, Meta-Tags, JSON-LD, FAQ, Quellen und Abschluss-CTA.
+Startartikel (sechs ab 08.12., vier SEO-Artikel ab 08.12. abends) für den Blog-Teil des Smoke-Tests (Plan: „NEXLOOP Smoke-Test: Validierungs- und Umsetzungsplan“, Abschnitt Traffic / Blog-Plan). Jede Datei ist ein Markdown-Artikel mit Frontmatter. `src/pages/blog/[slug].astro` rendert daraus Seite, Meta-Tags, JSON-LD, FAQ, Quellen und Abschluss-CTA.
 
 | Datei | URL | Zielgruppe | Hypothese | Haupt-Keyword |
 | --- | --- | --- | --- | --- |
@@ -10,6 +10,10 @@ Sechs Startartikel für den Blog-Teil des Smoke-Tests (Plan: „NEXLOOP Smoke-Te
 | lfp-batterien-recycling.md | /blog/lfp-batterien-recycling/ | Recycler | B1, B2 | LFP Recycling |
 | e-bike-akku-entsorgen.md | /blog/e-bike-akku-entsorgen/ | Endkunden | C1, C4 | E-Bike-Akku entsorgen |
 | built-for-recycling-siegel.md | /blog/built-for-recycling-siegel/ | alle | A1, C2 | Recycling-Siegel Batterie |
+| eu-batterieverordnung.md | /blog/eu-batterieverordnung/ | Hersteller | A1, A4 | EU-Batterieverordnung (Pillar-Seite, verlinkt alle Fristen-Artikel) |
+| black-mass.md | /blog/black-mass/ | Recycler | B1, B2 | Black Mass / Schwarzmasse |
+| batterierecycling-verfahren.md | /blog/batterierecycling-verfahren/ | alle | B1, C1 | Batterierecycling |
+| design-for-recycling-batterien.md | /blog/design-for-recycling-batterien/ | Hersteller | A1, A4 | Design for Recycling Batterie |
 
 ## Frontmatter
 
@@ -46,8 +50,8 @@ Die Hochzahlen im Text (`[1]`, `[2]` …) verweisen auf die Reihenfolge in `sour
 
 ## Wünsche an das Fundament-Paket
 
-1. `Site.astro`: Prop für `og:type` (Artikel sollen `article` statt `website` senden).
-2. `sitemap.xml.ts`: `<lastmod>` aus `updated` der Artikel.
+1. ~~`Site.astro`: Prop für `og:type`~~ erledigt (`ogType`, Artikel senden `article`).
+2. ~~`sitemap.xml.ts`: `<lastmod>`~~ erledigt.
 3. `outbound_click` für Quellenlinks (externe Links), falls noch nicht zentral in `track.ts` vorgesehen.
 
 ## Regeln für neue Artikel

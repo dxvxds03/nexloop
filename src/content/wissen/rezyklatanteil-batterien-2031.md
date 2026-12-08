@@ -13,7 +13,7 @@ updated: "2026-12-21"
 author: "David Schander"
 readingMinutes: 7
 teaser: "Ab August 2031 schreibt die EU Mindestanteile an recyceltem Kobalt, Lithium und Nickel vor. Wer das Material dann sicher haben will, muss den Rückweg seiner Batterien heute organisieren."
-related: ["batteriepass-2027", "lithium-recycling-quote", "built-for-recycling-siegel"]
+related: ["eu-batterieverordnung", "batteriepass-2027", "lithium-recycling-quote", "built-for-recycling-siegel"]
 cta:
   id: "wissen-rezyklat-ende-hersteller"
   segment: "hersteller"
