@@ -6,7 +6,6 @@ import Seal from '../../components/Seal.astro';
 import Cta from '../../components/Cta.astro';
 import PhotoHero from '../../components/PhotoHero.astro';
 import Foto from '../../components/Foto.astro';
-import NewsletterForm from '../../components/NewsletterForm.astro';
 import { PLANS, eur } from './_tarife';
 
 const heroes = [
@@ -201,16 +200,6 @@ const jsonLd = {
     </div>
   </section>
 
-  <!-- Newsletter -->
-  <section class="section-tight bg-ink">
-    <div class="wrap nl-band">
-      <div>
-        <h2>Auf dem Laufenden bleiben.</h2>
-        <p class="lede">Neuigkeiten zu Siegel, Batteriepass und Rezyklatquoten.</p>
-      </div>
-      <NewsletterForm source="hersteller-band" dark />
-    </div>
-  </section>
 </Site>
 
 <style>
@@ -272,6 +261,4 @@ const jsonLd = {
   .faq details p { color: var(--muted); padding-bottom: 20px; max-width: 64ch }
   @media (max-width: 860px) { .faq-wrap { grid-template-columns: 1fr } }
 
-  .nl-band { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: center }
-  @media (max-width: 860px) { .nl-band { grid-template-columns: 1fr } }
 </style>

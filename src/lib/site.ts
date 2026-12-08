@@ -14,7 +14,7 @@ export type Segment = 'hersteller' | 'recycler' | 'endkunde' | 'allgemein';
 export const NAV = [
   { href: '/hersteller/', label: 'Für Hersteller' },
   { href: '/recycler/', label: 'Für Recycler' },
-  { href: '/akku-check/', label: 'Für Verbraucher' },
+  { href: '/verbraucher/', label: 'Für Verbraucher' },
   { href: '/siegel/', label: 'Das Siegel' },
 ];
 
@@ -26,7 +26,7 @@ export const SITEMAP_PAGES = [
   '/hersteller/preise/',
   '/recycler/',
   '/recycler/preise/',
-  '/akku-check/',
+  '/verbraucher/',
   '/blog/',
   '/kontakt/',
   '/impressum/',

@@ -4,3 +4,6 @@
 /wissen/* /blog/:splat 301
 /ueber-uns/ / 301
 /ueber-uns / 301
+/akku-check/ergebnis/ /verbraucher/ 301
+/akku-check/ /verbraucher/ 301
+/akku-check /verbraucher/ 301

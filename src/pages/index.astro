@@ -4,13 +4,12 @@ import Seal from '../components/Seal.astro';
 import Foto from '../components/Foto.astro';
 import PhotoHero from '../components/PhotoHero.astro';
 import Cta from '../components/Cta.astro';
-import NewsletterForm from '../components/NewsletterForm.astro';
 import { SITE } from '../lib/site';
 
 const entries = [
   { id: 'hersteller', img: 'fertigung-maschine', href: '/hersteller/', kicker: 'Batteriehersteller, OEMs, Verbauer', title: 'Ich stelle Batterien her', text: 'Zeigen Sie mit dem Siegel, dass Ihre Batterien recyclinggerecht dokumentiert und gebaut sind, und holen Sie Ihr Material zurück.' },
   { id: 'recycler', img: 'lager-scan', href: '/recycler/', kicker: 'Recycler und Vorbehandler', title: 'Ich recycle Batterien', text: 'Erhalten Sie die Zelldaten, die im Batteriepass fehlen: pro Charge, direkt an Ihre Anlage.' },
-  { id: 'endkunde', img: 'e-auto-laden', href: '/akku-check/', kicker: 'Verbraucherinnen und Verbraucher', title: 'Ich kaufe Produkte mit Akku', text: 'Finden Sie heraus, woran Sie einen Akku erkennen, der am Ende seines Lebens wieder zu Rohstoff wird.' },
+  { id: 'endkunde', img: 'e-auto-laden', href: '/verbraucher/', kicker: 'Verbraucherinnen und Verbraucher', title: 'Ich kaufe Produkte mit Akku', text: 'Finden Sie heraus, woran Sie einen Akku erkennen, der am Ende seines Lebens wieder zu Rohstoff wird.' },
 ];
 
 const steps = [
@@ -38,8 +37,10 @@ const timeline = [
   <PhotoHero image="schrott-halle" alt="" wordmark size="xl" pos="50% 40%">
     <h1>Jede Batterie kennt ihren Weg zurück.</h1>
     <p class="lede">Das Siegel für recyclinggerechte Batterien.</p>
-    <div class="actions">
-      <Cta href="#einstieg" id="home-hero-einstieg" pos="hero">Lösung für mich finden</Cta>
+    <div class="actions who">
+      <Cta href="/hersteller/" id="home-hero-hersteller" pos="hero">Ich bin Hersteller</Cta>
+      <Cta href="/recycler/" id="home-hero-recycler" pos="hero">Ich bin Recycler</Cta>
+      <Cta href="/verbraucher/" id="home-hero-verbraucher" pos="hero">Ich bin Verbraucher</Cta>
     </div>
   </PhotoHero>
 
@@ -183,14 +184,15 @@ const timeline = [
     </div>
   </section>
 
-  <!-- Newsletter -->
+  <!-- Abschluss: große CTAs je Zielgruppe -->
   <section class="section bg-lime">
-    <div class="wrap nl-band">
-      <div>
-        <h2>Bleiben Sie informiert.</h2>
-        <p class="nl-sub">Neuigkeiten zu Siegel, Regulierung und Recycling.</p>
+    <div class="wrap end-band">
+      <h2>Machen Sie mit.</h2>
+      <div class="end-ctas">
+        <Cta href="/hersteller/pilot/" id="home-ende-hersteller" pos="ende" variant="dark">Siegel anfragen</Cta>
+        <Cta href="/recycler/pilot/" id="home-ende-recycler" pos="ende" variant="dark">Datenzugang anfragen</Cta>
+        <Cta href="/verbraucher/#check" id="home-ende-verbraucher" pos="ende" variant="dark">Mir ist Recycling wichtig</Cta>
       </div>
-      <NewsletterForm source="home-band" />
     </div>
   </section>
 </Site>
@@ -240,11 +242,9 @@ const timeline = [
   .audience :global(.foto) { aspect-ratio: 16 / 9 }
   .audience .pcard-body { gap: 14px; padding: 18px 18px 22px }
 
-  .nl-band { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: end }
-  .nl-band > div { display: grid; gap: 14px }
-  .nl-band h2 { font-size: clamp(36px, 5vw, 64px); letter-spacing: -0.04em }
-  .nl-band :global(.consent), .nl-band :global(.consent a) { color: var(--ink) }
-  .nl-band :global(input) { border-color: var(--ink) }
-  .nl-band :global(.btn-primary) { background: var(--ink); color: var(--white) }
-  @media (max-width: 860px) { .nl-band { grid-template-columns: 1fr } }
+  .end-band { display: grid; gap: 28px }
+  .end-band h2 { margin: 0; font-size: clamp(40px, 6vw, 84px) }
+  .end-ctas { display: flex; flex-wrap: wrap; gap: 12px }
+  .who { display: flex; flex-wrap: wrap; gap: 10px }
+  @media (max-width: 640px) { .who :global(.btn) { width: 100%; justify-content: space-between } }
 </style>

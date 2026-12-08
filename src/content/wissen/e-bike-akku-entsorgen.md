@@ -17,11 +17,11 @@ related: ["built-for-recycling-siegel", "batteriepass-2027"]
 cta:
   id: "wissen-ebike-ende-akkucheck"
   segment: "endkunde"
-  eyebrow: "Akku-Check"
-  heading: "Welchen Akku würdest du wählen?"
-  text: "Zwei E-Bike-Akkus, ein Unterschied: Einer ist für das Recycling gebaut. Mach den Akku-Check in 30 Sekunden."
-  label: "Zum Akku-Check"
-  href: "/akku-check/"
+  eyebrow: "Batterie-Check"
+  heading: "Wie recycelbar ist dein Akku?"
+  text: "Drei Fragen, sofort eine Einschätzung: Mach den Batterie-Check."
+  label: "Batterie prüfen"
+  href: "/verbraucher/#check"
 faq:
   - q: "Wo kann ich meinen E-Bike-Akku kostenlos abgeben?"
     a: "Beim Fahrradhändler, der E-Bike-Akkus verkauft, und auf kommunalen Wertstoffhöfen. Händler müssen Altbatterien der Art, die sie verkaufen, kostenlos zurücknehmen, auch ohne Neukauf. Wertstoffhöfe nehmen E-Bike- und E-Scooter-Akkus seit dem 1. Januar 2026 an."
