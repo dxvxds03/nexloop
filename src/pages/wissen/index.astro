@@ -1,21 +1,51 @@
 ---
-// Übersicht der Wissensartikel. Ausbau (Design, Kategorien) im Arbeitspaket Wissen/Blog + SEO.
+// Übersicht der Wissensartikel (Arbeitspaket Wissen/Blog + SEO). Gruppiert nach Zielgruppe.
 import Site from '../../layouts/Site.astro';
 import { getCollection } from 'astro:content';
+import { SITE } from '../../lib/site';
+import { SEGMENT_LABEL } from './_jsonld';
+
 const posts = (await getCollection('wissen', (p) => !p.data.draft)).sort((a, b) => +b.data.date - +a.data.date);
+const order = ['allgemein', 'hersteller', 'recycler', 'endkunde'] as const;
+const groups = order.map((s) => ({ segment: s, posts: posts.filter((p) => p.data.segment === s) })).filter((g) => g.posts.length);
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Blog',
+  name: `${SITE.name} Wissen`,
+  url: `${SITE.url}/wissen/`,
+  inLanguage: 'de-DE',
+  publisher: { '@type': 'Organization', '@id': `${SITE.url}/#organization`, name: SITE.name, url: SITE.url },
+  blogPost: posts.map((p) => ({ '@type': 'BlogPosting', headline: p.data.title, url: `${SITE.url}/wissen/${p.id}/`, datePublished: p.data.date.toISOString().slice(0, 10) })),
+};
 ---
-<Site title="Wissen" description="Batteriepass, Rezyklatquote, LFP-Recycling: Wissen rund um die Kreislaufwirtschaft von Batterien.">
-  <section class="section"><div class="wrap">
-    <div class="section-head"><p class="eyebrow">Wissen</p><h1>Batterien im Kreislauf.</h1></div>
-    <div class="grid g3">
-      {posts.map((p) => (
-        <a class="card card-link" href={`/wissen/${p.id}/`} data-cta={`wissen-liste-${p.id}`} data-cta-pos="liste">
-          <span class="eyebrow">{p.data.date.toLocaleDateString('de-DE')}</span>
-          <h2 class="h3">{p.data.title}</h2>
-          <p>{p.data.description}</p>
-        </a>
+<Site title="Wissen: Batteriepass, Rezyklat, Recycling" description="Batteriepass, Rezyklatanteil, Lithium-Recyclingquote, LFP und E-Bike-Akkus: Wissen zur Kreislaufwirtschaft von Batterien, mit Quellen belegt." jsonLd={jsonLd}>
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Wissen</p>
+        <h1>Batterien im <span class="mark">Kreislauf.</span></h1>
+        <p class="lede">Was die EU-Batterieverordnung verlangt, warum manche Batterien schwer zu recyceln sind und was das für Hersteller, Recycler und alle mit Akku heißt. Jede Zahl mit Quelle.</p>
+      </div>
+      {groups.map((g) => (
+        <div class="group">
+          <h2 class="eyebrow">{SEGMENT_LABEL[g.segment]}</h2>
+          <div class="grid g3">
+            {g.posts.map((p) => (
+              <a class="card card-link" href={`/wissen/${p.id}/`} data-cta={`wissen-liste-${p.id}`} data-cta-pos="liste">
+                <h3>{p.data.title}</h3>
+                <p>{p.data.teaser ?? p.data.description}</p>
+                {p.data.readingMinutes && <span class="small">{p.data.readingMinutes} Min. Lesezeit</span>}
+              </a>
+            ))}
+          </div>
+        </div>
       ))}
+      {posts.length === 0 && <p class="lede">Die ersten Artikel erscheinen in Kürze.</p>}
     </div>
-    {posts.length === 0 && <p class="lede">Die ersten Artikel erscheinen in Kürze.</p>}
-  </div></section>
+  </section>
 </Site>
+
+<style>
+  .group + .group { margin-top: clamp(40px, 5vw, 64px) }
+  .group > h2 { margin-bottom: 16px }
+</style>
