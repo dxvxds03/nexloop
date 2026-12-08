@@ -15,11 +15,13 @@ const App = memo(AppShell); // rendert nur neu, wenn sich der Zustand der App ä
 const W = 1440; // Breite, in der die App gerendert wird
 
 interface Scene {
-  title: string; // großer Satz, *Wort* = hervorgehoben
+  title: string; // großer Satz, *Wort* = hervorgehoben, | = Zeilenumbruch
   text?: string;
   illu?: string; // Illustration aus der Bildwelt, im Vollbild auf Lime-Kreis
   vo?: boolean; // hat Sprechertext (public/vo/NN.mp3, NN = Position im Film)
   outro?: boolean;
+  lines?: string[]; // Nutzen in drei Zeilen, ohne Sprecher
+  voN?: number; // Nummer der Sprecherdatei
   dur?: number; // ms, Einstellungen ohne Klick
   focus?: string; // Kamera-Ziel (data-tour)
   clicks?: string[]; // Ziele, die der Mauszeiger nacheinander anklickt (data-tour)
@@ -35,26 +37,26 @@ const SCENES: Scene[] = [
   {
     dur: 4600,
     illu: 'alte-batterien',
-    title: 'Jede Charge ist *anders.*',
+    title: 'Jede Charge|ist *anders.*',
     text: '48 Altbatterien. Welche darf in den Schredder?',
     enter: (d) => d({ type: 'reset', state: { view: 'leitstand' } }),
   },
   {
     focus: 'todo', clicks: ['open-charge'], maxZoom: 1.9,
-    title: 'Der Leitstand sagt, was *zu tun* ist.',
+    title: 'Der Leitstand|sagt, was|*zu tun* ist.',
     enter: (d) => d({ type: 'reset', state: { view: 'leitstand' } }),
     done: (s) => s.view === 'charge',
     auto: (d) => d({ type: 'go', view: 'charge' }),
   },
   {
     focus: 'composition', dur: 5200, maxZoom: 1.9,
-    title: '*41 von 48* passen zur Route.',
+    title: '*41 von 48*|passen|zur Route.',
     text: 'Abgeglichen mit den Daten der Hersteller.',
     enter: (d) => { d({ type: 'go', view: 'charge' }); },
   },
   {
     focus: 'findings', clicks: ['finding-swollen'], maxZoom: 1.8,
-    title: '*Fünf* dürfen nicht mit.',
+    title: '*Fünf* dürfen|nicht mit.',
     text: 'Am Band sehen sie fast gleich aus.',
     enter: (d) => { d({ type: 'go', view: 'charge' }); d({ type: 'drawer', id: null }); },
     done: (s) => s.drawer === 'NXL-LFP-2027-04812',
@@ -62,7 +64,7 @@ const SCENES: Scene[] = [
   },
   {
     focus: 'drawer-seal', dur: 5200, maxZoom: 1.9,
-    title: 'Jede Batterie mit *Steckbrief.*',
+    title: 'Jede Batterie|mit *Steckbrief.*',
     text: 'Direkt vom Hersteller, über das Siegel.',
     enter: (d) => { d({ type: 'go', view: 'charge' }); d({ type: 'drawer', id: 'NXL-LFP-2027-04812' }); },
     leave: (d) => d({ type: 'drawer', id: null }),
@@ -70,19 +72,19 @@ const SCENES: Scene[] = [
   {
     dur: 4200,
     illu: 'mensch-mit-grosser-batterie',
-    title: 'Finden statt *suchen.*',
+    title: 'Finden|statt *suchen.*',
     enter: (d) => { d({ type: 'go', view: 'charge' }); d({ type: 'scanner', open: false }); },
   },
   {
     focus: 'sort', clicks: ['sort-btn'], maxZoom: 2,
-    title: 'Ein Auftrag fürs *Handgerät.*',
+    title: 'Ein Auftrag|fürs *Handgerät.*',
     enter: (d) => { d({ type: 'go', view: 'charge' }); d({ type: 'drawer', id: null }); d({ type: 'scanner', open: false }); },
     done: (s) => s.scanner,
     auto: (d) => d({ type: 'scanner', open: true }),
   },
   {
     focus: 'device', clicks: ['device-miss', 'device-confirm', 'device-target', 'device-confirm'], maxZoom: 1.6,
-    title: 'Rot bleibt liegen. *Grün* kommt raus.',
+    title: 'Rot bleibt|liegen. *Grün*|kommt raus.',
     enter: (d) => { d({ type: 'go', view: 'charge' }); d({ type: 'scanner', open: true }); },
     done: (s) => s.sorted.includes('NXL-LFP-2027-04812'),
     auto: (d) => d({ type: 'sorted', id: 'NXL-LFP-2027-04812' }),
@@ -91,12 +93,12 @@ const SCENES: Scene[] = [
   {
     dur: 4200,
     illu: 'maschine-mit-datenbox-schloss',
-    title: 'Die Anlage weiß *Bescheid.*',
+    title: 'Die Anlage|weiß *Bescheid.*',
     enter: (d) => { d({ type: 'go', view: 'charge' }); d({ type: 'sortAll' }); d({ type: 'scanner', open: false }); },
   },
   {
     focus: 'recipe', clicks: ['send-btn'], maxZoom: 1.8, hold: 4600,
-    title: 'Das Rezept geht *verschlüsselt* raus.',
+    title: 'Das Rezept geht|*verschlüsselt*|raus.',
     text: 'Berechnet aus den Herstellerdaten.',
     enter: (d) => { d({ type: 'go', view: 'charge' }); d({ type: 'sortAll' }); d({ type: 'scanner', open: false }); },
     done: (s) => s.recipeState === 'gesendet',
@@ -104,20 +106,25 @@ const SCENES: Scene[] = [
   },
   {
     focus: 'flow', dur: 5400, maxZoom: 1.6,
-    title: 'Jedes Modul bekommt *nur seine Werte.*',
+    title: 'Jedes Modul|bekommt *nur|seine Werte.*',
     text: 'Egal von welchem Hersteller.',
     enter: (d) => { d({ type: 'sortAll' }); d({ type: 'recipe', state: 'gesendet' }); d({ type: 'phase', phase: 'verarbeitung' }); d({ type: 'go', view: 'anlage' }); },
   },
   {
     focus: 'result', dur: 5600, maxZoom: 1.8,
-    title: 'Charge abgeschlossen. *Null Fehlwürfe.*',
+    title: 'Charge|abgeschlossen.|*Null Fehlwürfe.*',
     enter: (d) => { d({ type: 'go', view: 'charge' }); d({ type: 'sortAll' }); d({ type: 'recipe', state: 'gesendet' }); d({ type: 'phase', phase: 'abgeschlossen' }); },
+  },
+  {
+    dur: 5600, title: '', lines: ['Kein Fehlwurf im Schredder.', 'Das richtige Rezept für jede Charge.', '*Mehr Rohstoff zurück.*'],
+    enter: (d) => d({ type: 'drawer', id: null }),
   },
   { outro: true, dur: 3800, title: 'Jetzt selbst ausprobieren.', enter: (d) => d({ type: 'drawer', id: null }) },
 ];
 
 const PHOTOS = SCENES.flatMap((s) => (s.illu ? [`/illus/${s.illu}.webp`] : []));
-const voSrc = (i: number) => `/vo/${String(i + 1).padStart(2, '0')}.mp3`;
+{ let n = 0; for (const sc of SCENES) if (!sc.lines) sc.voN = ++n; }
+const voSrc = (n: number) => `/vo/${String(n).padStart(2, '0')}.mp3`;
 const MUSIC = '/musik.mp3';
 const CLICK_FIRST = 2300, CLICK_GAP = 1800, CLICK_MOVE = 850;
 const nominal = (s: Scene) => s.dur ?? CLICK_FIRST + ((s.clicks?.length ?? 1) - 1) * CLICK_GAP + (s.hold ?? 1300);
@@ -127,7 +134,8 @@ const TOTAL = SCENES.reduce((n, s) => n + nominal(s), 0);
 function Words({ text, delay = 0 }: { text: string; delay?: number }) {
   let hi = false, k = 0;
   const out: React.ReactNode[] = [];
-  for (const raw of text.split(' ')) {
+  for (const raw of text.replace(/\|/g, ' | ').split(' ')) {
+    if (raw === '|') { out.push(<br key={`b${k}`} />); continue; }
     let w = raw;
     if (w.startsWith('*')) { hi = true; w = w.slice(1); }
     const end = w.endsWith('*');
@@ -169,22 +177,39 @@ export function Tour() {
   );
 }
 
+/** Start- und Endseite im Stil des Website-Heros: Video im gerundeten Rahmen, große Wortmarke, ein Button. */
+function Hero({ title, cta, onCta, children }: { title: string; cta: string; onCta: () => void; children?: React.ReactNode }) {
+  return (
+    <div className="hero">
+      <div className="hero-frame">
+        <video className="hero-vid" poster="/video/recycler.jpg" autoPlay muted loop playsInline preload="auto" aria-hidden="true" tabIndex={-1}>
+          <source src="/video/recycler-1080.mp4" type="video/mp4" media="(min-width: 900px)" />
+          <source src="/video/recycler-720.mp4" type="video/mp4" />
+        </video>
+        <div className="hero-shade" aria-hidden="true" />
+        <Wordmark animate className="hero-wm" />
+        <div className="hero-body">
+          <h1>{title}</h1>
+          <div className="hero-actions">
+            <button className="cta" onClick={onCta}>{cta}<span className="cta-arr" aria-hidden="true">{Icon.arrow({ size: 18 })}</span></button>
+            {children}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function Intro({ onStart }: { onStart: () => void }) {
-  const [ready, setReady] = useState(false);
-  useEffect(() => { const t = setTimeout(() => setReady(true), 1500); return () => clearTimeout(t); }, []);
   useEffect(() => {
     const k = (e: KeyboardEvent) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onStart(); } };
     addEventListener('keydown', k);
     return () => removeEventListener('keydown', k);
   }, [onStart]);
   return (
-    <div className="intro">
-      <Wordmark animate className="intro-wm" />
-      <div className={`intro-copy ${ready ? 'is-in' : ''}`}>
-        <button className="start-btn" onClick={onStart}>START</button>
-        <a className="intro-skip" href="/app">Direkt zur App {Icon.arrow({ size: 15 })}</a>
-      </div>
-    </div>
+    <Hero title="Die App für Recycler." cta="Video starten" onCta={onStart}>
+      <a className="cta cta-ghost" href="/app">Direkt zur App</a>
+    </Hero>
   );
 }
 
@@ -227,7 +252,7 @@ function Film({ audio, onEnd }: { audio: React.RefObject<HTMLAudioElement | null
   const vo = useRef<HTMLAudioElement | null>(null);
   const voDone = useRef(true);
   const scene = SCENES[i];
-  const full = !!scene.illu || !!scene.outro;
+  const full = !!scene.illu || !!scene.outro || !!scene.lines;
   const base = st.w / W;
   const H = st.h / base; // App-Höhe in App-Pixeln, damit sie das Fenster genau füllt
   elapsedRef.current = elapsed;
@@ -243,12 +268,13 @@ function Film({ audio, onEnd }: { audio: React.RefObject<HTMLAudioElement | null
     if (!full) setSide(SCENES.slice(0, i + 1).filter((x) => !x.illu && !x.outro).length % 2 ? 'r' : 'l');
     // Sprecher: die Einstellung endet frühestens, wenn der Satz zu Ende ist
     voDone.current = false;
-    const v = new Audio(voSrc(i));
-    v.muted = muted;
     const end = () => { voDone.current = true; };
+    const v = new Audio(scene.voN ? voSrc(scene.voN) : undefined);
+    v.muted = muted;
+    if (!scene.voN) end();
     v.addEventListener('ended', end); v.addEventListener('error', end);
     vo.current = v;
-    const tv = window.setTimeout(() => { if (!paused) v.play().catch(end); }, 500);
+    const tv = window.setTimeout(() => { if (!paused && scene.voN) v.play().catch(end); }, 500);
     const t = window.setTimeout(() => aim(), full ? 50 : 250);
     return () => { clearTimeout(t); clearTimeout(tv); v.pause(); v.removeEventListener('ended', end); v.removeEventListener('error', end); };
   }, [i]);
@@ -353,7 +379,7 @@ function Film({ audio, onEnd }: { audio: React.RefObject<HTMLAudioElement | null
       <div className="set">
         {!full && (
           <div className="shot-text" key={i}>
-            <h2><Words text={scene.title} delay={350} /></h2>
+            <h2><Words text={scene.title.replace(/\|/g, ' ')} delay={350} /></h2>
           </div>
         )}
         <div className="win-pos">
@@ -385,11 +411,17 @@ function Film({ audio, onEnd }: { audio: React.RefObject<HTMLAudioElement | null
         </div>
       ))}
 
+      {scene.lines && (
+        <div className="nutzen" key={i}>
+          {scene.lines.map((l, n) => <p key={n} style={{ animationDelay: `${300 + n * 1300}ms` }}><Words text={l} delay={300 + n * 1300} /></p>)}
+        </div>
+      )}
+
       {scene.outro && (
         <div className="outro">
-          <Wordmark animate className="outro-wm" />
-          <p>{scene.title}</p>
-          <button className="start-btn" onClick={onEnd}>APP ÖFFNEN</button>
+          <Hero title={scene.title} cta="App öffnen" onCta={onEnd}>
+            <a className="cta cta-ghost" href="/">Film nochmal ansehen</a>
+          </Hero>
         </div>
       )}
 

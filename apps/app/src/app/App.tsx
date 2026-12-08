@@ -68,7 +68,6 @@ export function AppShell({ embedded = false }: { embedded?: boolean }) {
         </button>
         <div className="side-foot">
           <div className="user"><span className="avatar">SK</span><span><b>S. Krämer</b><small>Schichtleitung · Schicht B</small></span></div>
-          <div className="proto">Prototyp · alle Daten fiktiv</div>
         </div>
       </aside>
 
