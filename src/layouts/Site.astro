@@ -41,9 +41,17 @@ const org = {
   <meta name="theme-color" content="#14261C">
   {(noindex || !isProduction) && <meta name="robots" content="noindex, nofollow">}
   <link rel="canonical" href={canonical}>
-  <link rel="icon" href="/favicon.ico" sizes="32x32">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="icon" href="/favicon.ico?v=2" sizes="32x32">
+  <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+  <script is:inline>
+    // Safari (und teils Chrome) verlieren das Favicon, wenn die Adresse per history.replaceState geändert wird
+    // (A/B-Seiten) oder die Seite aus dem Back-Forward-Cache kommt. Icon-Links neu einhängen holt es zurück.
+    window.__nxIcons = function () {
+      document.querySelectorAll('link[rel~="icon"]').forEach(function (l) { var c = l.cloneNode(); l.remove(); document.head.appendChild(c); });
+    };
+    addEventListener('pageshow', function (e) { if (e.persisted) window.__nxIcons(); });
+  </script>
   <link rel="manifest" href="/site.webmanifest">
   <link rel="sitemap" href="/sitemap.xml">
   <meta property="og:type" content="website">
@@ -68,7 +76,7 @@ const org = {
       // A/B-Zuteilung ohne Cookies: Variante steht in der URL (?v=…), sonst zufällig ziehen und in die URL schreiben.
       (function () {
         var h = document.documentElement, arms = (h.dataset.arms || '').split(','), u = new URL(location.href), v = u.searchParams.get('v');
-        if (arms.indexOf(v) < 0) { v = arms[Math.floor(Math.random() * arms.length)]; u.searchParams.set('v', v); history.replaceState(null, '', u); }
+        if (arms.indexOf(v) < 0) { v = arms[Math.floor(Math.random() * arms.length)]; u.searchParams.set('v', v); history.replaceState(null, '', u); window.__nxIcons(); }
         h.dataset.v = v; window.__nxv = v;
       })();
     </script>
