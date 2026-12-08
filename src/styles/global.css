@@ -276,8 +276,8 @@ main > section:last-child { margin-bottom: 0 }
 }
 
 /* v3.1 (David 08.12. spät): fetter, einfacher Pfeil in allen Buttons */
-.btn .arr, .go { font-size: 0 !important; color: inherit }
-.btn .arr::before, .go::before { content: ""; width: 17px; height: 17px; background: var(--arr, currentColor);
+.btn .arr, .go { font-size: 0 !important; color: inherit; display: flex !important; align-items: center; justify-content: center }
+.btn .arr::before, .go::before { content: ""; display: block; width: 17px; height: 17px; background: var(--arr, currentColor);
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h15M13 5.5l6.5 6.5-6.5 6.5'/%3E%3C/svg%3E") center / contain no-repeat;
           mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h15M13 5.5l6.5 6.5-6.5 6.5'/%3E%3C/svg%3E") center / contain no-repeat }
 .btn .arr { color: var(--lime) }
@@ -303,3 +303,5 @@ main > section:last-child { margin-bottom: 0 }
 }
 @keyframes ph-zoom { from { transform: scale(1.08) } to { transform: none } }
 @keyframes ph-up { from { opacity: 0; transform: translateY(24px) } to { opacity: 1; transform: none } }
+/* Hero-Animation erst nach dem Ladebildschirm */
+.nx-loading .ph .ph-img, .nx-loading .ph .ph-copy > *, .nx-loading .ph .ph-mark { animation-play-state: paused }
