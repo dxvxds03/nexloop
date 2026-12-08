@@ -10,7 +10,7 @@ keywords:
   secondary: ["digitaler Batteriepass", "Batteriepass 2027", "Batteriepass Inhalte", "Batterieverordnung Artikel 77", "Batteriepass Recycling"]
 date: "2026-12-21"
 updated: "2026-12-21"
-author: "NEXLOOP Redaktion"
+author: "Arthur Dittenbier"
 readingMinutes: 7
 teaser: "Der digitale Batteriepass kommt am 18. Februar 2027. Er bringt viele Daten, aber nicht unbedingt die, die eine Recyclinganlage für die nächste Charge braucht."
 related: ["rezyklatanteil-batterien-2031", "lithium-recycling-quote", "build-for-recycling-siegel"]

@@ -10,7 +10,7 @@ keywords:
   secondary: ["LFP Batterien recyceln", "Lithium-Eisenphosphat Recycling", "LFP Batterie Wirtschaftlichkeit Recycling", "LFP Schwarzmasse", "LFP vs NMC Recycling"]
 date: "2026-12-21"
 updated: "2026-12-21"
-author: "NEXLOOP Redaktion"
+author: "Jarne van Doorn"
 readingMinutes: 6
 teaser: "Mehr als die Hälfte der weltweit verbauten E-Auto-Batterien sind inzwischen LFP. Für Recycler sind sie bisher eher Kostenfaktor als Rohstoffquelle."
 related: ["lithium-recycling-quote", "rezyklatanteil-batterien-2031", "build-for-recycling-siegel"]

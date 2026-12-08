@@ -32,9 +32,10 @@ const jsonLd = {
           <div class="grid g3">
             {g.posts.map((p) => (
               <a class="card card-link" href={`/wissen/${p.id}/`} data-cta={`wissen-liste-${p.id}`} data-cta-pos="liste">
+                {p.data.image && <img class="thumb" src={p.data.image} alt="" width="800" height="450" loading="lazy" decoding="async">}
                 <h3>{p.data.title}</h3>
                 <p>{p.data.teaser ?? p.data.description}</p>
-                {p.data.readingMinutes && <span class="small">{p.data.readingMinutes} Min. Lesezeit</span>}
+                <span class="small">{p.data.author}{p.data.readingMinutes && <> · {p.data.readingMinutes} Min. Lesezeit</>}</span>
               </a>
             ))}
           </div>
@@ -48,4 +49,5 @@ const jsonLd = {
 <style>
   .group + .group { margin-top: clamp(40px, 5vw, 64px) }
   .group > h2 { margin-bottom: 16px }
+  .thumb { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--r-s) }
 </style>
