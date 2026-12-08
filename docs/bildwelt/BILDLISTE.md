@@ -62,3 +62,22 @@ Im Artikeltext passen zusätzlich: Batteriepass → Foto `e-auto-batteriekompone
 ## Social Media
 
 Fotos 4:5 (`akku-sammelbox`, `elektroschrott`, `foerderband-arbeiter`, `tagebau-luftbild`) für Instagram, 16:9 für LinkedIn. Illustrationen auf Lime-Kreis für Wissens-Posts. Vorlagen in `docs/social/`.
+
+## Feste Bildplätze für das Seitendesign
+
+Zuschnitte aus den Stockfotos, gebaut mit `node scripts/bildwelt/plaetze.mjs <ordner-mit-jpgs>` aus `plaetze.json`. Je Platz `public/bilder/fotos/<name>.jpg` (≤ 300 KB) und `.webp`. Urheber und Lizenz stehen beim Quellfoto in `LIZENZEN.md`.
+
+| Platz | Größe | Quellfoto |
+|---|---|---|
+| hero-start | 2400 × 1400 | recyclinganlage-foerderband (Himmel oben frei für die Wortmarke) |
+| hero-hersteller | 2400 × 1400 | ingenieurin-laptop |
+| hero-recycler | 2400 × 1400 | industriebatterien-pruefung |
+| hero-akku-check | 2000 × 1167 | akku-sammelbox |
+| karte-zelle | 1200 × 900 | rundzellen-nah |
+| karte-modul | 1200 × 900 | e-auto-batteriekomponenten |
+| karte-schwarzmasse | 1200 × 900 | foerderband-arbeiter |
+| karte-labor | 1200 × 900 | labor-laptop |
+| karte-logistik | 1200 × 900 | altbatterien-handschuh |
+| karte-scan | 1200 × 900 | lager-scan |
+
+Noch ohne passendes freies Foto: Zellfertigung/Modulmontage, Gitterboxen mit Altbatterien, E-Bike ohne Markenlogo. Kandidaten auf Unsplash sind dort fast alle Unsplash+ (nicht erlaubt).

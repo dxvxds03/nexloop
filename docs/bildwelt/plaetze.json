@@ -6,7 +6,7 @@
   { "name": "karte-zelle",        "foto": "rundzellen-nah",              "w": 1200, "h": 900,  "pos": "centre" },
   { "name": "karte-modul",        "foto": "e-auto-batteriekomponenten",  "w": 1200, "h": 900,  "pos": "centre" },
   { "name": "karte-schwarzmasse", "foto": "foerderband-arbeiter",        "w": 1200, "h": 900,  "pos": "centre" },
-  { "name": "karte-labor",        "foto": "platine-nah",                 "w": 1200, "h": 900,  "pos": "centre" },
+  { "name": "karte-labor",        "foto": "labor-laptop",                 "w": 1200, "h": 900,  "pos": "centre" },
   { "name": "karte-logistik",     "foto": "altbatterien-handschuh",      "w": 1200, "h": 900,  "pos": "centre" },
-  { "name": "karte-scan",         "foto": "fertigung-maschine",          "w": 1200, "h": 900,  "pos": "centre" }
+  { "name": "karte-scan",         "foto": "lager-scan",          "w": 1200, "h": 900,  "pos": "centre" }
 ]

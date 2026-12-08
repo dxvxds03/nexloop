@@ -209,5 +209,36 @@
       "Social: Wissen"
     ],
     "status": "geprüft 08.12.2026"
+  },
+  {
+    "datei": "labor-laptop",
+    "motiv": "Ingenieurin im Chemielabor, Energiespeicher-Forschung",
+    "alt": "Eine Forscherin im Laborkittel arbeitet von hinten gesehen an einem Laptop vor einem Labortisch mit Glasgeräten, Schläuchen und Messgeräten.",
+    "fotograf": "ThisisEngineering",
+    "quelle": "unsplash",
+    "seite": "https://unsplash.com/photos/scientist-using-laptop-in-laboratory-8yS04veb1TQ",
+    "lizenz": "Unsplash-Lizenz",
+    "format": "3:2",
+    "verwendung": [
+      "Karte Labor",
+      "Hersteller",
+      "Blog: Batteriepass 2027"
+    ],
+    "status": "geprüft 08.12.2026"
+  },
+  {
+    "datei": "lager-scan",
+    "motiv": "Lagerarbeiter scannt Fässer mit Handscanner und Tablet",
+    "alt": "Ein Lagerarbeiter kniet vor blauen Metallfässern und scannt sie mit einem Handscanner, in der anderen Hand ein Tablet. Im Hintergrund Hochregale.",
+    "fotograf": "Tiger Lily (Pexels)",
+    "quelle": "pexels",
+    "seite": "https://www.pexels.com/photo/man-scanning-a-bucket-4484154/",
+    "lizenz": "Pexels-Lizenz",
+    "format": "3:2",
+    "verwendung": [
+      "Karte Scan",
+      "Recycler (Wareneingang)"
+    ],
+    "status": "geprüft 08.12.2026"
   }
 ]
