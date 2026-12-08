@@ -77,7 +77,7 @@ export function Handgeraet({ camera = false }: { camera?: boolean }) {
               <div className="hg-grid">
                 {inBox.map((b) => (
                   <button key={b.id} className={`hg-cell ${s.sorted.includes(b.id) ? 'is-gone' : ''}`} onClick={() => scan(b.id)} disabled={s.sorted.includes(b.id)}
-                    data-tour={b.id === next?.id ? 'device-target' : undefined}>
+                    data-tour={b.id === next?.id ? 'device-target' : b.slot === 2 ? 'device-miss' : undefined}>
                     <span className="hg-slot">{b.slot}</span>
                     <span className="hg-batt"><i /></span>
                     <span className="mono">…{b.id.slice(-5)}</span>
