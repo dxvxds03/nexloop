@@ -1,0 +1,6 @@
+---
+// NEXLOOP-Wortmarke: die zwei O als geschlossene Schleife mit Lime-Punkt.
+interface Props { animate?: boolean }
+const { animate = false } = Astro.props;
+---
+<span class="wm" role="img" aria-label="NEXLOOP">NEXL<svg class="oo" viewBox="-4 -4 212 108" aria-hidden="true"><path class:list={[{ loopline: animate }]} d="M100 50 C 84 22, 66 12, 50 12 C 26 12, 11 30, 11 50 C 11 70, 26 88, 50 88 C 66 88, 84 78, 100 50 C 116 22, 134 12, 150 12 C 174 12, 189 30, 189 50 C 189 70, 174 88, 150 88 C 134 88, 116 78, 100 50 Z"/><circle cx="189" cy="50" r="12.5"/></svg>P</span>

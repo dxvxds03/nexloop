@@ -1,0 +1,57 @@
+---
+import App from '../layouts/App.astro';
+import { batteries, manufacturerById, recyclerById, levelOf } from '../data/db';
+const me = recyclerById('muster')!;
+const today = batteries.filter((b) => b.recyclerId === me.id && b.status === 'im Wareneingang');
+const ids = batteries.map((b) => b.id);
+---
+<App title="Wareneingang" section="recycler">
+  <p class="eyebrow">Recycler · {me.name} · {me.site}</p>
+  <h1>Was steckt in dieser Batterie?</h1>
+  <p class="muted" style="max-width:60ch">Batterie-ID eingeben oder scannen. Sie sehen sofort, wie Sie vorgehen. Die Rezeptdaten gehen verschlüsselt direkt in Ihre Anlage.</p>
+
+  <form class="search" id="search" autocomplete="off">
+    <label for="bid" class="eyebrow" style="flex-basis:100%">Batterie-ID</label>
+    <input id="bid" name="bid" placeholder="z. B. NXL-LFP-2027-04812" list="known" spellcheck="false">
+    <datalist id="known">{ids.map((id) => <option value={id} />)}</datalist>
+    <button class="btn" type="submit">Anzeigen</button>
+    <a class="btn ghost" href="/scan/">QR scannen</a>
+  </form>
+  <div class="notice" id="nodata" hidden>
+    <b>Für diese ID liegen keine Daten vor.</b> Die Batterie wird als Altbatterie ohne Pass behandelt. Ihre Rückmeldungen aus der Demontage helfen dem nächsten Recycler.
+  </div>
+
+  <h2>Heute im Wareneingang</h2>
+  <div class="grid">
+    {today.map((b) => {
+      const m = manufacturerById(b.manufacturerId);
+      const lvl = levelOf(b);
+      return (
+        <a class="card" href={`/batterie/${b.id}/`}>
+          <span class="id">{b.id}</span>
+          <b style="font-size:19px">{b.model}</b>
+          <span class="muted">{m ? m.name : 'Hersteller unbekannt'} · {b.chemistry} · {b.weightKg} kg</span>
+          <div class="row">
+            {lvl ? <span class="tag lime">Siegel Level {lvl === 'R' ? 'Retrofit' : lvl}</span> : <span class="tag">Ohne Siegel</span>}
+            <span class="tag">Route {b.route}</span>
+            {b.actions.some((a) => a.kind === 'warn') && <span class="tag dark">Hinweis</span>}
+          </div>
+        </a>
+      );
+    })}
+  </div>
+
+  <script define:vars={{ ids }}>
+    const form = document.getElementById('search');
+    const input = document.getElementById('bid');
+    const nodata = document.getElementById('nodata');
+    const go = (v) => {
+      const id = v.trim().toUpperCase();
+      if (!id) return;
+      if (ids.includes(id)) location.href = `/batterie/${id}/`;
+      else nodata.hidden = false;
+    };
+    form.addEventListener('submit', (e) => { e.preventDefault(); go(input.value); });
+    input.addEventListener('input', () => { nodata.hidden = true; });
+  </script>
+</App>
