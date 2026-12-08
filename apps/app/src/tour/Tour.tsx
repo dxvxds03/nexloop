@@ -36,10 +36,17 @@ interface Scene {
 
 const SCENES: Scene[] = [
   {
-    dur: 4600,
+    dur: 3600,
     illu: 'alte-batterien',
+    title: 'Was steckt|*wirklich drin?*',
+    enter: (d) => d({ type: 'reset', state: { view: 'leitstand' } }),
+  },
+  { dur: 4200, illu: 'gefahrensymbol', title: 'Ein Fehlwurf|wird *teuer.*' },
+  { dur: 5200, illu: 'batteriepass-tablet', title: 'Ein Scan.|*Alle Daten.*' },
+  {
+    dur: 4600,
+    illu: 'lfp-batterie',
     title: 'Jede Charge|ist *anders.*',
-    text: '48 Altbatterien. Welche darf in den Schredder?',
     enter: (d) => d({ type: 'reset', state: { view: 'leitstand' } }),
   },
   {
