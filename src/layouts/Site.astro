@@ -24,6 +24,8 @@ const {
 const fullTitle = title === SITE.name ? `${SITE.name} – Build for Recycling` : `${title} | ${SITE.name}`;
 const canonical = new URL(Astro.url.pathname, SITE.url).href;
 const arms = experiment ? EXPERIMENTS[experiment].arms.join(',') : undefined;
+// Seiten ohne eigenes Experiment übernehmen eine mitgebrachte Variante (?v=…) unverändert, teilen aber nie neu zu.
+const knownArms = Object.values(EXPERIMENTS).flatMap((e) => e.arms as readonly string[]).join(',');
 const org = {
   '@context': 'https://schema.org', '@type': 'Organization', name: SITE.name, url: SITE.url,
   logo: `${SITE.url}/icon-512.png`, email: SITE.email, slogan: SITE.claim,
@@ -53,6 +55,14 @@ const org = {
   <meta property="og:image" content={ogImage}>
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+  {!arms && (
+    <script is:inline define:vars={{ knownArms }}>
+      (function () {
+        var v = new URLSearchParams(location.search).get('v');
+        if (v && knownArms.split(',').indexOf(v) >= 0) { document.documentElement.dataset.v = v; window.__nxv = v; }
+      })();
+    </script>
+  )}
   {arms && (
     <script is:inline>
       // A/B-Zuteilung ohne Cookies: Variante steht in der URL (?v=…), sonst zufällig ziehen und in die URL schreiben.
