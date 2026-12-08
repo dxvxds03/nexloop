@@ -26,13 +26,18 @@ const hasFacts = Astro.slots.has('facts');
   </div>
 </section>
 <script>
-  // Autoplay absichern (manche Browser starten erst nach play()); bei reduzierter Bewegung anhalten.
+  // Autoplay absichern: play() per JS versuchen. Blockiert der Browser (z. B. Safari im Stromsparmodus),
+  // bleibt das Standbild stehen, ohne Play-Knopf. Bei der ersten echten Interaktion erneut versuchen.
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  document.querySelectorAll<HTMLVideoElement>('video.ph-vid').forEach((v) => {
-    v.muted = true;
-    if (still) { v.pause(); v.removeAttribute('autoplay'); return; }
-    v.play().catch(() => {});
-  });
+  const vids = [...document.querySelectorAll<HTMLVideoElement>('video.ph-vid')];
+  const start = () => vids.forEach((v) => { v.muted = true; v.play().then(() => v.classList.add('is-playing')).catch(() => {}); });
+  if (still) vids.forEach((v) => { v.pause(); v.removeAttribute('autoplay'); });
+  else {
+    start();
+    const again = () => { start(); ['pointerdown', 'keydown', 'touchend'].forEach((e) => removeEventListener(e, again)); };
+    ['pointerdown', 'keydown', 'touchend'].forEach((e) => addEventListener(e, again, { passive: true }));
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) start(); });
+  }
 </script>
 <style>
   .ph { padding: var(--gutter) var(--gutter) 0 }
@@ -42,6 +47,7 @@ const hasFacts = Astro.slots.has('facts');
   .ph-frame :global(.ph-img) { position: absolute; inset: 0; height: 100%; z-index: -2 }
   .ph-vid { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; pointer-events: none }
   @media (prefers-reduced-motion: reduce) { .ph-vid { display: none } }
+  .ph-vid::-webkit-media-controls, .ph-vid::-webkit-media-controls-start-playback-button, .ph-vid::-webkit-media-controls-overlay-play-button { display: none !important; -webkit-appearance: none; opacity: 0 }
   .ph-shade { position: absolute; inset: 0; z-index: -1; background:
     linear-gradient(180deg, rgba(20,38,28,.30) 0%, rgba(20,38,28,0) 28%, rgba(20,38,28,0) 42%, rgba(20,38,28,.78) 100%),
     linear-gradient(90deg, rgba(20,38,28,.45) 0%, rgba(20,38,28,0) 60%) }
