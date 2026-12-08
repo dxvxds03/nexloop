@@ -18,7 +18,7 @@ const levels = [
     </div>
   </section>
   {levels.map((l, i) => (
-    <section class:list={['section-tight', { 'bg-mist': i % 2 === 0 }]}>
+    <section id={i === 0 ? 'stufen' : undefined} class:list={['section-tight', { 'bg-mist': i % 2 === 0 }]}>
       <div class="wrap level">
         <Seal level={l.level} size={220} />
         <div class="level-copy">

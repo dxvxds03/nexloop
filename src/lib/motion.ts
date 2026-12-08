@@ -72,3 +72,14 @@ if (!reduce) {
     upd();
   }
 }
+
+// Sprungmarken von anderen Seiten: Der Browser springt, bevor Bilder und Schriften geladen sind,
+// danach verschiebt sich das Layout. Nach dem Laden noch einmal genau an das Ziel springen.
+if (location.hash.length > 1) {
+  const fix = () => {
+    const t = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (t) t.scrollIntoView({ behavior: 'instant' as ScrollBehavior, block: 'start' });
+  };
+  if (document.readyState === 'complete') fix(); else addEventListener('load', fix, { once: true });
+  document.fonts?.ready.then(fix);
+}
