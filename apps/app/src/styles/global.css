@@ -1,0 +1,39 @@
+@font-face { font-family: "Bricolage Grotesque"; font-style: normal; font-weight: 200 800; font-display: swap; src: url(/fonts/bricolage-latin.woff2) format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 500; font-display: swap; src: url(/fonts/plexmono-500-latin.woff2) format("woff2"); }
+:root {
+  --ink: #14261C; --lime: #B5E34B; --leaf: #2E7D4F; --white: #FFFFFF; --mist: #EEF3E6; --slate: #5C6B62;
+  --bg: #FFFFFF; --fg: #14261C; --muted: #5C6B62; --line: #DCE4D3; --dot: #B5E34B;
+  --f-display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #0F1C15; --fg: #EAF2E3; --muted: #A3B3A8; --line: #2A3C31; color-scheme: dark }
+}
+* { box-sizing: border-box }
+html, body { margin: 0; height: 100% }
+body {
+  background: var(--bg); color: var(--fg); font-family: var(--f-display);
+  -webkit-font-smoothing: antialiased; display: flex; flex-direction: column; min-height: 100svh;
+}
+.wrap { width: 100%; max-width: 1160px; margin: 0 auto; padding-inline: max(20px, env(safe-area-inset-left, 0px)) max(20px, env(safe-area-inset-right, 0px)) }
+header { padding-block: 28px; display: flex; justify-content: space-between; align-items: center; gap: 16px }
+.eyebrow { font-family: var(--f-mono); font-size: 12.5px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted) }
+.pill { display: inline-flex; align-items: center; gap: 10px; border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px 7px 12px }
+.pill i { width: 9px; height: 9px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 0 0 rgba(181,227,75,.7); animation: pulse 2.2s ease-out infinite }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(181,227,75,.7) } 80%,100% { box-shadow: 0 0 0 10px rgba(181,227,75,0) } }
+main { flex: 1; display: flex; align-items: center }
+.hero { padding-block: 40px 72px }
+.wm { display: inline-flex; align-items: baseline; font-weight: 800; letter-spacing: -0.035em; line-height: 1; white-space: nowrap; font-size: clamp(56px, 13vw, 168px) }
+.wm .oo { height: 0.78em; width: 1.53em; margin: 0 0.06em 0 0.03em; overflow: visible; transform: translateY(0.012em) }
+.wm .oo path { fill: none; stroke: currentColor; stroke-width: 21; stroke-linejoin: round }
+.wm .oo circle { fill: var(--dot) }
+.loopline { stroke-dasharray: 560; stroke-dashoffset: 560; animation: draw 1.8s cubic-bezier(.6,.1,.2,1) .2s forwards }
+@keyframes draw { to { stroke-dashoffset: 0 } }
+.claim { font-weight: 500; font-size: clamp(22px, 3.2vw, 34px); margin: 26px 0 0; letter-spacing: -0.01em; text-wrap: balance }
+.claim b { font-weight: 800; text-decoration: underline; text-decoration-color: var(--lime); text-decoration-thickness: 0.28em; text-underline-offset: -0.12em; text-decoration-skip-ink: none }
+.lede { font-size: clamp(17px, 1.6vw, 19px); line-height: 1.55; color: var(--muted); max-width: 60ch; margin: 22px 0 0 }
+.status { margin-top: 44px; display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center }
+.status h1 { font-size: clamp(20px, 2.2vw, 24px); font-weight: 700; margin: 0; letter-spacing: -0.01em }
+footer { border-top: 1px solid var(--line); padding-block: 22px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px }
+@media (prefers-reduced-motion: reduce) { .loopline { animation: none; stroke-dashoffset: 0 } .pill i { animation: none } }
+.status a { color: inherit; text-decoration-color: var(--lime); text-decoration-thickness: 3px; text-underline-offset: 4px }
