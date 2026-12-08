@@ -67,7 +67,6 @@ const jsonLd = {
 >
   <!-- Hero (Test T1, drei Varianten) -->
   <PhotoHero image="hero-hersteller">
-    <p class="eyebrow">Für Batteriehersteller, OEMs und Verbauer</p>
     {heroes.map((h) => (
       <div class="hero-variant" data-only={h.v}>
         <h1>{h.h1[0]} <span class="mark">{h.h1[1]}</span></h1>
@@ -78,7 +77,6 @@ const jsonLd = {
       <Cta href="/hersteller/pilot/" id="hersteller-hero-pilot" pos="hero">Pilotplatz anfragen</Cta>
       <Cta href="/hersteller/preise/" id="hersteller-hero-preise" pos="hero" variant="ghost" arrow={false}>Preise ansehen</Cta>
     </div>
-    <p class="small">Level 1 zum Start kostenlos. Unverbindlich, keine Zahlungsdaten.</p>
     <Fragment slot="facts">
       <div class="fact"><b>2031</b><span>Mindestanteile an Rezyklat in neuen Batterien werden Pflicht.</span></div>
       <div class="fact fact-seal"><Seal level={2} size={64} /><span>Siegel in vier Stufen, Level 1 kostenlos.</span></div>

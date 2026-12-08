@@ -32,10 +32,10 @@ const hasFacts = Astro.slots.has('facts');
   .ph-mark .oo { display: inline-block; height: .74em; width: 1.5em; margin: 0 .04em; overflow: visible }
   .ph-mark .oo path { fill: none; stroke: currentColor; stroke-width: 20; stroke-linejoin: round }
   .ph-mark .oo circle { fill: var(--lime) }
-  .ph-body { display: grid; gap: 28px; align-items: end; padding: clamp(24px, 4vw, 56px) }
+  .ph-body { display: grid; gap: 28px; align-items: end; padding-block: clamp(28px, 4vw, 56px); padding-inline: max(var(--pad), calc((100% - var(--w)) / 2 + var(--pad))) }
   .ph-body.has-facts { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) }
   .ph-copy { display: grid; gap: 22px; max-width: 760px }
-  .ph-copy :global(h1) { color: var(--white); font-size: clamp(40px, 5.6vw, 80px) }
+  .ph-copy :global(h1) { color: var(--white); font-size: clamp(38px, 5.4vw, 78px) }
   .ph-copy :global(.lede) { color: rgba(255,255,255,.86); max-width: 56ch }
   .ph-copy :global(.eyebrow) { color: var(--white) }
   .ph-copy :global(.small) { color: rgba(255,255,255,.75) }
@@ -54,6 +54,6 @@ const hasFacts = Astro.slots.has('facts');
   }
   @media (max-width: 560px) {
     .ph-facts :global(.fact) { width: calc(50% - 6px); padding: 14px }
-    .ph-body { padding: 22px 18px 26px }
+    .ph-body { padding-block: 22px 26px }
   }
 </style>

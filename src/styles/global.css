@@ -228,3 +228,16 @@ a.pcard:hover { transform: translateY(-3px); box-shadow: 0 18px 40px rgba(20,38,
   linear-gradient(160deg, #1E3A2A 0%, #14261C 70%) }
 .foto-ph svg { position: absolute; right: -12%; bottom: -18%; width: 78%; height: auto; opacity: .22 }
 .foto-ph svg path { fill: none; stroke: var(--lime); stroke-width: 6 }
+
+/* Design v2.1 (Davids Feedback 08.12.): klare Typografie ohne Unterstreichungen, mehr Versalien,
+   alle Flächen (auch Fußzeile) als eingerückte Panels mit gleichem Rand und gleichen Abständen. */
+:root { --pad: clamp(20px, 4vw, 40px) }
+.mark { text-decoration: none }
+h1 { text-transform: uppercase; letter-spacing: -0.03em; line-height: .96; font-weight: 700 }
+h3, .h3 { text-transform: uppercase; letter-spacing: -0.005em; font-size: clamp(16.5px, 1.35vw, 19px); line-height: 1.2; font-weight: 600 }
+.prose h3 { text-transform: none; font-size: clamp(20px, 1.8vw, 23px); letter-spacing: -0.015em }
+.btn { text-transform: uppercase; font-size: 13.5px; letter-spacing: .045em; font-weight: 600 }
+.btn-lg { font-size: 14px }
+.textlink { text-decoration: none; text-transform: uppercase; font-size: 13.5px; letter-spacing: .045em; border-bottom: 2px solid var(--lime); padding-bottom: 2px }
+.site-footer { margin: var(--gutter); border-radius: var(--r-xl); overflow: hidden }
+main > section:last-child { margin-bottom: 0 }
