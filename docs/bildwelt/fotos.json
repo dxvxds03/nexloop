@@ -240,5 +240,67 @@
       "Recycler (Wareneingang)"
     ],
     "status": "geprüft 08.12.2026"
+  },
+  {
+    "datei": "schrott-greifer",
+    "motiv": "Greifer lädt zerkleinerten Metallschrott in einer Recyclinghalle",
+    "alt": "Ein Kranggreifer hebt einen Haufen zerkleinerten Metallschrott in einer Recyclinghalle, dahinter offene Container.",
+    "fotograf": "Willians Huerta (Pexels)",
+    "quelle": "pexels",
+    "seite": "https://www.pexels.com/photo/industrial-scrap-metal-processing-facility-36397852/",
+    "lizenz": "Pexels-Lizenz",
+    "format": "3:2",
+    "verwendung": [
+      "Karte Schwarzmasse",
+      "Recycler (Prozess)",
+      "Blog: Lithium-Recyclingquote"
+    ],
+    "status": "geprüft 08.12.2026"
+  },
+  {
+    "datei": "schrott-container",
+    "motiv": "Kranggreifer über Schrottcontainern in einer offenen Halle",
+    "alt": "Ein leerer Kranggreifer hängt über offenen Containern mit Metallschrott in einer Halle mit Stahlträgern.",
+    "fotograf": "Willians Huerta (Pexels)",
+    "quelle": "pexels",
+    "seite": "https://www.pexels.com/photo/industrial-crane-sorting-scrap-metal-in-facility-36397860/",
+    "lizenz": "Pexels-Lizenz",
+    "format": "3:2",
+    "verwendung": [
+      "Karte Logistik",
+      "Recycler (Wareneingang)"
+    ],
+    "status": "geprüft 08.12.2026"
+  },
+  {
+    "datei": "schrott-halle",
+    "motiv": "Recyclinghalle mit Greifer und Schrott von unten",
+    "alt": "Blick von unten in eine Recyclinghalle: ein Kranggreifer über einem Haufen Metallschrott, oben das Hallendach mit Oberlichtern.",
+    "fotograf": "Willians Huerta (Pexels)",
+    "quelle": "pexels",
+    "seite": "https://www.pexels.com/photo/industrial-crane-sorting-metal-scrap-indoors-36397936/",
+    "lizenz": "Pexels-Lizenz",
+    "format": "3:2",
+    "verwendung": [
+      "Recycler",
+      "Social: Wissen"
+    ],
+    "status": "geprüft 08.12.2026"
+  },
+  {
+    "datei": "recyclinghof-luftbild",
+    "motiv": "Luftbild eines Recyclinghofs für Metall (Regensburg)",
+    "alt": "Luftbild eines Recyclinghofs mit sortierten Haufen aus Metallschrott, Maschinen und Containern.",
+    "fotograf": "Tobi and Chris (Pexels)",
+    "quelle": "pexels",
+    "seite": "https://www.pexels.com/photo/birds-eye-view-of-a-garbage-dump-22989049/",
+    "lizenz": "Pexels-Lizenz",
+    "format": "4:5",
+    "verwendung": [
+      "Recycler",
+      "Startseite (Problem)",
+      "Social: Instagram"
+    ],
+    "status": "geprüft 08.12.2026"
   }
 ]

@@ -75,9 +75,9 @@ Zuschnitte aus den Stockfotos, gebaut mit `node scripts/bildwelt/plaetze.mjs <or
 | hero-akku-check | 2000 × 1167 | akku-sammelbox |
 | karte-zelle | 1200 × 900 | rundzellen-nah |
 | karte-modul | 1200 × 900 | e-auto-batteriekomponenten |
-| karte-schwarzmasse | 1200 × 900 | foerderband-arbeiter |
+| karte-schwarzmasse | 1200 × 900 | schrott-greifer |
 | karte-labor | 1200 × 900 | labor-laptop |
-| karte-logistik | 1200 × 900 | altbatterien-handschuh |
+| karte-logistik | 1200 × 900 | schrott-container |
 | karte-scan | 1200 × 900 | lager-scan |
 
 Noch ohne passendes freies Foto: Zellfertigung/Modulmontage, Gitterboxen mit Altbatterien, E-Bike ohne Markenlogo. Kandidaten auf Unsplash sind dort fast alle Unsplash+ (nicht erlaubt).
