@@ -104,7 +104,7 @@ const iso = (date: Date) => date.toISOString().slice(0, 10);
 <style>
   .crumbs a { color: inherit }
   .meta-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 4px 0 0; padding: 12px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font-size: 15px; font-weight: 600; color: var(--ink) }
-  .meta-bar .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--lime) }
+  .meta-bar .dot { width: 6px; height: 6px; border-radius: 50%; corner-shape: round; background: var(--lime) }
   @media (max-width: 640px) { .meta-bar { font-size: 13.5px; gap: 4px 10px } }
   .hero-img { margin: calc(-1 * clamp(24px, 4vw, 56px)) 0 clamp(24px, 3vw, 40px); max-width: none }
   .hero-img img { display: block; width: 100%; height: auto; aspect-ratio: 21 / 9; object-fit: cover; border-radius: var(--r-xl) }

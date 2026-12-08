@@ -115,7 +115,7 @@ const faq = [
   .tiers { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; align-items: stretch }
   .tier { position: relative; border: 1px solid var(--line); border-radius: var(--r-m); padding: 28px 24px; display: flex; flex-direction: column; gap: 14px; background: var(--white) }
   .tier.featured { border: 2px solid var(--ink); box-shadow: var(--shadow) }
-  .badge { position: absolute; top: -13px; left: 24px; background: var(--lime); color: var(--ink); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px }
+  .badge { position: absolute; top: -13px; left: 24px; background: var(--lime); color: var(--ink); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; corner-shape: round }
   .tier h2, .tbl-title { font-size: clamp(22px, 2vw, 26px); font-weight: 800 }
   .tagline { color: var(--muted); min-height: 3.2em }
   .price { display: grid; gap: 2px; border-top: 1px solid var(--line); padding-top: 14px }
@@ -123,7 +123,7 @@ const faq = [
   .tier .btn { width: 100% }
   .feat { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 15px }
   .feat li { padding-left: 24px; position: relative }
-  .feat li::before { content: ""; position: absolute; left: 0; top: 7px; width: 12px; height: 12px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 0 1.5px var(--ink) }
+  .feat li::before { content: ""; position: absolute; left: 0; top: 7px; width: 12px; height: 12px; border-radius: 50%; corner-shape: round; background: var(--lime); box-shadow: 0 0 0 1.5px var(--ink) }
   @media (max-width: 1080px) { .tiers { grid-template-columns: 1fr 1fr; row-gap: 28px } }
   @media (max-width: 600px) { .tiers { grid-template-columns: 1fr } .tagline { min-height: 0 } }
 
@@ -143,7 +143,7 @@ const faq = [
   .faq details { border-bottom: 1px solid var(--line-strong) }
   .faq summary { cursor: pointer; list-style: none; font-weight: 700; font-size: 18px; padding: 20px 40px 20px 0; position: relative }
   .faq summary::-webkit-details-marker { display: none }
-  .faq summary::after { content: "+"; position: absolute; right: 4px; top: 14px; width: 30px; height: 30px; border-radius: 50%; background: var(--white); display: grid; place-items: center; font-weight: 800 }
+  .faq summary::after { content: "+"; position: absolute; right: 4px; top: 14px; width: 30px; height: 30px; border-radius: 50%; corner-shape: round; background: var(--white); display: grid; place-items: center; font-weight: 800 }
   .faq details[open] summary::after { content: "–"; background: var(--lime) }
   .faq details p { color: var(--muted); padding-bottom: 20px; max-width: 64ch }
   @media (max-width: 860px) { .faq-wrap { grid-template-columns: 1fr } }

@@ -6,8 +6,8 @@
     "directory": "./dist",
     "binding": "ASSETS",
     "not_found_handling": "404-page",
-    // Nur /api/* läuft durch den Worker, alles andere kommt direkt aus den statischen Dateien.
-    "run_worker_first": ["/api/*"]
+    // /api/* und /videos/* (Byte-Ranges für Safari) laufen durch den Worker, alles andere kommt direkt aus den statischen Dateien.
+    "run_worker_first": ["/api/*", "/videos/*"]
   },
   "d1_databases": [
     { "binding": "DB", "database_name": "nexloop-leads", "database_id": "019662e5-9a7a-4c58-9be8-a88718c7dfc5", "migrations_dir": "migrations" }
