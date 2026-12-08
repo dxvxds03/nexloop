@@ -3,7 +3,7 @@
 // Nur beim ersten Seitenaufruf je Sitzung, höchstens ca. 1,5 s. Ohne JS blendet CSS ihn nach 2,4 s selbst aus.
 ---
 <div class="nx-loader" aria-hidden="true">
-  <span class="nx-blob b1"></span><span class="nx-blob b2"></span><span class="nx-blob b3"></span>
+  <span class="nx-grad"></span>
   <span class="nx-mark">NEXL<svg class="nx-oo" viewBox="-14 -14 232 128"><path id="nx-loop" d="M100 50 C 84 22, 66 12, 50 12 C 26 12, 11 30, 11 50 C 11 70, 26 88, 50 88 C 66 88, 84 78, 100 50 C 116 22, 134 12, 150 12 C 174 12, 189 30, 189 50 C 189 70, 174 88, 150 88 C 134 88, 116 78, 100 50 Z"/><circle r="12.5"><animateMotion dur="1.5s" repeatCount="indefinite" keyPoints="0.5;1;0;0.5" keyTimes="0;0.5;0.5;1" calcMode="linear"><mpath href="#nx-loop"/></animateMotion></circle></svg>P</span>
 </div>
 <script is:inline>
@@ -22,13 +22,13 @@
   .nx-loader { position: fixed; inset: 0; z-index: 1000; background: var(--ink); display: grid; place-items: center; animation: nx-auto .45s ease 2.4s forwards; transition: opacity .45s ease, visibility .45s }
   .nx-loader { overflow: hidden; isolation: isolate }
   .nx-loader.out { opacity: 0; visibility: hidden }
-  .nx-blob { position: absolute; width: 70vmax; height: 70vmax; border-radius: 50%; filter: blur(70px); opacity: .55; z-index: -1; will-change: transform }
-  .nx-blob.b1 { background: radial-gradient(circle, #B5E34B 0%, rgba(181,227,75,0) 62%); left: -25vmax; top: -30vmax; animation: nx-d1 3.2s ease-in-out infinite alternate }
-  .nx-blob.b2 { background: radial-gradient(circle, #2E7D4F 0%, rgba(46,125,79,0) 64%); right: -28vmax; bottom: -32vmax; opacity: .8; animation: nx-d2 3.6s ease-in-out infinite alternate }
-  .nx-blob.b3 { background: radial-gradient(circle, #B5E34B 0%, rgba(181,227,75,0) 60%); width: 40vmax; height: 40vmax; right: 10vw; top: -18vmax; opacity: .3; animation: nx-d3 2.8s ease-in-out infinite alternate }
-  @keyframes nx-d1 { to { transform: translate(22vw, 18vh) scale(1.15) } }
-  @keyframes nx-d2 { to { transform: translate(-20vw, -14vh) scale(1.1) } }
-  @keyframes nx-d3 { to { transform: translate(-30vw, 30vh) scale(.9) } }
+  .nx-grad { position: absolute; inset: -60%; z-index: -1; pointer-events: none;
+    background:
+      radial-gradient(closest-side at 30% 35%, rgba(181,227,75,.42), rgba(181,227,75,0)),
+      radial-gradient(closest-side at 72% 68%, rgba(46,125,79,.75), rgba(46,125,79,0)),
+      radial-gradient(closest-side at 62% 28%, rgba(181,227,75,.18), rgba(181,227,75,0));
+    background-size: 100% 100%; filter: blur(30px); animation: nx-flow 3s ease-in-out infinite alternate }
+  @keyframes nx-flow { 0% { transform: translate(-6%, -4%) rotate(0deg) } 100% { transform: translate(6%, 5%) rotate(18deg) } }
   .nx-mark { display: inline-flex; align-items: baseline; color: var(--white); font-weight: 800; letter-spacing: -0.035em; line-height: 1; font-size: clamp(48px, 9vw, 120px); animation: nx-in .6s cubic-bezier(.2,.7,.2,1) both }
   .nx-oo { display: inline-block; height: .86em; width: 1.69em; margin: 0 -.02em 0 -.03em; overflow: visible; transform: translateY(.05em) }
   .nx-oo path { fill: none; stroke: currentColor; stroke-width: 21; stroke-linejoin: round }
