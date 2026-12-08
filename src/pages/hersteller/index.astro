@@ -209,7 +209,7 @@ const jsonLd = {
   .hero-copy { display: grid; gap: 24px }
   .hero-variant h1 { margin-bottom: 24px } /* data-only setzt display: revert, daher Abstand per margin */
   .hero-visual { position: relative; aspect-ratio: 1; max-width: 500px; width: 100%; justify-self: center }
-  .disc { position: absolute; inset: 6%; border-radius: 50%; background: var(--lime) }
+  .disc { position: absolute; inset: 6%; border-radius: 50%; corner-shape: round; background: var(--lime) }
   .seal-main { position: absolute; inset: 16%; display: grid; place-items: center; filter: drop-shadow(0 18px 30px rgba(20,38,28,.18)) }
   .seal-main :global(svg) { width: 100%; height: auto }
   .seal-b { position: absolute; right: -2%; bottom: 4%; transform: rotate(8deg) }
@@ -233,7 +233,7 @@ const jsonLd = {
   .steps li { display: grid; grid-template-columns: 56px 1fr; gap: 16px; padding: 22px 0; border-bottom: 1px solid var(--line) }
   .steps li h3 { margin-bottom: 6px }
   @media (max-width: 860px) { .how { grid-template-columns: 1fr } .how :global(.how-img) { min-height: 0; aspect-ratio: 16 / 10 } }
-  .step-n { width: 44px; height: 44px; border-radius: 50%; background: var(--lime); display: grid; place-items: center; font-weight: 800; font-size: 18px }
+  .step-n { width: 44px; height: 44px; border-radius: 50%; corner-shape: round; background: var(--lime); display: grid; place-items: center; font-weight: 800; font-size: 18px }
   .steps p { color: var(--muted) }
 
   .trust { display: grid; grid-template-columns: 1fr 1.2fr; gap: clamp(32px, 6vw, 80px); align-items: center }
@@ -241,7 +241,7 @@ const jsonLd = {
   .trust-copy { display: grid; gap: 20px }
   .checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px }
   .checks li { padding-left: 38px; position: relative }
-  .checks li::before { content: "✓"; position: absolute; left: 0; top: .1em; width: 24px; height: 24px; border-radius: 50%; background: var(--lime); color: var(--ink); display: grid; place-items: center; font-size: 13px; font-weight: 800; line-height: 1 }
+  .checks li::before { content: "✓"; position: absolute; left: 0; top: .1em; width: 24px; height: 24px; border-radius: 50%; corner-shape: round; background: var(--lime); color: var(--ink); display: grid; place-items: center; font-size: 13px; font-weight: 800; line-height: 1 }
   @media (max-width: 800px) { .trust { grid-template-columns: 1fr } }
 
   .tier { gap: 10px }
@@ -256,7 +256,7 @@ const jsonLd = {
   .faq details { border-bottom: 1px solid var(--line) }
   .faq summary { cursor: pointer; list-style: none; font-weight: 700; font-size: 18px; padding: 20px 40px 20px 0; position: relative }
   .faq summary::-webkit-details-marker { display: none }
-  .faq summary::after { content: "+"; position: absolute; right: 4px; top: 14px; width: 30px; height: 30px; border-radius: 50%; background: var(--mist); display: grid; place-items: center; font-weight: 800 }
+  .faq summary::after { content: "+"; position: absolute; right: 4px; top: 14px; width: 30px; height: 30px; border-radius: 50%; corner-shape: round; background: var(--mist); display: grid; place-items: center; font-weight: 800 }
   .faq details[open] summary::after { content: "–"; background: var(--lime) }
   .faq details p { color: var(--muted); padding-bottom: 20px; max-width: 64ch }
   @media (max-width: 860px) { .faq-wrap { grid-template-columns: 1fr } }

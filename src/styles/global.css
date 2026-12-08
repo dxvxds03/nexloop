@@ -54,7 +54,7 @@ p { margin: 0 }
 /* Buttons */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px;
-  padding: 12px 22px; border-radius: 999px; border: 1.5px solid transparent; font: inherit; font-weight: 700;
+  padding: 12px 22px; border-radius: 999px; corner-shape: round; border: 1.5px solid transparent; font: inherit; font-weight: 700;
   font-size: 16px; line-height: 1.2; text-decoration: none; cursor: pointer; transition: transform .15s, background .15s, border-color .15s;
 }
 .btn:hover { transform: translateY(-1px) }
@@ -91,14 +91,14 @@ p { margin: 0 }
 .card-link:hover { border-color: var(--ink); box-shadow: var(--shadow); transform: translateY(-2px) }
 .card .num { font-family: var(--f-mono); font-size: 13px; color: var(--leaf) }
 .bg-mist .card { border-color: transparent }
-.icon-dot { width: 44px; height: 44px; border-radius: 50%; background: var(--lime); display: grid; place-items: center; font-weight: 800 }
+.icon-dot { width: 44px; height: 44px; border-radius: 50%; corner-shape: round; background: var(--lime); display: grid; place-items: center; font-weight: 800 }
 
 /* Illustration auf Lime-Kreis (wie in der Folienwelt) */
 .ill { position: relative; isolation: isolate }
-.ill::before { content: ""; position: absolute; inset: 8% 6% 4% 10%; border-radius: 50%; background: var(--lime); z-index: -1 }
+.ill::before { content: ""; position: absolute; inset: 8% 6% 4% 10%; border-radius: 50%; corner-shape: round; background: var(--lime); z-index: -1 }
 
 /* Daten-Pille (GEA-Blau nur für Daten) */
-.data-pill { display: inline-flex; align-items: center; gap: 8px; font-family: var(--f-mono); font-size: 12.5px; color: var(--white); background: var(--data); border-radius: 999px; padding: 4px 12px }
+.data-pill { display: inline-flex; align-items: center; gap: 8px; font-family: var(--f-mono); font-size: 12.5px; color: var(--white); background: var(--data); border-radius: 999px; corner-shape: round; padding: 4px 12px }
 
 /* Formulare */
 .form { display: grid; gap: 18px }
@@ -171,7 +171,7 @@ h2.eyebrow, h3.eyebrow { letter-spacing: .09em }
 .btn { font-weight: 600; font-size: 15.5px; letter-spacing: -0.005em; gap: 14px }
 .btn-lg { min-height: 54px; font-size: 16px }
 .btn:has(.arr) { padding-right: 8px }
-.btn .arr { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; font-size: 17px; line-height: 1; flex: none; background: var(--ink); color: var(--lime) }
+.btn .arr { width: 38px; height: 38px; border-radius: 50%; corner-shape: round; display: grid; place-items: center; font-size: 17px; line-height: 1; flex: none; background: var(--ink); color: var(--lime) }
 .btn:not(.btn-lg) .arr { width: 32px; height: 32px; font-size: 15px }
 .btn-dark .arr { background: var(--white); color: var(--ink) }
 .btn-ghost .arr { background: var(--ink); color: var(--white) }
@@ -196,11 +196,11 @@ main > section.bg-mist + section, main > section.bg-ink + section, main > sectio
 .bg-ink .card p { color: #B9C7BC }
 .card-link { box-shadow: none }
 .card-link:hover { transform: translateY(-3px); box-shadow: 0 18px 40px rgba(20,38,28,.10) }
-.card .num { justify-self: start; font-family: var(--f-mono); font-size: 12px; letter-spacing: .04em; color: var(--ink); border: 1px solid var(--line-strong); border-radius: 999px; padding: 3px 10px }
+.card .num { justify-self: start; font-family: var(--f-mono); font-size: 12px; letter-spacing: .04em; color: var(--ink); border: 1px solid var(--line-strong); border-radius: 999px; corner-shape: round; padding: 3px 10px }
 .bg-ink .card .num { color: var(--white); border-color: rgba(255,255,255,.3) }
 
 /* Nummer im Kreis (01, 02 …) */
-.n-circle { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line-strong); display: grid; place-items: center; font-family: var(--f-mono); font-size: 13px; flex: none }
+.n-circle { width: 44px; height: 44px; border-radius: 50%; corner-shape: round; border: 1px solid var(--line-strong); display: grid; place-items: center; font-family: var(--f-mono); font-size: 13px; flex: none }
 .bg-ink .n-circle { border-color: rgba(255,255,255,.3) }
 
 /* Kennzahl */
@@ -304,7 +304,6 @@ main > section:last-child { margin-bottom: 0 }
 @keyframes ph-zoom { from { transform: scale(1.08) } to { transform: none } }
 @keyframes ph-up { from { opacity: 0; transform: translateY(24px) } to { opacity: 1; transform: none } }
 /* Hero-Animation erst nach dem Ladebildschirm */
-.nx-loading .ph .ph-img, .nx-loading .ph .ph-copy > *, .nx-loading .ph .ph-mark { animation-play-state: paused }
 
 /* Bewegter Verlauf, punktuell (David 08.12.): nur auf ausgewählten Flächen mit class="glow".
    Driftet langsam und verschiebt sich beim Scrollen (--gy aus src/lib/motion.ts). */
@@ -325,3 +324,25 @@ main > section:last-child { margin-bottom: 0 }
   50% { transform: translate3d(6%, calc(var(--gy, 0) * 1px - 3%), 0) rotate(8deg) scale(1.08) }
   100% { transform: translate3d(-5%, calc(var(--gy, 0) * 1px + 4%), 0) rotate(-6deg) scale(1.03) }
 }
+
+/* v3.2 Buttons: einheitliches Spacing. Pfeilkreis sitzt oben, rechts und unten gleich weit vom Rand (--bi),
+   Text links mit ruhigem Innenabstand (--bl), Abstand Text-Kreis (--bg). Höhe fest statt min-height. */
+.btn { --bh: 48px; --bc: 36px; --bl: 24px; --bg: 14px; --bw: 1.5px;
+  height: var(--bh); min-height: 0; padding: 0 var(--bl); gap: var(--bg); box-sizing: border-box }
+.btn-lg { --bh: 58px; --bc: 44px; --bl: 28px; --bg: 18px }
+.btn:has(.arr) { padding-left: var(--bl); padding-right: calc((var(--bh) - var(--bc)) / 2 - var(--bw)) }
+.btn .arr, .btn:not(.btn-lg) .arr { width: var(--bc); height: var(--bc) }
+@media (max-width: 640px) {
+  .btn { --bh: 46px; --bc: 34px; --bl: 20px; --bg: 12px; padding: 0 var(--bl) }
+  .btn-lg { --bh: 52px; --bc: 40px; --bl: 22px; --bg: 14px }
+  .btn:has(.arr) { padding-right: calc((var(--bh) - var(--bc)) / 2 - var(--bw)) }
+}
+
+/* v3.2 Squircles: weiche Superellipsen-Ecken, wo der Browser es kann (sonst normale Rundung). Kreise bleiben rund. */
+@supports (corner-shape: squircle) {
+  *, *::before, *::after { corner-shape: squircle }
+  :root { --r-s: 14px; --r-m: 22px; --r-l: 44px; --r-xl: 56px }
+}
+@supports (corner-shape: squircle) { @media (max-width: 640px) { :root { --r-xl: 36px } } }
+/* Pillen (Buttons, Navigation) bleiben echte Pillen */
+.btn, .btn .arr, .go { corner-shape: round !important }
