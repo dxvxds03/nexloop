@@ -1,0 +1,320 @@
+---
+// Batterie-Check „Recyclingfähigkeit prüfen“ (Du-Form). Drei Fragen mit großen Kacheln, danach eine Einschätzung
+// in drei Stufen mit Material, Daten, Abgabe und einem Hinweis zur Batterieverordnung.
+// Wird auf /recyclingfaehigkeit-pruefen/ (Hauptseite) und /verbraucher/ eingebunden.
+// Gemessen: check_submit {geraet, chemie, siegel, level} und consumer_care {pos} (einmal je Besuch).
+// Nichts geht an D1, nur anonyme Plausible-Events.
+import Seal from './Seal.astro';
+
+interface Props { id?: string; pos?: string }
+const { id = 'check', pos = 'check' } = Astro.props;
+
+const geraete = [
+  { v: 'e-bike', l: 'E-Bike oder E-Scooter' },
+  { v: 'handy', l: 'Handy, Tablet oder Laptop' },
+  { v: 'werkzeug', l: 'Akkuwerkzeug oder Gartengerät' },
+  { v: 'e-auto', l: 'Elektroauto' },
+  { v: 'speicher', l: 'Heimspeicher' },
+];
+// Illustrationen aus der Bildwelt (public/img/check/, auf Lime-Kreis).
+const chemien = [
+  { v: 'nmc', code: 'NMC · NCA', l: 'Nickel, Mangan, Kobalt', img: 'nmc-batterie' },
+  { v: 'lfp', code: 'LFP', l: 'Lithium-Eisenphosphat', img: 'lfp-batterie' },
+  { v: 'unbekannt', code: 'Weiß ich nicht', l: 'Kein Problem, wir schätzen trotzdem', img: 'lupe' },
+];
+---
+<div class="bc" id={id} data-bc data-pos={pos}>
+  <form class="bc-card bc-form" data-bc-form novalidate aria-label="Recyclingfähigkeit prüfen">
+    <div class="bc-top">
+      <ol class="bc-dots" aria-hidden="true"><li class="on"></li><li></li><li></li></ol>
+      <span class="bc-count sr-only" data-bc-count aria-live="polite">Frage 1 von 3</span>
+      <button type="button" class="bc-back" data-bc-back hidden><span aria-hidden="true">←</span> Zurück</button>
+    </div>
+
+    <fieldset class="bc-step" data-step="1">
+      <legend>Was für ein Akku ist es?</legend>
+      <div class="bc-tiles t-geraet">
+        {geraete.map((g) => (
+          <label class="bc-tile">
+            <input type="radio" name="geraet" value={g.v} />
+            <span class="bc-ill" aria-hidden="true"><img src={`/img/check/check-${g.v}.webp`} alt="" width="320" height="320" loading="lazy" decoding="async" /></span>
+            <span class="bc-l">{g.l}</span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+
+    <fieldset class="bc-step" data-step="2" hidden>
+      <legend>Welche Zellchemie hat er?</legend>
+      <p class="bc-hint">Steht auf dem Typenschild, im Datenblatt oder in der Anleitung, oft als „Li-ion NMC“ oder „LiFePO4“.</p>
+      <div class="bc-tiles t-chemie">
+        {chemien.map((c) => (
+          <label class="bc-tile">
+            <input type="radio" name="chemie" value={c.v} />
+            <span class="bc-ill" aria-hidden="true"><img src={`/img/check/${c.img}.webp`} alt="" width="240" height="240" loading="lazy" decoding="async" /></span>
+            <span class="bc-txt"><span class="bc-code">{c.code}</span><span class="bc-sub">{c.l}</span></span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+
+    <fieldset class="bc-step" data-step="3" hidden>
+      <legend>Trägt der Akku das Siegel „Built for Recycling“?</legend>
+      <div class="bc-tiles t-siegel">
+        <label class="bc-tile">
+          <input type="radio" name="siegel" value="ja" />
+          <span class="bc-seal" aria-hidden="true"><Seal level={3} size={52} /></span>
+          <span class="bc-l">Ja, ist drauf</span>
+        </label>
+        <label class="bc-tile">
+          <input type="radio" name="siegel" value="nein" />
+          <span class="bc-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m6 6 12 12"/></svg></span>
+          <span class="bc-l">Nein</span>
+        </label>
+        <label class="bc-tile">
+          <input type="radio" name="siegel" value="unbekannt" />
+          <span class="bc-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.5a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.7M12 16.8v.2"/></svg></span>
+          <span class="bc-l">Weiß ich nicht</span>
+        </label>
+      </div>
+    </fieldset>
+    <p class="bc-err" hidden>Bitte wähle aus, was für ein Akku es ist.</p>
+  </form>
+
+  <div class="bc-card bc-result" data-bc-result hidden aria-live="polite" tabindex="-1">
+    <div class="bc-gauge" data-bc-gauge data-level="1">
+      <div class="bc-bars" aria-hidden="true"><span></span><span></span><span></span></div>
+      <ol class="bc-scale"><li>Unklar</li><li>Recycelbar</li><li>Vorbereitet</li></ol>
+    </div>
+    <h3 class="bc-title" data-bc-title></h3>
+    <p class="bc-sum" data-bc-sum></p>
+    <ul class="bc-rows">
+      <li><span class="bc-ill sm" aria-hidden="true"><img src="/img/check/black-mass.webp" alt="" width="240" height="240" loading="lazy" decoding="async" /></span><div><h4>Material</h4><p data-bc-row="material"></p></div></li>
+      <li><span class="bc-ill sm" aria-hidden="true"><img src="/img/check/batteriepass-tablet.webp" alt="" width="320" height="320" loading="lazy" decoding="async" /></span><div><h4>Daten</h4><p data-bc-row="daten"></p></div></li>
+      <li><span class="bc-ill sm" aria-hidden="true"><img src="/img/check/sammelbox-hand.webp" alt="" width="320" height="320" loading="lazy" decoding="async" /></span><div><h4>Abgabe</h4><p data-bc-row="abgabe"></p></div></li>
+    </ul>
+    <p class="bc-note" data-bc-note></p>
+    <div class="bc-actions">
+      <button class="btn btn-primary btn-lg" type="button" data-care-btn data-pos={pos}>Mir ist Recycling wichtig<span class="arr" aria-hidden="true">→</span></button>
+      <button class="btn btn-ghost btn-lg" type="button" data-bc-reset>Andere Batterie</button>
+    </div>
+    <p class="care-done" hidden>Danke. Deine Stimme zählt: Wir zeigen Herstellern, wie vielen Menschen Recycling wichtig ist.</p>
+  </div>
+</div>
+
+<script>
+  import { track } from '../lib/track';
+
+  // „Mir ist Recycling wichtig“ für die ganze Seite: einmal je Besuch zählen, danach alle Buttons als erledigt zeigen.
+  // Ein Button zeigt seinen Dank im nächsten Bereich mit [data-care] oder im Ergebnis des Checks.
+  let cared = false;
+  const careBtns = [...document.querySelectorAll<HTMLButtonElement>('[data-care-btn]')];
+  careBtns.forEach((b) => b.addEventListener('click', () => {
+    if (!cared) track('consumer_care', { pos: b.dataset.pos || '' });
+    cared = true;
+    careBtns.forEach((x) => {
+      x.hidden = true;
+      const done = x.closest('[data-care], .bc-result')?.querySelector<HTMLElement>('.care-done');
+      if (done) done.hidden = false;
+    });
+  }));
+
+  const GERAET: Record<string, { name: string; abgabe: string; note: string }> = {
+    'e-bike': {
+      name: 'E-Bike-Akku',
+      abgabe: 'Im Fahrradhandel oder am Wertstoffhof, mit abgeklebten Polen. Nie in den Hausmüll.',
+      note: 'Ab 18. Februar 2027 bekommen neue E-Bike- und E-Scooter-Akkus in der EU einen digitalen Batteriepass mit QR-Code.',
+    },
+    handy: {
+      name: 'Geräteakku',
+      abgabe: 'Im Elektronikhandel, an Sammelboxen im Supermarkt oder am Wertstoffhof. Fest verbaute Akkus mit dem ganzen Gerät abgeben.',
+      note: 'Ab 18. Februar 2027 müssen Akkus in neuen Geräten in der Regel vom Nutzer selbst entnommen und getauscht werden können.',
+    },
+    werkzeug: {
+      name: 'Werkzeugakku',
+      abgabe: 'Im Baumarkt, an Sammelboxen oder am Wertstoffhof. Pole vorher abkleben.',
+      note: 'Werkzeugakkus bestehen meist aus vielen Rundzellen. Wer weiß, welche Zellen verbaut sind, kann sie gezielter recyceln.',
+    },
+    'e-auto': {
+      name: 'Autobatterie',
+      abgabe: 'Über Hersteller oder Autohaus. Die Batterie wird dort fachgerecht ausgebaut und an einen Recycler übergeben.',
+      note: 'Ab 18. Februar 2027 braucht jede neue Antriebsbatterie in der EU einen digitalen Batteriepass.',
+    },
+    speicher: {
+      name: 'Heimspeicher',
+      abgabe: 'Über den Installateur oder den Hersteller des Speichers. Nicht selbst ausbauen.',
+      note: 'Ab 18. Februar 2027 brauchen neue Speicher über 2 kWh in der EU einen digitalen Batteriepass.',
+    },
+  };
+  const CHEMIE: Record<string, { kurz: string; material: string }> = {
+    nmc: { kurz: 'NMC/NCA', material: 'Enthält Nickel und Kobalt. Beide Metalle sind wertvoll und werden beim Recycling gezielt zurückgewonnen, zusammen mit Lithium und Kupfer.' },
+    lfp: { kurz: 'LFP', material: 'Enthält kein Kobalt und kein Nickel. Das Recycling lohnt sich wirtschaftlich weniger, deshalb entscheiden hier Daten und Sortierung, ob Lithium zurückkommt.' },
+    unbekannt: { kurz: 'Chemie unbekannt', material: 'Die Zellchemie entscheidet, welches Verfahren der Recycler wählt. Sie steht meist auf dem Typenschild oder im Datenblatt.' },
+  };
+  const DATEN: Record<string, string> = {
+    ja: 'Der Hersteller hat Chemie, Aufbau und Sicherheitshinweise hinterlegt. Der Recycler kann den Akku sicher zerlegen und mehr Material zurückgewinnen.',
+    nein: 'Der Recycler weiß oft nicht genau, was im Akku steckt. Er muss vorsichtig und pauschal verarbeiten, dabei geht leichter Material verloren.',
+    unbekannt: 'Schau auf Akku oder Verpackung nach dem Siegel „Built for Recycling“. Ohne solche Angaben fehlt dem Recycler das Wissen über den Akku.',
+  };
+  const STUFE = [
+    { t: 'Recycelbar, aber vieles bleibt unklar.' },
+    { t: 'Recycelbar, aber ohne Daten für den Recycler.' },
+    { t: 'Bestens vorbereitet fürs Recycling.' },
+  ];
+
+  document.querySelectorAll<HTMLElement>('[data-bc]').forEach((root) => {
+    const form = root.querySelector<HTMLFormElement>('[data-bc-form]')!;
+    const result = root.querySelector<HTMLElement>('[data-bc-result]')!;
+    const steps = [...form.querySelectorAll<HTMLElement>('.bc-step')];
+    const dots = [...form.querySelectorAll<HTMLElement>('.bc-dots li')];
+    const countEl = form.querySelector<HTMLElement>('[data-bc-count]')!;
+    const backBtn = form.querySelector<HTMLButtonElement>('[data-bc-back]')!;
+    const err = form.querySelector<HTMLElement>('.bc-err')!;
+    const set = (sel: string, text: string) => { root.querySelector<HTMLElement>(sel)!.textContent = text; };
+
+    let cur = 0;
+    const show = (n: number, focus = false) => {
+      cur = n;
+      steps.forEach((st, k) => { st.hidden = k !== n; });
+      dots.forEach((d, k) => d.classList.toggle('on', k <= n));
+      countEl.textContent = `Frage ${n + 1} von ${steps.length}`;
+      backBtn.hidden = n === 0;
+      if (focus) steps[n].querySelector<HTMLInputElement>('input:checked, input')?.focus({ preventScroll: true });
+    };
+    // Auswahl springt automatisch weiter, nach Frage 3 kommt die Einschätzung.
+    steps.forEach((st, k) => st.addEventListener('change', () => {
+      setTimeout(() => { if (k < steps.length - 1) show(k + 1, true); else form.requestSubmit(); }, 240);
+    }));
+    backBtn.addEventListener('click', () => show(Math.max(0, cur - 1), true));
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const fd = new FormData(form);
+      const geraet = String(fd.get('geraet') || '');
+      const chemie = String(fd.get('chemie') || 'unbekannt');
+      const siegel = String(fd.get('siegel') || 'unbekannt');
+      if (!geraet) { err.hidden = false; show(0, true); return; }
+      err.hidden = true;
+
+      const level = siegel === 'ja' ? 3 : chemie !== 'unbekannt' ? 2 : 1;
+      const g = GERAET[geraet];
+      set('[data-bc-title]', STUFE[level - 1].t);
+      set('[data-bc-sum]', [g.name, CHEMIE[chemie].kurz, siegel === 'ja' ? 'mit Siegel' : siegel === 'nein' ? 'ohne Siegel' : 'Siegel unklar'].join(' · '));
+      set('[data-bc-row="material"]', CHEMIE[chemie].material);
+      set('[data-bc-row="daten"]', DATEN[siegel]);
+      set('[data-bc-row="abgabe"]', g.abgabe);
+      set('[data-bc-note]', g.note);
+
+      const gauge = root.querySelector<HTMLElement>('[data-bc-gauge]')!;
+      gauge.dataset.level = '0';
+      form.hidden = true; result.hidden = false;
+      requestAnimationFrame(() => requestAnimationFrame(() => { gauge.dataset.level = String(level); }));
+      result.focus({ preventScroll: true });
+      const r = result.getBoundingClientRect();
+      if (r.top < 0 || r.top > innerHeight * 0.4) result.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      track('check_submit', { geraet, chemie, siegel, level: String(level) });
+    });
+
+    root.querySelector('[data-bc-reset]')!.addEventListener('click', () => {
+      result.hidden = true; form.hidden = false; form.reset(); show(0, true);
+    });
+    show(0);
+  });
+</script>
+
+<style>
+  .bc { color: var(--ink); scroll-margin-top: 96px }
+  .bc-card { background: var(--white); border-radius: 32px; corner-shape: squircle; padding: clamp(22px, 3vw, 40px); box-shadow: 0 40px 80px -40px rgba(0,0,0,.55); display: grid; gap: 20px; align-content: start }
+  .bc-form { min-height: 470px }
+  .bc-form[hidden], .bc-result[hidden], .bc-step[hidden], .bc-err[hidden], .care-done[hidden], [data-care-btn][hidden] { display: none }
+
+  /* Kopf: Fortschritt als drei Striche, Zähler, Zurück */
+  .bc-top { display: flex; align-items: center; gap: 14px; min-height: 32px }
+  .bc-dots { list-style: none; display: flex; gap: 6px; margin: 0; padding: 0 }
+  .bc-dots li { width: 28px; height: 6px; border-radius: 99px; corner-shape: round; background: var(--mist); transition: background .3s, width .3s }
+  .bc-dots li.on { background: var(--lime); width: 40px }
+  .bc-count { white-space: nowrap; font-family: var(--f-mono); font-size: 12.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted) }
+  .bc-back { margin-left: auto; white-space: nowrap; background: none; border: 0; font: inherit; font-weight: 600; font-size: 15px; cursor: pointer; color: var(--ink); padding: 6px 0 }
+  .bc-back:hover span { display: inline-block; transform: translateX(-2px) }
+
+  .bc-step { border: 0; margin: 0; padding: 0; min-width: 0; display: grid; gap: 14px; animation: bc-in .35s cubic-bezier(.2,.7,.2,1) }
+  .bc-step legend { float: left; width: 100%; padding: 6px 0 4px; font-family: var(--f-display); font-size: clamp(24px, 2.6vw, 34px); font-weight: 700; letter-spacing: -0.03em; line-height: 1.08; text-transform: uppercase; text-wrap: balance }
+  .bc-hint { color: var(--muted); font-size: 15.5px; margin-top: -4px; max-width: 52ch }
+
+  /* Kacheln */
+  .bc-tiles { display: grid; gap: 10px }
+  .t-geraet { grid-template-columns: repeat(6, 1fr) }
+  .t-geraet .bc-tile { grid-column: span 2 }
+  .t-geraet .bc-tile:nth-child(n+4) { grid-column: span 3 }
+  .t-chemie, .t-siegel { grid-template-columns: repeat(3, 1fr) }
+  .bc-tile { position: relative; display: grid; align-content: space-between; gap: 18px; min-height: 132px; padding: 18px; border-radius: 22px; corner-shape: squircle; background: var(--mist); border: 1.5px solid transparent; cursor: pointer; transition: background .2s, border-color .2s, transform .2s, box-shadow .2s }
+  .bc-tile::after { content: ""; position: absolute; top: 16px; right: 16px; width: 22px; height: 22px; border-radius: 50%; corner-shape: round; border: 1.5px solid var(--line-strong); background: var(--white); transition: all .2s }
+  .bc-tile:hover { border-color: var(--ink); transform: translateY(-2px); box-shadow: 0 14px 28px -18px rgba(20,38,28,.45) }
+  .bc-tile:has(input:checked) { background: var(--lime); border-color: var(--lime) }
+  .bc-tile:has(input:checked)::after { border-color: var(--ink); background: var(--ink); box-shadow: inset 0 0 0 5px var(--lime) }
+  .bc-tile:has(input:focus-visible) { outline: 3px solid var(--ink); outline-offset: 2px }
+  .bc-tile input { position: absolute; opacity: 0; pointer-events: none }
+  .bc-l { font-weight: 650; font-size: 16px; line-height: 1.25; letter-spacing: -0.01em; padding-right: 8px }
+  .bc-ic { width: 46px; height: 46px; border-radius: 50%; corner-shape: round; background: var(--white); display: grid; place-items: center; flex: none }
+  .bc-ic svg { width: 26px; height: 26px; fill: none; stroke: var(--ink); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round }
+  .bc-ill { width: 84px; height: 84px; border-radius: 50%; corner-shape: round; background: var(--lime); display: grid; place-items: center; flex: none; overflow: hidden }
+  .bc-ill img { width: 76%; height: 76%; object-fit: contain }
+  .bc-ill.sm { width: 64px; height: 64px }
+  .bc-tile:has(input:checked) .bc-ill { background: var(--white) }
+  .bc-txt { display: grid; gap: 4px }
+  .bc-sub { font-size: 14.5px; color: var(--muted); line-height: 1.3; padding-right: 8px }
+  .bc-tile:has(input:checked) .bc-ic { background: var(--ink) }
+  .bc-tile:has(input:checked) .bc-ic svg { stroke: var(--lime) }
+  .bc-code { font-family: var(--f-display); font-weight: 700; font-size: clamp(19px, 1.7vw, 22px); letter-spacing: -0.02em; line-height: 1.1; white-space: nowrap }
+  .bc-tile:has(input:checked) .bc-sub { color: var(--ink) }
+  .bc-seal { display: block; width: 52px; height: 52px; line-height: 0 }
+  .bc-err { color: #b3261e; font-weight: 600 }
+
+  /* Ergebnis */
+  .bc-result { gap: 22px; outline: none; scroll-margin-top: 92px; animation: bc-up .45s cubic-bezier(.2,.7,.2,1) }
+  .bc-gauge { display: grid; gap: 10px }
+  .bc-bars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px }
+  .bc-bars span { position: relative; height: 14px; border-radius: 99px; corner-shape: round; background: var(--mist); overflow: hidden }
+  .bc-bars span::before { content: ""; position: absolute; inset: 0; background: var(--lime); transform: scaleX(0); transform-origin: left; transition: transform .45s cubic-bezier(.2,.7,.2,1) }
+  .bc-bars span:nth-child(2)::before { transition-delay: .18s }
+  .bc-bars span:nth-child(3)::before { transition-delay: .36s }
+  .bc-gauge[data-level="1"] span:nth-child(-n+1)::before,
+  .bc-gauge[data-level="2"] span:nth-child(-n+2)::before,
+  .bc-gauge[data-level="3"] span::before { transform: none }
+  .bc-scale { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; font-family: var(--f-mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--soft) }
+  .bc-gauge[data-level="1"] li:nth-child(1), .bc-gauge[data-level="2"] li:nth-child(2), .bc-gauge[data-level="3"] li:nth-child(3) { color: var(--ink); font-weight: 600 }
+  .bc-title { font-size: clamp(26px, 3vw, 40px); font-weight: 700; letter-spacing: -0.03em; line-height: 1.02; text-transform: uppercase; text-wrap: balance }
+  .bc-sum { font-family: var(--f-mono); font-size: 13px; color: var(--muted); margin-top: -8px }
+  .bc-rows { list-style: none; margin: 0; padding: 0; display: grid; border-top: 1px solid var(--line) }
+  .bc-rows li { display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: start; padding: 16px 0; border-bottom: 1px solid var(--line) }
+  .bc-rows h4 { font-size: 13px; font-family: var(--f-mono); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; margin: 2px 0 4px }
+  .bc-rows p { color: var(--muted); line-height: 1.5 }
+  .bc-note { background: var(--mist); border-radius: 18px; corner-shape: squircle; padding: 14px 18px; font-size: 15px; line-height: 1.5 }
+  .bc-note::before { content: "Gut zu wissen: "; font-weight: 700 }
+  .bc-actions { display: flex; gap: 10px; flex-wrap: wrap }
+  .bc-result .btn-ghost { color: var(--ink); border-color: var(--line-strong) }
+  .care-done { font-weight: 600; max-width: 46ch }
+
+  @keyframes bc-in { from { opacity: 0; transform: translateX(14px) } to { opacity: 1; transform: none } }
+  @keyframes bc-up { from { opacity: 0; transform: translateY(14px) } to { opacity: 1; transform: none } }
+  @media (prefers-reduced-motion: reduce) { .bc-step, .bc-result { animation: none } .bc-bars span::before { transition: none } }
+
+  @media (max-width: 640px) {
+    .bc-card { border-radius: 24px; padding: 20px 16px }
+    .bc-form { min-height: 0 }
+    .t-geraet { grid-template-columns: 1fr 1fr }
+    .t-geraet .bc-tile, .t-geraet .bc-tile:nth-child(n+4) { grid-column: auto }
+    .t-geraet .bc-tile:last-child { grid-column: 1 / -1 }
+    .t-chemie, .t-siegel { grid-template-columns: 1fr }
+    .t-chemie .bc-tile, .t-siegel .bc-tile { min-height: 0; grid-template-columns: auto 1fr; align-items: center; gap: 14px; padding: 14px 52px 14px 14px }
+    .t-chemie .bc-tile::after, .t-siegel .bc-tile::after { top: 50%; translate: 0 -50% }
+    .t-chemie .bc-ill, .t-geraet .bc-ill { width: 60px; height: 60px }
+    .bc-ill.sm { width: 52px; height: 52px }
+    .bc-tile { min-height: 100px; padding: 14px; gap: 12px }
+    .bc-top { gap: 10px }
+    .bc-dots li { width: 18px } .bc-dots li.on { width: 26px }
+    .t-geraet .bc-tile:last-child { min-height: 0; grid-template-columns: auto 1fr; align-items: center }
+    .bc-tile::after { top: 12px; right: 12px }
+    .bc-actions .btn { width: 100%; justify-content: space-between }
+  }
+</style>
