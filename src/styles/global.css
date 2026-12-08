@@ -346,3 +346,6 @@ main > section:last-child { margin-bottom: 0 }
 @supports (corner-shape: squircle) { @media (max-width: 640px) { :root { --r-xl: 36px } } }
 /* Pillen (Buttons, Navigation) bleiben echte Pillen */
 .btn, .btn .arr, .go { corner-shape: round !important }
+
+/* Sprungziele: Platz für den klebenden Header lassen */
+html { scroll-padding-top: 88px }
