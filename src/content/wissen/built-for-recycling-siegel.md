@@ -44,6 +44,8 @@ sources:
     publisher: "Universität Münster"
     url: "https://www.uni-muenster.de/Chemie.bm/Aktuelles/2026/NatureEnergy2-2026.html"
     date: "2026"
+image: "/bilder/fotos/industriebatterien-pruefung-1600.webp"
+imageAlt: "Ein Mitarbeiter prüft eine Reihe großer Industriebatterien in einer Lagerhalle."
 ---
 
 Ob eine Batterie gut recycelt werden kann, entscheidet sich lange bevor sie in einer Recyclinganlage ankommt: bei der Konstruktion, bei den Daten, die der Hersteller mitliefert, und bei der Frage, ob ihr Rückweg organisiert ist. Das Siegel **Built for Recycling** macht genau das sichtbar, in vier Stufen.

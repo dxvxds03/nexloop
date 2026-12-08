@@ -56,6 +56,8 @@ sources:
     publisher: "EUR-Lex"
     url: "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX%3A02023R1542-20250731"
     date: "2025-07-31"
+image: "/bilder/fotos/akku-sammelbox-1600.webp"
+imageAlt: "Eine Hand wirft eine gebrauchte Batterie in eine grüne Sammelbox mit dem Hinweis „Achtung Brandgefahr“."
 ---
 
 Ein E-Bike-Akku hält viele Jahre, aber irgendwann ist Schluss. Dann gehört er weder in den Keller noch in den Restmüll, sondern zurück in den Kreislauf. Die gute Nachricht: Abgeben ist kostenlos und einfacher geworden. Hier steht, wohin du ihn bringst, worauf du achten musst und was danach mit ihm passiert.

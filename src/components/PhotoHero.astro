@@ -52,8 +52,20 @@ const hasFacts = Astro.slots.has('facts');
     .ph-m .ph-frame { padding-top: 26vh }
     .ph-wm .ph-frame { padding-top: 46vh }
   }
-  @media (max-width: 560px) {
-    .ph-facts :global(.fact) { width: calc(50% - 6px); padding: 14px }
-    .ph-body { padding-block: 22px 26px }
+  @media (max-width: 640px) {
+    .ph-frame, .ph-l .ph-frame { padding-top: 30vh }
+    .ph-m .ph-frame { padding-top: 18vh }
+    .ph-wm .ph-frame { padding-top: 34vh }
+    .ph-mark { font-size: 19.5vw; top: 22px; letter-spacing: -0.06em }
+    .ph-shade { background: linear-gradient(180deg, rgba(20,38,28,.35) 0%, rgba(20,38,28,0) 22%, rgba(20,38,28,.55) 45%, rgba(20,38,28,.88) 100%) }
+    .ph-body { padding-block: 20px 20px; gap: 18px }
+    .ph-copy { gap: 14px }
+    .ph-copy :global(h1) { font-size: clamp(31px, 9vw, 38px) }
+    .ph-copy :global(.lede) { font-size: 15.5px; line-height: 1.5 }
+    .ph-copy :global(.actions) { gap: 8px; margin-top: 4px }
+    .ph-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px }
+    .ph-facts :global(.fact) { width: auto; padding: 12px 14px; border-radius: 16px; gap: 4px }
+    .ph-facts :global(.fact b) { font-size: 22px }
+    .ph-facts :global(.fact span) { font-size: 12px; line-height: 1.35 }
   }
 </style>
