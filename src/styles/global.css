@@ -350,3 +350,6 @@ main > section:last-child { margin-bottom: 0 }
 /* Sprungziele: Platz für den klebenden Header lassen */
 html { scroll-padding-top: 88px }
 .ph .ph-poster { animation: none !important }
+
+/* Startseite: Header kommt erst beim Scrollen, der Hero füllt den ersten Bildschirm */
+html.hdr-auto .ph-xl .ph-frame { min-height: calc(100svh - 2 * var(--gutter)); max-height: none }
