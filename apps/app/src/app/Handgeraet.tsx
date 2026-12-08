@@ -13,6 +13,9 @@ export function Handgeraet({ camera = false }: { camera?: boolean }) {
   const [box, setBox] = useState(next?.box ?? 'GB-14');
   const [result, setResult] = useState<{ b: Battery | null; code: string; hit: boolean } | null>(null);
   const [cam, setCam] = useState(false);
+  const [scanning, setScanning] = useState<Battery | null>(null);
+  const timer = useRef(0);
+  useEffect(() => () => clearTimeout(timer.current), []);
 
   useEffect(() => { if (next && !result) setBox(next.box); }, [next?.id]);
 
@@ -22,6 +25,12 @@ export function Handgeraet({ camera = false }: { camera?: boolean }) {
     setResult({ b, code, hit });
     emit({ type: 'scan', id: b?.id ?? code, hit });
     if (navigator.vibrate) navigator.vibrate(hit ? 60 : [40, 60, 40]);
+  };
+
+  /** Tippen in der Gitterbox steht für das Anvisieren: kurz den Sucher zeigen, dann das Ergebnis. */
+  const aim = (b: Battery) => {
+    setScanning(b);
+    timer.current = window.setTimeout(() => { setScanning(null); scan(b.id); }, 800);
   };
 
   const confirm = () => {
@@ -72,11 +81,11 @@ export function Handgeraet({ camera = false }: { camera?: boolean }) {
                 <select value={box} onChange={(e) => setBox(e.target.value)} aria-label="Gitterbox wählen">
                   {BOXES.map((x) => <option key={x}>{x}</option>)}
                 </select>
-                <span className="muted">Tippen = scannen</span>
+                <span className="muted">Batterie antippen = scannen</span>
               </div>
               <div className="hg-grid">
                 {inBox.map((b) => (
-                  <button key={b.id} className={`hg-cell ${s.sorted.includes(b.id) ? 'is-gone' : ''}`} onClick={() => scan(b.id)} disabled={s.sorted.includes(b.id)}
+                  <button key={b.id} className={`hg-cell ${s.sorted.includes(b.id) ? 'is-gone' : ''}`} onClick={() => aim(b)} disabled={s.sorted.includes(b.id)}
                     data-tour={b.id === next?.id ? 'device-target' : b.slot === 2 ? 'device-miss' : undefined}>
                     <span className="hg-slot">{b.slot}</span>
                     <span className="hg-batt"><i /></span>
@@ -91,6 +100,18 @@ export function Handgeraet({ camera = false }: { camera?: boolean }) {
             {camera && <button className="btn btn-dark btn-block" onClick={() => setCam(true)}>{Icon.scan({ size: 18 })} Mit Kamera scannen</button>}
           </div>
         </>
+      )}
+
+      {scanning && (
+        <div className="hg-scan" aria-live="polite">
+          <div className="hg-scan-view">
+            <img src="/illus/lfp-batterie.webp" alt="" />
+            <span className="hg-scan-frame"><i /><i /><i /><i /></span>
+            <span className="hg-scan-line" />
+          </div>
+          <p>Scanne Batterie …</p>
+          <span className="mono">{scanning.box} · Platz {scanning.slot}</span>
+        </div>
       )}
 
       {result && (
