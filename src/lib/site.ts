@@ -14,9 +14,8 @@ export type Segment = 'hersteller' | 'recycler' | 'endkunde' | 'allgemein';
 export const NAV = [
   { href: '/hersteller/', label: 'Für Hersteller' },
   { href: '/recycler/', label: 'Für Recycler' },
+  { href: '/verbraucher/', label: 'Für Verbraucher' },
   { href: '/siegel/', label: 'Das Siegel' },
-  { href: '/blog/', label: 'Blog' },
-  { href: '/ueber-uns/', label: 'Über uns' },
 ];
 
 // Statische Seiten für die Sitemap. Wissensartikel kommen automatisch aus der Content-Collection dazu.
@@ -27,9 +26,8 @@ export const SITEMAP_PAGES = [
   '/hersteller/preise/',
   '/recycler/',
   '/recycler/preise/',
-  '/akku-check/',
+  '/verbraucher/',
   '/blog/',
-  '/ueber-uns/',
   '/kontakt/',
   '/impressum/',
   '/datenschutz/',

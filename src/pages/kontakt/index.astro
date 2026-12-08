@@ -1,27 +1,30 @@
 ---
-import Rechtsseite from '../impressum/_Rechtsseite.astro';
+// Kontakt (David, 08.12.): schlicht, aber gestaltet. Kein Formular, nur E-Mail und „Jetzt anfragen“.
+import Site from '../../layouts/Site.astro';
+import Foto from '../../components/Foto.astro';
 import { MAIL } from '../impressum/_angaben';
 ---
-<Rechtsseite title="Kontakt" eyebrow="Schreiben Sie uns" lede="Fragen zum Projekt, zum Siegel oder zu einer Zusammenarbeit? Wir antworten in der Regel innerhalb von zwei Werktagen." description="So erreichen Sie das Team von NEXLOOP: per Kontaktformular oder E-Mail, für allgemeine Fragen und Pilotanfragen.">
-  <form class="form" data-form="kontakt" data-lead data-next="/kontakt/danke/">
-    <label class="field"><span>Name <span class="hint">(freiwillig)</span></span>
-      <input type="text" name="name" autocomplete="name" maxlength="120">
-    </label>
-    <label class="field"><span>E-Mail-Adresse</span>
-      <input type="email" name="email" required autocomplete="email" maxlength="200">
-    </label>
-    <label class="field"><span>Nachricht</span>
-      <textarea name="message" required maxlength="4000"></textarea>
-    </label>
-    <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <p class="consent">Wir speichern Ihre Nachricht nur, um zu antworten. Mehr dazu in der <a href="/datenschutz/">Datenschutzerklärung</a>.</p>
-    <div><button class="btn btn-primary" type="submit" data-cta="kontakt-form-senden" data-cta-pos="form">Nachricht senden</button></div>
-  </form>
-
-  <h2>Per E-Mail</h2>
-  <p>Allgemeine Fragen: <a href={`mailto:${MAIL.allgemein}`}>{MAIL.allgemein}</a><br />
-  Pilotanfragen: <a href={`mailto:${MAIL.pilot}`}>{MAIL.pilot}</a></p>
-  <p>Für Pilotanfragen gibt es außerdem eigene Formulare für <a href="/hersteller/pilot/">Hersteller</a> und <a href="/recycler/pilot/">Recycler</a>.</p>
-
-  <p class="hinweis">NEXLOOP ist ein studentisches Projekt an der Universität Paderborn. Bitte schreiben Sie uns per E-Mail oder über das Formular statt per Post.</p>
-</Rechtsseite>
+<Site title="Kontakt" description="So erreichen Sie das Team von NEXLOOP per E-Mail.">
+  <section class="section-tight">
+    <div class="wrap kontakt">
+      <div class="k-copy">
+        <h1>Sprechen Sie <span class="mark">uns an.</span></h1>
+        <p class="lede">Fragen zum Siegel, zu Recyclingdaten oder zum Projekt? Wir antworten in der Regel innerhalb von zwei Werktagen.</p>
+        <a class="k-mail" href={`mailto:${MAIL.allgemein}`} data-cta="kontakt-mail" data-cta-pos="kontakt">{MAIL.allgemein}</a>
+        <div class="actions"><a class="btn btn-primary btn-lg" href="/anfrage/" data-cta="kontakt-anfragen" data-cta-pos="kontakt">Jetzt anfragen<span class="arr" aria-hidden="true">→</span></a></div>
+      </div>
+      <Foto name="labor-laptop" class="k-img" pos="78% 50%" />
+    </div>
+  </section>
+</Site>
+<style>
+  .kontakt { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 96px); align-items: center; min-height: 64vh }
+  .k-copy { display: grid; gap: 22px; align-content: center }
+  .k-copy h1 { margin: 0; font-size: clamp(42px, 6vw, 88px) }
+  .k-copy .lede { margin: 0; max-width: 44ch }
+  .k-mail { justify-self: start; font-size: clamp(24px, 2.6vw, 36px); font-weight: 700; letter-spacing: -0.02em; color: var(--ink); text-decoration: none; padding: 14px 24px; border-radius: 999px; background: var(--mist); transition: background .2s }
+  .k-mail:hover { background: var(--lime) }
+  .k-copy .actions { margin-top: 6px }
+  .kontakt :global(.k-img) { border-radius: var(--r-xl); aspect-ratio: 4 / 5; height: 100%; max-height: 680px }
+  @media (max-width: 900px) { .kontakt { grid-template-columns: 1fr; min-height: 0 } .kontakt :global(.k-img) { aspect-ratio: 16 / 10 } .k-mail { font-size: 21px; padding: 12px 18px } }
+</style>

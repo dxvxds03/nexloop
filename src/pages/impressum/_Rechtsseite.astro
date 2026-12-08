@@ -2,13 +2,12 @@
 // Textseite für Impressum, Datenschutz, Über uns und Kontakt (Paket 6).
 import Site from '../../layouts/Site.astro';
 interface Props { title: string; description: string; eyebrow?: string; lede?: string }
-const { title, description, eyebrow, lede } = Astro.props;
+const { title, description, lede } = Astro.props;
 ---
 <Site title={title} description={description} segment="allgemein">
   <section class="section-tight">
     <div class="wrap">
       <div class="section-head">
-        {eyebrow && <p class="eyebrow">{eyebrow}</p>}
         <h1>{title}</h1>
         {lede && <p class="lede">{lede}</p>}
       </div>

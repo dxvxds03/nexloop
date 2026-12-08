@@ -17,11 +17,11 @@ related: ["built-for-recycling-siegel", "batteriepass-2027"]
 cta:
   id: "wissen-ebike-ende-akkucheck"
   segment: "endkunde"
-  eyebrow: "Akku-Check"
-  heading: "Welchen Akku würdest du wählen?"
-  text: "Zwei E-Bike-Akkus, ein Unterschied: Einer ist für das Recycling gebaut. Mach den Akku-Check in 30 Sekunden."
-  label: "Zum Akku-Check"
-  href: "/akku-check/"
+  eyebrow: "Batterie-Check"
+  heading: "Wie recycelbar ist dein Akku?"
+  text: "Drei Fragen, sofort eine Einschätzung: Mach den Batterie-Check."
+  label: "Batterie prüfen"
+  href: "/verbraucher/#check"
 faq:
   - q: "Wo kann ich meinen E-Bike-Akku kostenlos abgeben?"
     a: "Beim Fahrradhändler, der E-Bike-Akkus verkauft, und auf kommunalen Wertstoffhöfen. Händler müssen Altbatterien der Art, die sie verkaufen, kostenlos zurücknehmen, auch ohne Neukauf. Wertstoffhöfe nehmen E-Bike- und E-Scooter-Akkus seit dem 1. Januar 2026 an."
@@ -56,8 +56,8 @@ sources:
     publisher: "EUR-Lex"
     url: "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX%3A02023R1542-20250731"
     date: "2025-07-31"
-image: "/bilder/fotos/akku-sammelbox-1600.webp"
-imageAlt: "Eine Hand wirft eine gebrauchte Batterie in eine grüne Sammelbox mit dem Hinweis „Achtung Brandgefahr“."
+image: "/bilder/fotos/altbatterien-handschuh-1600.webp"
+imageAlt: "Eine Hand im gelben Schutzhandschuh sortiert gebrauchte Batterien für das Recycling."
 ---
 
 Ein E-Bike-Akku hält viele Jahre, aber irgendwann ist Schluss. Dann gehört er weder in den Keller noch in den Restmüll, sondern zurück in den Kreislauf. Die gute Nachricht: Abgeben ist kostenlos und einfacher geworden. Hier steht, wohin du ihn bringst, worauf du achten musst und was danach mit ihm passiert.

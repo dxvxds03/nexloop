@@ -13,7 +13,6 @@ const levels = [
 <Site title="Das Siegel „Built for Recycling“" description="Das Siegel „Built for Recycling“ in vier Stufen: von hinterlegten Recyclingdaten bis zur Batterie, die für das Recycling konstruiert ist.">
   <section class="section">
     <div class="wrap section-head">
-      <p class="eyebrow">Das Siegel</p>
       <h1>Built for <span class="mark">Recycling.</span></h1>
       <p class="lede">Ein Siegel, das zeigt, wie gut eine Batterie auf ihr zweites Leben als Rohstoff vorbereitet ist. Vier Stufen, klare Kriterien, nachprüfbar über den QR-Code auf jeder Batterie.</p>
     </div>
@@ -23,7 +22,6 @@ const levels = [
       <div class="wrap level">
         <Seal level={l.level} size={220} />
         <div class="level-copy">
-          <p class="eyebrow">{l.name}</p>
           <h2>{l.lead}</h2>
           <ul class="checks">{l.items.map((it) => <li>{it}</li>)}</ul>
         </div>
@@ -45,8 +43,8 @@ const levels = [
   .level { display: grid; grid-template-columns: 240px 1fr; gap: clamp(24px, 5vw, 72px); align-items: center }
   .level-copy { display: grid; gap: 16px }
   .checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px }
-  .checks li { padding-left: 32px; position: relative }
-  .checks li::before { content: ""; position: absolute; left: 0; top: 5px; width: 18px; height: 18px; border-radius: 50%; background: var(--white); border: 5px solid var(--lime); box-shadow: 0 0 0 1.5px var(--ink) }
+  .checks li { padding-left: 38px; position: relative }
+  .checks li::before { content: "✓"; position: absolute; left: 0; top: .1em; width: 24px; height: 24px; border-radius: 50%; background: var(--lime); color: var(--ink); display: grid; place-items: center; font-size: 13px; font-weight: 800; line-height: 1 }
   .bg-ink :global(.btn-ghost) { color: var(--white); border-color: rgba(255,255,255,.4) }
   @media (max-width: 700px) { .level { grid-template-columns: 1fr } }
 </style>

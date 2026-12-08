@@ -2,11 +2,10 @@
 
 Plan: https://claude.ai/artifact/QgESXQrZVc2miNgffiiwZv
 
-## Branches
-- `preview` = live auf nexloop.eu. Niemals direkt darauf arbeiten.
-- `relaunch` = Neubau. Jedes Arbeitspaket arbeitet auf eigenem Branch von `relaunch` und öffnet einen PR gegen `relaunch`.
-- Jeder Branch hat automatisch eine Vorschau unter `<branch>.nexloop.eu` (noindex, kein Plausible).
-- `archiv-2026-12` = alter Stand (Platzhalterseite, Recycler-Trichter, App-Prototyp).
+## Branches und Domains (Stand 08.12.2026)
+- `main` = live auf nexloop.eu. Arbeit auf eigenem Branch von `main`, PR gegen `main`, Merge nur mit Davids Freigabe.
+- Es gibt nur zwei Adressen: nexloop.eu (Worker `nexloop`) und app.nexloop.eu (Worker `nexloop-app`). Branch-Vorschauen und workers.dev sind abgeschaltet; geprüft wird lokal (`npm run build`, `npx wrangler dev`).
+- `archiv-2026-12` = alter Stand (Platzhalterseite, Recycler-Trichter, App-Prototyp). `preview` und `relaunch` sind veraltet.
 
 ## Wer besitzt was
 | Bereich | Besitzer |

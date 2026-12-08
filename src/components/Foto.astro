@@ -1,21 +1,32 @@
 ---
-// Foto aus public/bilder/fotos/<name>.(webp|jpg|png). Fehlt die Datei noch, erscheint eine
-// ruhige Fläche im CI (Tiefgrün mit Lime-Schleife), damit Layouts ohne Foto nicht leer wirken.
-// Fotos liefert der Bildwelt-Thread; Lizenzangaben in public/bilder/fotos/QUELLEN.md.
+// Foto aus public/bilder/fotos/. name ist entweder ein Quellfoto aus src/data/fotos.json
+// (dann <name>-800.webp und <name>-1600.webp als srcset) oder ein fester Bildplatz (<name>.webp).
+// Fehlt die Datei, erscheint eine ruhige CI-Fläche. pos setzt den Bildausschnitt (object-position).
 import fs from 'node:fs';
 import path from 'node:path';
-interface Props { name: string; alt?: string; class?: string; eager?: boolean; sizes?: string; style?: string }
-const { name, alt = '', class: cls, eager = false, style } = Astro.props;
+import fotos from '../data/fotos.json';
+interface Props { name: string; alt?: string; class?: string; eager?: boolean; sizes?: string; style?: string; pos?: string }
+const { name, alt, class: cls, eager = false, style, pos, sizes = '(max-width: 700px) 100vw, 50vw' } = Astro.props;
 const dir = path.join(process.cwd(), 'public', 'bilder', 'fotos');
-const ext = ['webp', 'jpg', 'jpeg', 'png'].find((e) => fs.existsSync(path.join(dir, `${name}.${e}`)));
-const src = ext ? `/bilder/fotos/${name}.${ext}` : null;
+const has = (f: string) => fs.existsSync(path.join(dir, f));
+let src: string | null = null;
+let srcset: string | undefined;
+if (has(`${name}-1600.webp`)) {
+  src = `/bilder/fotos/${name}-1600.webp`;
+  if (has(`${name}-800.webp`)) srcset = `/bilder/fotos/${name}-800.webp 800w, /bilder/fotos/${name}-1600.webp 1600w`;
+} else {
+  const ext = ['webp', 'jpg', 'jpeg', 'png'].find((e) => has(`${name}.${e}`));
+  if (ext) src = `/bilder/fotos/${name}.${ext}`;
+}
+// Alt-Text: ausdrücklich übergeben, sonst leer (dekorativ). alt="auto" nimmt den Text aus fotos.json.
+const altText = alt === 'auto' ? (fotos.find((f) => f.datei === name)?.alt ?? '') : (alt ?? '');
 ---
 {src ? (
   <div class:list={['foto', cls]} style={style}>
-    <img src={src} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" fetchpriority={eager ? 'high' : undefined} />
+    <img src={src} srcset={srcset} sizes={srcset ? sizes : undefined} alt={altText} loading={eager ? 'eager' : 'lazy'} decoding="async" fetchpriority={eager ? 'high' : undefined} style={pos ? `object-position:${pos}` : undefined} />
   </div>
 ) : (
-  <div class:list={['foto', 'foto-ph', cls]} style={style} role={alt ? 'img' : undefined} aria-label={alt || undefined} aria-hidden={alt ? undefined : 'true'} data-foto-fehlt={name}>
+  <div class:list={['foto', 'foto-ph', cls]} style={style} aria-hidden="true" data-foto-fehlt={name}>
     <svg viewBox="-4 -4 212 108" aria-hidden="true"><path d="M100 50 C 84 22, 66 12, 50 12 C 26 12, 11 30, 11 50 C 11 70, 26 88, 50 88 C 66 88, 84 78, 100 50 C 116 22, 134 12, 150 12 C 174 12, 189 30, 189 50 C 189 70, 174 88, 150 88 C 134 88, 116 78, 100 50 Z"/></svg>
   </div>
 )}

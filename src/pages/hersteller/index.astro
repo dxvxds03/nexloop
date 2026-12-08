@@ -5,34 +5,34 @@ import Site from '../../layouts/Site.astro';
 import Seal from '../../components/Seal.astro';
 import Cta from '../../components/Cta.astro';
 import PhotoHero from '../../components/PhotoHero.astro';
-import NewsletterForm from '../../components/NewsletterForm.astro';
+import Foto from '../../components/Foto.astro';
 import { PLANS, eur } from './_tarife';
 
 const heroes = [
   {
     v: 't1-a', motiv: 'rezyklat',
     h1: ['Ihr Rezyklat', 'kommt zurück.'],
-    lede: 'Mit dem Siegel „Built for Recycling“ fließen Lithium, Nickel und Kobalt aus Ihren Altbatterien gezielt an Sie zurück, statt anonym am Rohstoffmarkt zu landen.',
+    lede: 'Mit dem Siegel „Built for Recycling“ fließen Lithium, Nickel und Kobalt aus Ihren Altbatterien gezielt an Sie zurück.',
     pill: 'Rücklauf · Charge 2027-04812 → Hersteller',
   },
   {
     v: 't1-b', motiv: 'quote',
     h1: ['Rezyklatquote 2031', 'sicher erfüllen.'],
-    lede: 'Ab 2031 brauchen neue Batterien Mindestanteile an recyceltem Kobalt, Lithium und Nickel. Sichern Sie sich das Material aus Ihren eigenen Batterien, bevor Sie es teuer zukaufen müssen.',
+    lede: 'Sichern Sie sich das Material aus Ihren eigenen Batterien, bevor Sie es ab 2031 teuer zukaufen müssen.',
     pill: 'Co 16 % · Li 6 % · Ni 6 % ab 2031',
   },
   {
     v: 't1-c', motiv: 'nachhaltigkeit',
     h1: ['Nachhaltigkeit,', 'die man belegen kann.'],
-    lede: 'Das Siegel macht nachprüfbar, wie recyclinggerecht Ihre Batterie dokumentiert und gebaut ist. Per QR-Code, für Kunden, Handel und Recycler.',
+    lede: 'Das Siegel zeigt per QR-Code, wie recyclinggerecht Ihre Batterie gebaut ist.',
     pill: 'Siegel · per QR-Code nachprüfbar',
   },
 ];
 
 const benefits = [
-  { n: '01', t: 'Material zurückholen', d: 'Recycler im Netzwerk wissen, von wem eine Charge stammt. So kann zurückgewonnenes Material gezielt an Sie zurückgehen.' },
-  { n: '02', t: 'Pflichten vorbereiten', d: 'Batteriepass ab Februar 2027, Rezyklatquoten ab 2031: Die Daten, die Sie dafür ohnehin erheben, werden zum Siegel.' },
-  { n: '03', t: 'Recyclingfähigkeit zeigen', d: 'Ein sichtbares Siegel auf Batterie und Verpackung, mit QR-Code nachprüfbar für Kunden, Handel und Behörden.' },
+  { n: '01', img: 'schrott-container', t: 'Material zurückholen', d: 'Recycler im Netzwerk wissen, von wem eine Charge stammt. So kann zurückgewonnenes Material gezielt an Sie zurückgehen.' },
+  { n: '02', img: 'e-auto-batteriekomponenten', t: 'Pflichten vorbereiten', d: 'Batteriepass ab Februar 2027, Rezyklatquoten ab 2031: Die Daten, die Sie dafür ohnehin erheben, werden zum Siegel.' },
+  { n: '03', img: 'rundzellen-nah', t: 'Recyclingfähigkeit zeigen', d: 'Ein sichtbares Siegel auf Batterie und Verpackung, mit QR-Code nachprüfbar für Kunden, Handel und Behörden.' },
 ];
 
 const steps = [
@@ -62,11 +62,11 @@ const jsonLd = {
   description="Das Siegel „Built for Recycling“ für Batteriehersteller, OEMs und Verbauer: Recyclingdaten hinterlegen, Rezyklatquote 2031 vorbereiten, eigenes Material zurückholen."
   segment="hersteller"
   experiment="t1"
-  headerCta={{ href: '/hersteller/pilot/', label: 'Pilotplatz anfragen', id: 'hersteller-header-pilot' }}
+  headerCta={{ href: '/hersteller/pilot/', label: 'Siegel anfragen', id: 'hersteller-header-pilot' }}
   jsonLd={jsonLd}
 >
   <!-- Hero (Test T1, drei Varianten) -->
-  <PhotoHero image="hero-hersteller">
+  <PhotoHero video="hersteller" image="ingenieurin-laptop" pos="60% 50%">
     {heroes.map((h) => (
       <div class="hero-variant" data-only={h.v}>
         <h1>{h.h1[0]} <span class="mark">{h.h1[1]}</span></h1>
@@ -74,23 +74,21 @@ const jsonLd = {
       </div>
     ))}
     <div class="actions">
-      <Cta href="/hersteller/pilot/" id="hersteller-hero-pilot" pos="hero">Pilotplatz anfragen</Cta>
-      <Cta href="/hersteller/preise/" id="hersteller-hero-preise" pos="hero" variant="ghost" arrow={false}>Preise ansehen</Cta>
+      <Cta href="/hersteller/pilot/" id="hersteller-hero-pilot" pos="hero">Siegel anfragen</Cta>
     </div>
-    <Fragment slot="facts">
-      <div class="fact"><b>2031</b><span>Mindestanteile an Rezyklat in neuen Batterien werden Pflicht.</span></div>
-      <div class="fact fact-seal"><Seal level={2} size={64} /><span>Siegel in vier Stufen, Level 1 kostenlos.</span></div>
-    </Fragment>
   </PhotoHero>
 
   <!-- Nutzen -->
   <section class="section-tight">
     <div class="wrap grid g3">
       {benefits.map((b) => (
-        <div class="card benefit">
-          <span class="num">{b.n}</span>
-          <h2 class="h3">{b.t}</h2>
-          <p>{b.d}</p>
+        <div class="pcard stack benefit">
+          <Foto name={b.img} />
+          <div class="pcard-body">
+            <span class="n-circle">{b.n}</span>
+            <h2 class="h3">{b.t}</h2>
+            <p>{b.d}</p>
+          </div>
         </div>
       ))}
     </div>
@@ -100,7 +98,6 @@ const jsonLd = {
   <section class="section bg-ink">
     <div class="wrap reg">
       <div class="section-head">
-        <p class="eyebrow">EU-Batterieverordnung 2023/1542</p>
         <h2>Ab 2031 zählt, woher Ihr Material kommt.</h2>
         <p class="lede">Neue Industriebatterien über 2 kWh, Starterbatterien und Batterien für Elektrofahrzeuge müssen dann einen Mindestanteil an Rezyklat enthalten. Den Anteil müssen Sie nachweisen.</p>
       </div>
@@ -119,27 +116,27 @@ const jsonLd = {
   <section class="section">
     <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow">So funktioniert es</p>
         <h2>Einmal Daten hinterlegen. Jede Batterie findet zurück.</h2>
       </div>
-      <ol class="steps">
-        {steps.map((s) => (
-          <li>
-            <span class="step-n">{s.n}</span>
-            <h3>{s.t}</h3>
-            <p>{s.d}</p>
-          </li>
-        ))}
-      </ol>
+      <div class="how">
+        <Foto name="fertigung-maschine" class="how-img" />
+        <ol class="steps">
+          {steps.map((s) => (
+            <li>
+              <span class="n-circle">0{s.n}</span>
+              <div><h3>{s.t}</h3><p>{s.d}</p></div>
+            </li>
+          ))}
+        </ol>
+      </div>
     </div>
   </section>
 
   <!-- Vertraulichkeit -->
   <section class="section bg-mist">
     <div class="wrap trust">
-      <div class="ill"><img src="/img/hersteller.webp" alt="" width="900" height="864" loading="lazy"></div>
+      <Foto name="labor-laptop" class="trust-img" />
       <div class="trust-copy">
-        <p class="eyebrow">Vertraulichkeit</p>
         <h2>Ihre Rezeptur bleibt Ihre Rezeptur.</h2>
         <ul class="checks">
           <li>Daten nur für Chargen, die tatsächlich beim Recycler ankommen</li>
@@ -155,7 +152,6 @@ const jsonLd = {
   <section class="section" data-track-view="pricing_view" data-props='{"bereich":"hersteller-stufen"}'>
     <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow">Stufen</p>
         <h2>Starten Sie mit Level 1. Steigen Sie auf, wann Sie wollen.</h2>
       </div>
       <div class="grid g4">
@@ -175,14 +171,13 @@ const jsonLd = {
   </section>
 
   <!-- Pilot -->
-  <section class="section bg-lime">
+  <section class="section bg-lime glow">
     <div class="wrap pilot">
       <div class="section-head">
-        <p class="eyebrow" style="color:var(--ink)">Pilotprogramm 2027</p>
-        <h2>Gestalten Sie das Siegel mit.</h2>
-        <p class="lede" style="color:var(--ink)">Wir suchen Hersteller, die das Siegel mit einem ersten Batteriemodell erproben. Sie erzählen uns, was Sie brauchen, wir bauen es mit Ihnen.</p>
+        <h2>Bringen Sie Ihre Batterie ins Siegel.</h2>
+        <p class="lede" style="color:var(--ink)">Starten Sie mit einem Batteriemodell und der Stufe, die zu Ihnen passt. Die Anfrage dauert zwei Minuten.</p>
         <div class="actions">
-          <Cta href="/hersteller/pilot/" id="hersteller-pilot-pilot" pos="pilot" variant="dark">Pilotplatz anfragen</Cta>
+          <Cta href="/hersteller/pilot/" id="hersteller-pilot-pilot" pos="pilot" variant="dark">Siegel anfragen</Cta>
         </div>
       </div>
     </div>
@@ -192,7 +187,6 @@ const jsonLd = {
   <section class="section">
     <div class="wrap faq-wrap">
       <div class="section-head">
-        <p class="eyebrow">Häufige Fragen</p>
         <h2>Was Hersteller uns fragen.</h2>
       </div>
       <div class="faq">
@@ -206,20 +200,9 @@ const jsonLd = {
     </div>
   </section>
 
-  <!-- Newsletter -->
-  <section class="section-tight bg-ink">
-    <div class="wrap nl-band">
-      <div>
-        <h2>Noch nicht so weit?</h2>
-        <p class="lede">Wir melden uns, wenn das Siegel startet.</p>
-      </div>
-      <NewsletterForm source="hersteller-band" dark />
-    </div>
-  </section>
 </Site>
 
 <style>
-  .fact-seal { grid-template-columns: 64px 1fr; align-items: center; gap: 12px }
 
   .hero { padding-block: clamp(48px, 7vw, 96px) clamp(40px, 5vw, 64px); overflow: hidden }
   .hero-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(32px, 5vw, 64px); align-items: center }
@@ -233,7 +216,7 @@ const jsonLd = {
   .tag { position: absolute; left: 4%; top: 8%; box-shadow: var(--shadow) }
   @media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr } .hero-visual { max-width: 360px } }
 
-  .benefit .h3 { font-size: clamp(20px, 1.8vw, 23px); font-weight: 700 }
+  .benefit .pcard-body { gap: 12px; padding: 16px 14px 18px }
 
   .reg { display: grid; gap: 28px }
   .reg .section-head { margin-bottom: 0 }
@@ -244,20 +227,22 @@ const jsonLd = {
   .reg .textlink { color: var(--white) }
   @media (max-width: 640px) { .quota { grid-template-columns: 1fr 1fr } }
 
-  .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px }
-  .steps li { display: grid; gap: 10px; align-content: start }
+  .how { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 4vw, 56px); align-items: stretch }
+  .how :global(.how-img) { border-radius: 28px; min-height: 420px; height: 100% }
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; border-top: 1px solid var(--line) }
+  .steps li { display: grid; grid-template-columns: 56px 1fr; gap: 16px; padding: 22px 0; border-bottom: 1px solid var(--line) }
+  .steps li h3 { margin-bottom: 6px }
+  @media (max-width: 860px) { .how { grid-template-columns: 1fr } .how :global(.how-img) { min-height: 0; aspect-ratio: 16 / 10 } }
   .step-n { width: 44px; height: 44px; border-radius: 50%; background: var(--lime); display: grid; place-items: center; font-weight: 800; font-size: 18px }
   .steps p { color: var(--muted) }
-  @media (max-width: 900px) { .steps { grid-template-columns: 1fr 1fr } }
-  @media (max-width: 560px) { .steps { grid-template-columns: 1fr } }
 
   .trust { display: grid; grid-template-columns: 1fr 1.2fr; gap: clamp(32px, 6vw, 80px); align-items: center }
-  .trust .ill { max-width: 380px }
+  .trust :global(.trust-img) { border-radius: 28px; aspect-ratio: 4 / 3 }
   .trust-copy { display: grid; gap: 20px }
   .checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px }
-  .checks li { padding-left: 32px; position: relative }
-  .checks li::before { content: ""; position: absolute; left: 0; top: 5px; width: 18px; height: 18px; border-radius: 50%; background: var(--white); border: 5px solid var(--lime); box-shadow: 0 0 0 1.5px var(--ink) }
-  @media (max-width: 800px) { .trust { grid-template-columns: 1fr } .trust .ill { max-width: 260px } }
+  .checks li { padding-left: 38px; position: relative }
+  .checks li::before { content: "✓"; position: absolute; left: 0; top: .1em; width: 24px; height: 24px; border-radius: 50%; background: var(--lime); color: var(--ink); display: grid; place-items: center; font-size: 13px; font-weight: 800; line-height: 1 }
+  @media (max-width: 800px) { .trust { grid-template-columns: 1fr } }
 
   .tier { gap: 10px }
   .tier p:not(.price) { flex: 1 }
@@ -276,6 +261,4 @@ const jsonLd = {
   .faq details p { color: var(--muted); padding-bottom: 20px; max-width: 64ch }
   @media (max-width: 860px) { .faq-wrap { grid-template-columns: 1fr } }
 
-  .nl-band { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: center }
-  @media (max-width: 860px) { .nl-band { grid-template-columns: 1fr } }
 </style>
