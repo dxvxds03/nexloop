@@ -1,8 +1,246 @@
 ---
-// Gerüst aus dem Fundament. Ausbau im Arbeitspaket: Akku-Check Endkunden
+// Akku-Check für Endkunden (Paket 4). Misst C2 (Siegel als Kaufargument) und C3 (Mehrpreis, Test T3).
+//
+// Ablauf: zwei sonst gleiche E-Bike-Akkus, einer mit Siegel. Der Siegel-Akku kostet je nach Arm
+// 0/5/10/15 % mehr (?v=t3-a…d). Klick auf „Diesen Akku wählen“ → choice_submit (Hauptkennzahl),
+// dann „Warum?“ → reason_submit (neues Event, in Plausible als Ziel anlegen), dann /akku-check/ergebnis/ mit Fake-Newsletter.
+// Die Seite des Siegel-Akkus (links/rechts) wird je Besuch zufällig gezogen, um Positionseffekte auszugleichen.
+// Nichts davon geht an D1: Wahl und Grund sind nur anonyme Plausible-Events (so steht es im Datenschutz).
 import Site from '../../layouts/Site.astro';
-import PagePending from '../../components/PagePending.astro';
+import Seal from '../../components/Seal.astro';
+import Akku from './_Akku.astro';
+import { ARME, GRUNDPREIS, euro } from './_preise';
+
+const specs = [
+  ['Kapazität', '500 Wh'],
+  ['Spannung', '36 V'],
+  ['Gewicht', '2,8 kg'],
+  ['Ladezeit', 'ca. 4,5 Stunden'],
+  ['Garantie', '2 Jahre'],
+];
+
+const gruende = {
+  siegel: [
+    { id: 'recycling', label: 'Mir ist wichtig, dass der Akku später recycelt werden kann.' },
+    { id: 'aufpreis-ok', label: 'Der Aufpreis ist es mir wert.', only: 't3-b t3-c t3-d' },
+    { id: 'gleicher-preis', label: 'Bei gleichem Preis nehme ich lieber den mit Siegel.', only: 't3-a' },
+    { id: 'vertrauen', label: 'Mit Siegel wirkt der Akku hochwertiger oder vertrauenswürdiger.' },
+    { id: 'bauchgefuehl', label: 'Bauchgefühl.' },
+    { id: 'anderes', label: 'Etwas anderes.' },
+  ],
+  standard: [
+    { id: 'preis', label: 'Er ist günstiger.', only: 't3-b t3-c t3-d' },
+    { id: 'siegel-unklar', label: 'Ich weiß nicht, was das Siegel bedeutet.' },
+    { id: 'recycling-egal', label: 'Recycling ist mir bei einem Akku nicht so wichtig.' },
+    { id: 'misstrauen', label: 'Siegeln traue ich grundsätzlich nicht.' },
+    { id: 'bauchgefuehl', label: 'Bauchgefühl.' },
+    { id: 'anderes', label: 'Etwas anderes.' },
+  ],
+};
+
+const description =
+  'Zwei E-Bike-Akkus, gleiche Leistung, einer mit Recycling-Siegel. Welchen würdest du kaufen? Mach den Akku-Check in 30 Sekunden.';
 ---
-<Site title="Akku-Check" segment="endkunde" experiment="t3">
-  <PagePending title="Akku-Check" paket="Akku-Check Endkunden" />
+<Site
+  title="Akku-Check: Welchen E-Bike-Akku würdest du kaufen?"
+  description={description}
+  segment="endkunde"
+  experiment="t3"
+  headerCta={{ href: '#check', label: 'Akku-Check starten', id: 'akku-check-header-start' }}
+>
+  <section class="section-tight intro">
+    <div class="wrap section-head">
+      <p class="eyebrow">Akku-Check · 30 Sekunden</p>
+      <h1>Welchen Akku würdest du <span class="mark">kaufen?</span></h1>
+      <p class="lede">Stell dir vor, der Akku deines E-Bikes ist am Ende und du brauchst Ersatz. Im Shop findest du zwei passende Modelle. Welchen nimmst du?</p>
+    </div>
+  </section>
+
+  <section id="check" class="section-tight bg-mist check">
+    <div class="wrap">
+      <ol class="steps-bar" aria-label="Fortschritt">
+        <li class="on" data-step-mark="1"><span class="mono">1</span> Akku wählen</li>
+        <li data-step-mark="2"><span class="mono">2</span> Kurz begründen</li>
+      </ol>
+
+      <div class="offers" data-offers>
+        <article class="offer" data-offer="standard" aria-labelledby="t-standard">
+          <p class="pos eyebrow" data-pos>Akku A</p>
+          <div class="visual"><Akku /></div>
+          <h2 class="h3" id="t-standard">E-Bike-Rahmenakku 500 Wh</h2>
+          <dl class="specs">
+            {specs.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+            <div class="rec"><dt>Recycling</dt><dd class="none">keine Angabe</dd></div>
+          </dl>
+          <p class="price mono">{euro(GRUNDPREIS)}</p>
+          <button type="button" class="btn btn-dark btn-lg pick" data-pick="standard">Diesen Akku wählen</button>
+        </article>
+
+        <article class="offer" data-offer="siegel" aria-labelledby="t-siegel">
+          <p class="pos eyebrow" data-pos>Akku B</p>
+          <div class="visual">
+            <Akku />
+            <div class="seal-badge"><Seal level={3} size={96} /></div>
+          </div>
+          <h2 class="h3" id="t-siegel">E-Bike-Rahmenakku 500 Wh</h2>
+          <dl class="specs">
+            {specs.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+            <div class="rec"><dt>Recycling</dt><dd><strong>Siegel „Build for Recycling“, Stufe 3:</strong> lässt sich sicher zerlegen, die Rohstoffe werden zurückgewonnen.</dd></div>
+          </dl>
+          <p class="price mono">
+            {ARME.map((a) => <span data-only={a.v}>{euro(a.preis)}</span>)}
+          </p>
+          <button type="button" class="btn btn-dark btn-lg pick" data-pick="siegel">Diesen Akku wählen</button>
+        </article>
+      </div>
+
+      <form id="warum" class="card warum" data-form="akku-check" hidden aria-labelledby="warum-titel">
+        <p class="eyebrow">Schritt 2 von 2</p>
+        <h2 class="h3" id="warum-titel" tabindex="-1">Danke! Was war für dich ausschlaggebend?</h2>
+        {(['siegel', 'standard'] as const).map((wahl) => (
+          <fieldset data-reasons={wahl} hidden disabled>
+            <legend class="sr-only">Grund für deine Wahl</legend>
+            {gruende[wahl].map((g) => (
+              <div class="opt" data-only={g.only}>
+                <label class="choice">
+                  <input type="radio" name="reason" value={g.id} required />
+                  <span>{g.label}</span>
+                </label>
+              </div>
+            ))}
+          </fieldset>
+        ))}
+        <div class="actions">
+          <button type="submit" class="btn btn-primary btn-lg">Weiter <span class="arr" aria-hidden="true">→</span></button>
+          <a class="skip-link" href="/akku-check/ergebnis/" data-skip>Überspringen</a>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="wrap small foot">
+      <p>Du wählst anonym: Wir zählen nur, welcher Akku gewählt wurde und warum, ohne Bezug zu deiner Person. Mehr dazu im <a href="/datenschutz/">Datenschutz</a>.</p>
+    </div>
+  </section>
 </Site>
+
+<script>
+  import { carry, track } from '../../lib/track';
+  import { ARME } from './_preise';
+
+  const arm = ARME.find((a) => a.v === window.__nxv) ?? ARME[0];
+  const offers = document.querySelector<HTMLElement>('[data-offers]')!;
+  const form = document.querySelector<HTMLFormElement>('#warum')!;
+
+  // Seite des Siegel-Akkus je Besuch zufällig (Positionseffekt ausgleichen). Beschriftung folgt der Reihenfolge.
+  const sealSide = Math.random() < 0.5 ? 'links' : 'rechts';
+  if (sealSide === 'links') offers.prepend(offers.querySelector('[data-offer="siegel"]')!);
+  offers.querySelectorAll<HTMLElement>('[data-pos]').forEach((el, i) => (el.textContent = `Akku ${'AB'[i]}`));
+
+  let choice: 'siegel' | 'standard' | null = null;
+
+  function goToResult() {
+    const url = new URL('/akku-check/ergebnis/', location.href);
+    if (choice) url.searchParams.set('wahl', choice);
+    location.href = carry(url.pathname + url.search);
+  }
+
+  offers.addEventListener('click', (e) => {
+    const btn = (e.target as Element).closest<HTMLButtonElement>('[data-pick]');
+    if (!btn || choice) return; // nur die erste Wahl zählt
+    choice = btn.dataset.pick as 'siegel' | 'standard';
+    track('choice_submit', { choice, price_arm: arm.label, seal_side: sealSide });
+
+    offers.classList.add('decided');
+    offers.querySelectorAll<HTMLElement>('[data-offer]').forEach((card) => {
+      const chosen = card.dataset.offer === choice;
+      card.classList.toggle('chosen', chosen);
+      const b = card.querySelector<HTMLButtonElement>('[data-pick]')!;
+      b.disabled = true;
+      b.textContent = chosen ? 'Deine Wahl ✓' : 'Nicht gewählt';
+    });
+
+    form.querySelectorAll<HTMLFieldSetElement>('[data-reasons]').forEach((fs) => {
+      const on = fs.dataset.reasons === choice;
+      fs.hidden = !on;
+      fs.disabled = !on;
+    });
+    // Gründe, die zu einem anderen Preisarm gehören (data-only), aus Validierung und Absenden nehmen.
+    form.querySelectorAll<HTMLInputElement>('[data-only] input').forEach((input) => {
+      input.disabled = !(input.closest<HTMLElement>('[data-only]')!.dataset.only || '').split(' ').includes(arm.v);
+    });
+    document.querySelector('[data-step-mark="2"]')?.classList.add('on');
+    form.hidden = false;
+    form.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    form.querySelector<HTMLElement>('#warum-titel')?.focus({ preventScroll: true });
+  });
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!choice || !form.reportValidity()) return;
+    const reason = new FormData(form).get('reason');
+    form.querySelector<HTMLButtonElement>('button[type=submit]')!.disabled = true;
+    track('reason_submit', { choice, reason: String(reason), price_arm: arm.label }, goToResult);
+  });
+
+  form.querySelector('[data-skip]')!.addEventListener('click', (e) => {
+    e.preventDefault();
+    goToResult();
+  });
+</script>
+
+<style>
+  .intro { padding-bottom: clamp(24px, 3vw, 36px) }
+  .intro .section-head { margin-bottom: 0 }
+
+  .steps-bar { list-style: none; margin: 0 0 24px; padding: 0; display: flex; gap: 10px; flex-wrap: wrap }
+  .steps-bar li { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 700; color: var(--muted); background: var(--white); border-radius: 999px; padding: 6px 14px 6px 6px }
+  .steps-bar li .mono { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--mist); font-size: 13px }
+  .steps-bar li.on { color: var(--ink) }
+  .steps-bar li.on .mono { background: var(--lime) }
+
+  .offers { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(14px, 2vw, 24px) }
+  .offer {
+    background: var(--white); border: 1.5px solid transparent; border-radius: var(--r-l); padding: clamp(20px, 2.4vw, 32px);
+    display: grid; grid-template-rows: auto auto auto 1fr auto auto; gap: 14px; transition: border-color .15s, opacity .2s;
+  }
+  .offer .h3 { font-size: clamp(19px, 1.8vw, 22px); font-weight: 800 }
+  .visual { position: relative; max-width: 260px; width: 100%; justify-self: center }
+  .visual :global(.akku) { width: 100%; height: auto }
+  .seal-badge { position: absolute; right: -4%; bottom: -6%; filter: drop-shadow(0 8px 14px rgba(20,38,28,.18)) }
+  .seal-badge :global(svg) { width: clamp(72px, 9vw, 96px); height: auto }
+
+  .specs { margin: 0; display: grid; gap: 0; align-content: start }
+  .specs div { display: grid; grid-template-columns: 110px 1fr; gap: 12px; padding: 9px 0; border-top: 1px solid var(--line); font-size: 15.5px }
+  .specs dt { color: var(--muted) }
+  .specs dd { margin: 0; font-weight: 600 }
+  .specs .rec { min-height: 4.6em }
+  .specs .none { color: var(--muted); font-weight: 400 }
+  .specs .rec dd { font-weight: 400 }
+
+  .price { font-size: clamp(28px, 3vw, 36px); color: var(--ink); line-height: 1 }
+  .pick { width: 100% }
+  .pick:disabled { opacity: 1; cursor: default; transform: none }
+
+  .offers.decided .offer:not(.chosen) { opacity: .55 }
+  .offers.decided .offer.chosen { border-color: var(--ink) }
+  .offers.decided .offer.chosen .pick { background: var(--lime); color: var(--ink) }
+
+  [hidden] { display: none !important }
+  .warum { margin-top: clamp(20px, 3vw, 32px); max-width: 760px; gap: 16px }
+  .warum h2:focus { outline: none }
+  .warum fieldset { gap: 10px }
+  .warum .choice span { color: var(--ink) }
+  .skip-link { color: var(--muted); font-size: 15px; text-underline-offset: 3px }
+
+  .foot p { max-width: 70ch }
+
+  @media (max-width: 720px) {
+    .offers { grid-template-columns: 1fr }
+    .specs div { grid-template-columns: 96px 1fr }
+    .specs .rec { min-height: 0 }
+    .visual { max-width: 170px }
+    .offer { gap: 10px }
+  }
+</style>
