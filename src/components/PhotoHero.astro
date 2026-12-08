@@ -43,6 +43,7 @@ const hasFacts = Astro.slots.has('facts');
       const src = (gross ? srcs[0] : srcs[1]) || srcs[0];
       const img = document.createElement('img');
       img.className = 'ph-vid';
+      for (const a of v.getAttributeNames()) if (a.startsWith('data-astro-cid')) img.setAttribute(a, '');
       img.alt = '';
       img.setAttribute('aria-hidden', 'true');
       img.onerror = () => img.remove();
@@ -63,7 +64,7 @@ const hasFacts = Astro.slots.has('facts');
   .ph-l .ph-frame { min-height: min(78vh, 720px) }
   .ph-m .ph-frame { min-height: min(60vh, 560px) }
   .ph-frame :global(.ph-img) { position: absolute; inset: 0; height: 100%; z-index: -2 }
-  .ph-vid { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; pointer-events: none }
+  .ph-frame :global(.ph-vid) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; pointer-events: none }
   .ph-frame :global(.ph-poster) { object-fit: cover; width: 100% }
   .ph-vid::-webkit-media-controls, .ph-vid::-webkit-media-controls-start-playback-button, .ph-vid::-webkit-media-controls-overlay-play-button { display: none !important; -webkit-appearance: none; opacity: 0 }
   .ph-shade { position: absolute; inset: 0; z-index: -1; background:
