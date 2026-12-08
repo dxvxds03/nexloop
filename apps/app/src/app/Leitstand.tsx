@@ -42,21 +42,6 @@ export function Leitstand() {
         <Kpi label="Black Mass, Woche" value="6,1 t" sub="Li-Gehalt Ø 3,8 %" />
       </div>
 
-      <div className="grid-2">
-        <section className="card">
-          <div className="card-h"><h3>Eingang, letzte 7 Tage</h3><span className="muted mono">Tonnen</span></div>
-          <Bars data={THROUGHPUT.map((t) => ({ label: t.d, value: t.t }))} highlightLast />
-        </section>
-        <section className="card">
-          <div className="card-h"><h3>Anlage</h3><button className="link" onClick={() => d({ type: 'go', view: 'anlage' })}>Alle Module</button></div>
-          <ul className="mod-list">
-            {MODULES.slice(0, 5).map((m) => (
-              <li key={m.id}><StatusDot state={m.state} /><span>{m.name}</span><span className="muted">{m.vendor}</span></li>
-            ))}
-          </ul>
-        </section>
-      </div>
-
       <section className="card">
         <div className="card-h"><h3>Chargen</h3><button className="link" onClick={() => d({ type: 'go', view: 'chargen' })}>Alle</button></div>
         <ChargeTable rows={HISTORY.slice(0, 4)} />

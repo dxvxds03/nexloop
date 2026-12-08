@@ -97,12 +97,16 @@ const FINDING_TITLE = (b: Battery) =>
 
 function Findings() {
   const { s, d, emit } = useStore();
-  const items = chargeBatteries.filter((b) => b.verdict !== 'ok').sort((a, b) => rank(a.verdict) - rank(b.verdict));
+  const all = chargeBatteries.filter((b) => b.verdict !== 'ok').sort((a, b) => rank(a.verdict) - rank(b.verdict));
+  const urgent = all.filter((b) => b.verdict === 'aussortieren');
+  const rest = all.length - urgent.length;
+  const [more, setMore] = useState(false);
+  const items = more ? all : urgent;
   return (
     <section className="card" data-tour="findings">
       <div className="card-h">
-        <h3>Auffälligkeiten <span className="count">{items.length}</span></h3>
-        <span className="muted">{CHARGE.count - items.length} Batterien ohne Befund</span>
+        <h3>Jetzt aussortieren <span className="count">{urgent.length}</span></h3>
+        <span className="muted">{CHARGE.count - urgent.length} Batterien laufen mit</span>
       </div>
       <ul className="findings">
         {items.map((b) => {
@@ -125,6 +129,7 @@ function Findings() {
           );
         })}
       </ul>
+      {rest > 0 && <button className="link more" onClick={() => setMore((m) => !m)}>{more ? 'Weniger anzeigen' : `${rest} weitere Hinweise anzeigen`}</button>}
     </section>
   );
 }
@@ -138,15 +143,6 @@ function SortCard() {
     <section className={`card ${done ? '' : 'card-accent'}`} data-tour="sort">
       <div className="card-h"><h3>Aussortieren</h3><span className="mono">{n}/{all}</span></div>
       <div className="progress"><span style={{ width: `${(n / all) * 100}%` }} /></div>
-      <ul className="sortlist">
-        {toSort.map((b) => (
-          <li key={b.id} className={s.sorted.includes(b.id) ? 'is-done' : ''}>
-            <span className="mono">{b.box} · {b.slot}</span>
-            <span className="muted">→ {b.target}</span>
-            {s.sorted.includes(b.id) && Icon.check({ size: 15 })}
-          </li>
-        ))}
-      </ul>
       {done ? (
         <p className="okline">{Icon.check({ size: 16 })} Alle {all} aussortiert. Charge ist bereit für die Anlage.</p>
       ) : (
@@ -181,7 +177,7 @@ function RecipeCard() {
           ))}
         </tbody>
       </table>
-      <p className="basis">{Icon.info({ size: 14 })} Vorschlag {RECIPE.basis}. Werte lassen sich vor dem Senden anpassen.</p>
+      <p className="basis">{Icon.info({ size: 14 })} Vorschlag {RECIPE.basis}.</p>
 
       {sending ? (
         <Transfer onDone={() => {

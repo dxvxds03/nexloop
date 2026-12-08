@@ -522,3 +522,4 @@ small { font-size: 12px }
   .shot-text { top: 8vh; padding: 0 5vw }
   .shot-text h2, .nutzen p, .illu-text h2 { white-space: normal; text-wrap: balance }
 }
+.link.more { margin-top: 10px; align-self: flex-start }
