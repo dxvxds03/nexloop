@@ -4,7 +4,8 @@ import { AppShell } from '../app/App';
 import { Icon, Wordmark } from '../ui/brand';
 
 /*
- * Film zur App: Startbildschirm, dann ein Produktfilm ohne Eingaben, mit Sprecher und Musik.
+ * Film zur App: Startbildschirm, dann ein Werbefilm ohne Eingaben, mit Sprecher und Musik.
+ * Am Ende bleibt das Schlussbild stehen, ein Klick öffnet die App.
  * Einstellungen wechseln zwischen Illustrationen aus der Bildwelt und der echten App, die als
  * schwebendes Fenster schräg im Raum steht. Eine Kamera fährt im Fenster auf das Wesentliche,
  * ein Mauszeiger klickt selbst. Danach geht es direkt in die App.
@@ -111,7 +112,7 @@ const SCENES: Scene[] = [
     title: 'Charge abgeschlossen. *Null Fehlwürfe.*',
     enter: (d) => { d({ type: 'go', view: 'charge' }); d({ type: 'sortAll' }); d({ type: 'recipe', state: 'gesendet' }); d({ type: 'phase', phase: 'abgeschlossen' }); },
   },
-  { outro: true, dur: 3800, title: 'Jetzt selbst ausprobieren.' },
+  { outro: true, dur: 3800, title: 'Jetzt selbst ausprobieren.', enter: (d) => d({ type: 'drawer', id: null }) },
 ];
 
 const PHOTOS = SCENES.flatMap((s) => (s.illu ? [`/illus/${s.illu}.webp`] : []));
@@ -169,7 +170,7 @@ export function Tour() {
 
 function Intro({ onStart }: { onStart: () => void }) {
   const [ready, setReady] = useState(false);
-  useEffect(() => { const t = setTimeout(() => setReady(true), 1900); return () => clearTimeout(t); }, []);
+  useEffect(() => { const t = setTimeout(() => setReady(true), 1500); return () => clearTimeout(t); }, []);
   useEffect(() => {
     const k = (e: KeyboardEvent) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onStart(); } };
     addEventListener('keydown', k);
@@ -177,16 +178,10 @@ function Intro({ onStart }: { onStart: () => void }) {
   }, [onStart]);
   return (
     <div className="intro">
-      <img className="intro-photo" src="/fotos/industriebatterien-pruefung.webp" alt="" aria-hidden="true" />
-      <div className="intro-in">
-        <Wordmark animate className="intro-wm" />
-        <div className={`intro-copy ${ready ? 'is-in' : ''}`}>
-          <p className="intro-lead">Schauen Sie sich mit uns gemeinsam die NEXLOOP-App für Recycler an.</p>
-          <div className="intro-btns">
-            <button className="btn btn-lime btn-lg" onClick={onStart} autoFocus>{Icon.play({ size: 16 })} Film ansehen</button>
-            <a className="btn btn-ghost-inv btn-lg" href="/app">Direkt zur App {Icon.arrow({ size: 18 })}</a>
-          </div>
-        </div>
+      <Wordmark animate className="intro-wm" />
+      <div className={`intro-copy ${ready ? 'is-in' : ''}`}>
+        <button className="start-btn" onClick={onStart}>START</button>
+        <a className="intro-skip" href="/app">Direkt zur App {Icon.arrow({ size: 15 })}</a>
       </div>
     </div>
   );
@@ -300,7 +295,7 @@ function Film({ audio, onEnd }: { audio: React.RefObject<HTMLAudioElement | null
     if (leaving.current) return;
     leaving.current = true;
     scene.leave?.(d);
-    if (i + 1 >= SCENES.length) return onEnd();
+    if (i + 1 >= SCENES.length) return; // Schlussbild bleibt stehen, weiter geht es per Klick
     setI(i + 1);
   };
 
@@ -354,9 +349,7 @@ function Film({ audio, onEnd }: { audio: React.RefObject<HTMLAudioElement | null
 
   return (
     <div className={`film side-${side} ${paused ? 'is-paused' : ''} ${full ? 'is-full' : ''}`} data-scene={i} data-settled={settled ? 1 : 0} data-el={Math.round(elapsed)}
-      onClick={(e) => { if (e.nativeEvent.isTrusted && !(e.target as HTMLElement).closest('.vbar')) setPaused((p) => !p); }}>
-      <div className="film-glow" aria-hidden="true" />
-
+      onClick={(e) => { if (e.nativeEvent.isTrusted && !(e.target as HTMLElement).closest('.vbar, .outro')) setPaused((p) => !p); }}>
       <div className="set">
         {!full && (
           <div className="shot-text" key={i}>
@@ -398,6 +391,7 @@ function Film({ audio, onEnd }: { audio: React.RefObject<HTMLAudioElement | null
         <div className="outro">
           <Wordmark animate className="outro-wm" />
           <p>{scene.title}</p>
+          <button className="start-btn" onClick={onEnd}>APP ÖFFNEN</button>
         </div>
       )}
 
