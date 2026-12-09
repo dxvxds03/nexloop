@@ -1,7 +1,8 @@
-import { memo, useCallback, useEffect, useRef, useState } from 'react';
+import { memo, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { StoreProvider, useStore, type Action, type State } from '../store';
 import { AppShell } from '../app/App';
-import { Icon, Wordmark } from '../ui/brand';
+import { Handgeraet } from '../app/Handgeraet';
+import { Icon, Seal, Wordmark } from '../ui/brand';
 
 /*
  * Film zur App: Startbildschirm, dann ein Werbefilm ohne Eingaben, mit Sprecher und Musik.
@@ -24,12 +25,22 @@ interface Scene {
   outro?: boolean;
   lines?: string[]; // Nutzen in drei Zeilen
   voN?: number; // Nummer der Sprecherdatei
+  voThen?: number; // zweiter Satz direkt danach
+  first?: number; // ms bis zum ersten Klick
   dur?: number; // ms, Einstellungen ohne Klick
   focus?: string; // Kamera-Ziel (data-tour)
   clicks?: string[]; // Ziele, die der Mauszeiger nacheinander anklickt (data-tour)
   maxZoom?: number;
   anchor?: 'bottom'; // hohes Ziel: größer zeigen und an der Unterkante ausrichten
   spot?: boolean; // Ziel hervorheben, Rest abdunkeln (Standard: ja)
+  keepSpot?: boolean; // Highlight bleibt nach dem Klick stehen
+  reaim?: string; // Kamera fährt nach dem ersten Klick auf dieses Ziel
+  gap?: number; // ms zwischen zwei Klicks
+  cut?: boolean; // andere Ansicht: schneiden statt fahren
+  title2?: [at: number, text: string]; // zweiter Satz in derselben Einstellung
+  parts?: [at: number, illu: string, text: string][]; // zusammengehörige Bilder mit Satz auf einer Seite, erscheinen nacheinander
+  beats?: [at: number, text: string, illu?: string][]; // schnelle Bild- und Textwechsel passend zum Sprecher
+  seal?: boolean; // Siegel klebt auf der Illustration
   hold?: number; // ms nach dem letzten Klick
   enter?: (d: (a: Action) => void) => void;
   leave?: (d: (a: Action) => void) => void;
@@ -39,69 +50,63 @@ interface Scene {
 
 const SCENES: Scene[] = [
   {
-    dur: 3600,
-    illu: 'alte-batterien',
-    title: 'Was steckt|*wirklich drin?*',
-    extra: [['lupe', 1300, 'tr']],
-    enter: (d) => d({ type: 'reset', state: { view: 'leitstand' } }),
-  },
-  { dur: 4200, illu: 'gefahrensymbol', fx: 'shake', title: 'Ein Fehlwurf|wird *teuer.*', extra: [['euro-muenzen', 3300, 'bl']] },
-  { dur: 5200, illu: 'batteriepass-tablet', fx: 'scan', title: 'Ein Scan.|*Alle Daten.*', extra: [['lfp-batterie', 1900, 'bl']] },
-  {
-    dur: 4600,
-    illu: 'lfp-batterie',
-    title: 'Jede Charge|ist *anders.*',
-    extra: [['nmc-batterie', 900, 'tr'], ['alte-batterien', 1700, 'bl']],
+    dur: 5200, voN: 28, illu: 'gitterbox-gemischt', title: 'Eine Box voller|*alter Batterien.*',
+    beats: [[0, 'Eine Box voller|*alter Batterien.*'], [3300, 'Was steckt|*wirklich drin?*', 'batterie-ohne-etikett']],
     enter: (d) => d({ type: 'reset', state: { view: 'leitstand' } }),
   },
   {
-    focus: 'todo', clicks: ['open-charge'], maxZoom: 1.9,
+    dur: 5600, voN: 29, illu: 'geblaehte-batterie', title: 'Eine einzige|*falsche Batterie*',
+    beats: [[0, 'Eine einzige|*falsche Batterie*'], [2400, 'im Schredder,|*und es brennt.*', 'schredder-rauch'], [4500, 'Ein Fehlwurf wird|*richtig teuer.*', 'gefahrensymbol']],
+  },
+  {
+    dur: 5400, voN: 25, illu: 'batteriepass-tablet', title: 'Der Batteriepass|*kommt.*',
+    beats: [[0, 'Der Batteriepass|*kommt.*'], [2200, 'Was Recycling|braucht, steht|*nicht drin.*', 'batteriepass-luecken'], [4100, 'Was Recycling|braucht, steht|*nicht drin.*', 'arbeiter-ratlos']],
+  },
+  { dur: 6200, voN: 19, illu: 'lfp-batterie', seal: true, title: 'Das Siegel|*liefert die Daten.*', title2: [6300, 'Ein Scan.|*Alle Daten.*'], enter: (d) => d({ type: 'reset', state: { view: 'leitstand' } }) },
+  {
+    cut: true, focus: 'todo', clicks: ['open-charge'], maxZoom: 1.9, voN: 5,
     title: 'Der Leitstand|sagt, was|*zu tun* ist.',
     enter: (d) => d({ type: 'reset', state: { view: 'leitstand' } }),
     done: (s) => s.view === 'charge',
     auto: (d) => d({ type: 'go', view: 'charge' }),
   },
   {
-    focus: 'composition', dur: 5200, maxZoom: 1.9,
-    title: '*41 von 48*|passen|zur Route.',
-    text: 'Abgeglichen mit den Daten der Hersteller.',
+    focus: 'composition', dur: 5200, maxZoom: 1.9, voN: 23,
+    title: 'In dieser Lieferung|passen *41 von 48.*',
     enter: (d) => { d({ type: 'go', view: 'charge' }); },
   },
   {
-    focus: 'findings', clicks: ['finding-swollen'], maxZoom: 1.8,
+    focus: 'findings', clicks: ['finding-swollen'], maxZoom: 1.8, voN: 7,
     title: '*Fünf* dürfen|nicht mit.',
-    text: 'Am Band sehen sie fast gleich aus.',
     enter: (d) => { d({ type: 'go', view: 'charge' }); d({ type: 'drawer', id: null }); },
     done: (s) => s.drawer === 'NXL-LFP-2027-04812',
     auto: (d) => d({ type: 'drawer', id: 'NXL-LFP-2027-04812' }),
   },
   {
-    focus: 'drawer-top', dur: 5200, maxZoom: 2.1,
+    focus: 'drawer-top', dur: 5200, maxZoom: 2.1, voN: 8,
     title: 'Jede Batterie|mit *Steckbrief.*',
-    text: 'Direkt vom Hersteller, über das Siegel.',
     enter: (d) => { d({ type: 'go', view: 'charge' }); d({ type: 'drawer', id: 'NXL-LFP-2027-04812' }); },
   },
   {
-    focus: 'drawer-drawing', dur: 5000, maxZoom: 2.3,
+    focus: 'drawer-drawing', dur: 5000, maxZoom: 2.3, voN: 9,
     title: 'Mit Zeichnung: *hier öffnen.*',
+    enter: (d) => { d({ type: 'go', view: 'charge' }); d({ type: 'drawer', id: 'NXL-LFP-2027-04812' }); },
+  },
+  {
+    focus: 'drawer-share', clicks: ['share-btn'], maxZoom: 2.2, first: 6000, hold: 2600, voN: 27,
+    title: 'Wer Wissen teilt, nutzt das|*Wissen aller im NEXLOOP-Netzwerk.*',
     enter: (d) => { d({ type: 'go', view: 'charge' }); d({ type: 'drawer', id: 'NXL-LFP-2027-04812' }); },
     leave: (d) => d({ type: 'drawer', id: null }),
   },
   {
-    dur: 4200,
-    illu: 'mensch-mit-grosser-batterie',
-    title: 'Finden|statt *suchen.*',
-    enter: (d) => { d({ type: 'go', view: 'charge' }); d({ type: 'scanner', open: false }); },
-  },
-  {
-    focus: 'sort', clicks: ['sort-btn'], maxZoom: 2.6,
+    focus: 'sort', clicks: ['sort-btn'], maxZoom: 2.6, voN: 11,
     title: 'Ein Auftrag|fürs *Handgerät.*',
     enter: (d) => { d({ type: 'go', view: 'charge' }); d({ type: 'drawer', id: null }); d({ type: 'scanner', open: false }); },
     done: (s) => s.scanner,
     auto: (d) => d({ type: 'scanner', open: true }),
   },
   {
-    spot: false, focus: 'device', anchor: 'bottom', clicks: ['device-miss', 'device-confirm', 'device-target', 'device-confirm'], maxZoom: 1.32,
+    spot: false, focus: 'findings', clicks: ['device-scan', 'device-confirm', 'device-scan', 'device-confirm'], maxZoom: 1.5, gap: 2700, voN: 12,
     title: 'Rot bleibt|liegen. *Grün*|kommt raus.',
     enter: (d) => { d({ type: 'go', view: 'charge' }); d({ type: 'scanner', open: true }); },
     done: (s) => s.sorted.includes('NXL-LFP-2027-04812'),
@@ -109,43 +114,44 @@ const SCENES: Scene[] = [
     leave: (d) => { d({ type: 'sortAll' }); d({ type: 'scanner', open: false }); },
   },
   {
-    dur: 4200,
-    illu: 'maschine-mit-datenbox-schloss',
-    title: 'Die Anlage|weiß *Bescheid.*',
-    enter: (d) => { d({ type: 'go', view: 'charge' }); d({ type: 'sortAll' }); d({ type: 'scanner', open: false }); },
+    cut: true, spot: false, reaim: 'plan-result', focus: 'plan', clicks: ['plan-btn', 'plan-accept'], maxZoom: 1.7, gap: 4200, hold: 5200, voN: 24,
+    title: 'Aus Batterien|werden *Chargen.*',
+    enter: (d) => { d({ type: 'sortAll' }); d({ type: 'scanner', open: false }); d({ type: 'go', view: 'chargen' }); },
+    done: (s) => s.plan === 'eingeplant',
+    auto: (d) => d({ type: 'plan', plan: 'eingeplant' }),
   },
   {
-    focus: 'recipe', clicks: ['send-btn'], maxZoom: 2.2, hold: 4600,
-    title: 'Das Rezept geht|*verschlüsselt*|raus.',
-    text: 'Berechnet aus den Herstellerdaten.',
+    cut: true, focus: 'recipe', clicks: ['send-btn'], maxZoom: 2.2, hold: 4600, keepSpot: true, voN: 13, voThen: 14, first: 4600,
+    title: 'Die Anlage weiß|*längst Bescheid.*',
     enter: (d) => { d({ type: 'go', view: 'charge' }); d({ type: 'sortAll' }); d({ type: 'scanner', open: false }); },
     done: (s) => s.recipeState === 'gesendet',
     auto: (d) => d({ type: 'recipe', state: 'gesendet' }),
   },
   {
-    focus: 'flow', dur: 5400, maxZoom: 1.6,
+    cut: true, focus: 'flow', dur: 5400, maxZoom: 1.6, voN: 15,
     title: 'Jedes Modul|bekommt *nur|seine Werte.*',
-    text: 'Egal von welchem Hersteller.',
     enter: (d) => { d({ type: 'sortAll' }); d({ type: 'recipe', state: 'gesendet' }); d({ type: 'phase', phase: 'verarbeitung' }); d({ type: 'go', view: 'anlage' }); },
   },
   {
-    focus: 'result', dur: 5600, maxZoom: 1.8,
+    cut: true, focus: 'result', dur: 5600, maxZoom: 1.8, voN: 22,
     title: 'Charge|abgeschlossen.|*Null Fehlwürfe.*',
     enter: (d) => { d({ type: 'go', view: 'charge' }); d({ type: 'sortAll' }); d({ type: 'recipe', state: 'gesendet' }); d({ type: 'phase', phase: 'abgeschlossen' }); },
   },
   {
-    dur: 5600, title: '', lines: ['Kein Fehlwurf im Schredder.', 'Das richtige Rezept für jede Charge.', '*Mehr Rohstoff zurück.*'],
+    dur: 5600, title: '', voN: 17, lines: ['Kein Fehlwurf im Schredder.', 'Das richtige Rezept für jede Charge.', '*Mehr Rohstoff zurück.*'],
     enter: (d) => d({ type: 'drawer', id: null }),
   },
-  { outro: true, dur: 3800, title: 'Jetzt selbst ausprobieren.', enter: (d) => d({ type: 'drawer', id: null }) },
+  { outro: true, dur: 3800, voN: 18, title: 'Jetzt selbst ausprobieren.', enter: (d) => d({ type: 'drawer', id: null }) },
 ];
 
-const PHOTOS = SCENES.flatMap((s) => (s.illu ? [s.illu, ...(s.extra ?? []).map((e) => e[0])].map((n) => `/illus/${n}.webp`) : []));
-{ let n = 0; for (const sc of SCENES) sc.voN = ++n; }
+const ILLUS = SCENES.flatMap((s, n) => (s.illu ? [n] : []));
+const PHOTOS0 = SCENES.flatMap((s) => (s.illu ? [s.illu, ...(s.extra ?? []).map((e) => e[0]), ...(s.beats ?? []).flatMap((b) => (b[2] ? [b[2]] : [])), ...(s.parts ?? []).map((q) => q[1])].map((n) => `/illus/${n}.webp`) : []));
+const PHOTOS = [...PHOTOS0, '/qr-etikett.webp', '/qr-code.webp'];
 const voSrc = (n: number) => `/vo/${String(n).padStart(2, '0')}.mp3`;
 const MUSIC = '/musik.mp3';
+const MOVE = 1000; // ms Kamerafahrt, gleich wie in styles.css (.cam.is-move)
 const CLICK_FIRST = 2300, CLICK_GAP = 1800, CLICK_MOVE = 850;
-const nominal = (s: Scene) => s.dur ?? CLICK_FIRST + ((s.clicks?.length ?? 1) - 1) * CLICK_GAP + (s.hold ?? 1300);
+const nominal = (s: Scene) => s.dur ?? (s.first ?? CLICK_FIRST) + ((s.clicks?.length ?? 1) - 1) * (s.gap ?? CLICK_GAP) + (s.hold ?? 1300);
 const TOTAL = SCENES.reduce((n, s) => n + nominal(s), 0);
 
 /** Satz in Wörter zerlegen, *so* markierte Teile hervorheben, Wörter blenden nacheinander ein. */
@@ -205,13 +211,12 @@ function Intro({ onStart }: { onStart: () => void }) {
     return () => removeEventListener('keydown', k);
   }, [onStart]);
   return (
-    <div className="cover">
+    <div className="cover cover-intro">
       <Wordmark animate className="cover-wm" />
       <button className="play" onClick={onStart} aria-label="Film starten">
         <span className="play-ring" aria-hidden="true" />
         {Icon.play({ size: 44 })}
       </button>
-      <p className="cover-sub">Die App für Recycler · Film, 1:45 min</p>
       <a className="cover-skip" href="/app">Direkt zur App {Icon.arrow({ size: 15 })}</a>
     </div>
   );
@@ -241,6 +246,14 @@ function Film({ audio, onEnd, onRestart }: { audio: React.RefObject<HTMLAudioEle
   const [settled, setSettled] = useState(false);
   const [vis, setVis] = useState(false); // App-Fenster sichtbar (zwischen den Einstellungen kurz ausgeblendet)
   const pendingLeave = useRef<Scene['leave']>(undefined);
+  const prevFull = useRef(true);
+  const lastIllu = useRef(0);
+  const timers = useRef<number[]>([]);
+  const [aimReq, setAimReq] = useState(0);
+  const smoothRef = useRef(false);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const lastSpot = useRef<{ x: number; y: number; w: number; h: number } | null>(null);
+  const [move, setMove] = useState(false); // Kamera fährt (statt zu springen)
   const [spot, setSpot] = useState<{ x: number; y: number; w: number; h: number } | null>(null);
   const [paused, setPaused] = useState(false);
   const [muted, setMuted] = useState(false);
@@ -263,64 +276,99 @@ function Film({ audio, onEnd, onRestart }: { audio: React.RefObject<HTMLAudioEle
   const base = st.w / W;
   const H = st.h / base; // App-Höhe in App-Pixeln, damit sie das Fenster genau füllt
   elapsedRef.current = elapsed;
+  // Beim Ausblenden bleibt das Highlight an seinem Platz, sonst dunkelt sein Schatten kurz das ganze Fenster ab
+  if (spot) lastSpot.current = spot;
+  const spotBox = spot ?? lastSpot.current;
+  if (scene.illu) lastIllu.current = i;
 
-  // Einstellung betreten
-  useEffect(() => {
+  // Einstellung betreten. Alles, was das Bild ändert, passiert vor dem nächsten Bild auf dem Schirm:
+  // Zustand der App umstellen (hier), dann im selben Durchgang die Kamera setzen (aimReq unten).
+  useLayoutEffect(() => {
+    const smooth = !full && !prevFull.current && i > 0 && !scene.cut;
+    prevFull.current = full;
+    smoothRef.current = smooth;
     setSettled(false);
-    setVis(false);
+    setSpot(null);
+    setMove(smooth);
     setElapsed(0);
     elapsedRef.current = 0;
     clicked.current = 0; moved.current = 0; leaving.current = false;
-    // Schnitt: erst ausblenden, dann den Zustand der App umstellen, dann Kamera setzen und einblenden
-    const cut = i === 0 ? 0 : 230;
-    const tc = window.setTimeout(() => {
-      pendingLeave.current?.(d); pendingLeave.current = undefined;
-      scene.enter?.(d);
-      setSpot(null);
-      setCursor((c) => ({ ...c, on: false }));
-    }, cut);
-    // Sprecher: die Einstellung endet frühestens, wenn der Satz zu Ende ist
+    pendingLeave.current?.(d); pendingLeave.current = undefined;
+    scene.enter?.(d);
+    if (!smooth) { setCursor((c) => ({ ...c, on: false })); setAimReq((n) => n + 1); }
+    else later(() => aim(true, true), 420);
+    return () => { timers.current.forEach(clearTimeout); timers.current = []; };
+  }, [i]);
+  useLayoutEffect(() => { if (aimReq) aim(false, true); }, [aimReq]);
+
+  // Sprecher: die Einstellung endet frühestens, wenn der Satz zu Ende ist
+  useEffect(() => {
     voDone.current = false;
     const end = () => { voDone.current = true; };
     const v = new Audio(scene.voN ? voSrc(scene.voN) : undefined);
     v.muted = muted;
     if (!scene.voN) end();
-    v.addEventListener('ended', end); v.addEventListener('error', end);
+    let v2: HTMLAudioElement | null = null;
+    const chain = () => {
+      if (!scene.voThen) return end();
+      v2 = new Audio(voSrc(scene.voThen));
+      v2.muted = v.muted;
+      v2.addEventListener('ended', end); v2.addEventListener('error', end);
+      vo.current = v2;
+      v2.play().catch(end);
+    };
+    v.addEventListener('ended', chain); v.addEventListener('error', end);
     vo.current = v;
     const tv = window.setTimeout(() => { if (!paused && scene.voN) v.play().catch(end); }, 500);
-    const t = window.setTimeout(() => aim(), cut + (full ? 30 : 220));
-    return () => { clearTimeout(t); clearTimeout(tc); clearTimeout(tv); v.pause(); v.removeEventListener('ended', end); v.removeEventListener('error', end); };
+    return () => { clearTimeout(tv); v.pause(); v2?.pause(); v.removeEventListener('ended', chain); v.removeEventListener('error', end); v2?.removeEventListener('ended', end); };
   }, [i]);
 
-  useEffect(() => { if (settled) aim(); }, [st.w, st.h]);
+  useEffect(() => { if (settled) { setMove(false); aim(false, false); } }, [st.w, st.h]);
 
-  const find = (name?: string) => (name ? appRef.current?.querySelector<HTMLElement>(`[data-tour="${name}"]`) ?? null : null);
+  const find = (name?: string) => (name ? stageRef.current?.querySelector<HTMLElement>(`[data-tour="${name}"]`) ?? null : null);
   /** Lage eines Elements in App-Koordinaten, unabhängig von Kamera und Neigung des Fensters. */
   const appRect = (el: HTMLElement) => {
     const cr = appRef.current!.getBoundingClientRect(), b = el.getBoundingClientRect();
     const kx = W / cr.width, ky = H / cr.height;
     return { x: (b.left - cr.left) * kx, y: (b.top - cr.top) * ky, w: b.width * kx, h: b.height * ky };
   };
+  const later = (f: () => void, ms: number) => { timers.current.push(window.setTimeout(f, ms)); };
 
-  const aim = () => {
-    if (full) { setTimeout(() => setSettled(true), 500); return; }
-    const show = () => { setCursor((c) => ({ ...c, x: st.w * 0.62, y: st.h * 0.8, on: !!scene.clicks })); requestAnimationFrame(() => setVis(true)); setTimeout(() => setSettled(true), 550); };
-    const el = find(scene.focus);
-    if (!appRef.current || !el) { setCam({ x: 0, y: 0, z: base }); show(); return; }
-    reveal(el, appRef.current.getBoundingClientRect().width / W);
-    requestAnimationFrame(() => {
+  /** Wo der Mauszeiger hin muss, in Koordinaten der Bühne (App-Fenster samt Handgerät daneben). */
+  const stagePos = (el: HTMLElement) => {
+    const st0 = stageRef.current!, sr = st0.getBoundingClientRect(), b = el.getBoundingClientRect();
+    const k = sr.width / st0.offsetWidth;
+    return { x: (b.left - sr.left + b.width * 0.55) / k, y: (b.top - sr.top + b.height * 0.55) / k };
+  };
+
+  /** Kamera auf das Ziel der Einstellung richten. smooth = fahren statt springen, first = Beginn der Einstellung. */
+  const aim = (smooth: boolean, first: boolean, target = scene.focus) => {
+    const wait = smooth ? MOVE + 80 : 420;
+    if (full) { if (first) later(() => setSettled(true), 450); return; }
+    const begin = () => {
+      if (!first) return;
+      if (!smooth) setCursor((c) => ({ ...c, x: st.w * 0.62, y: st.h * 0.8, on: !!scene.clicks }));
+      else setCursor((c) => ({ ...c, on: !!scene.clicks }));
+      later(() => setSettled(true), wait);
+    };
+    const el = find(target);
+    if (!appRef.current || !el || !appRef.current.contains(el)) { if (!smooth) setCam({ x: 0, y: 0, z: base }); begin(); return; }
+    const dy = reveal(el, appRef.current.getBoundingClientRect().width / W, smooth);
+    const set = () => {
       const a = appRect(el);
+      a.y -= dy; // dorthin scrollt der Inhalt, während die Kamera fährt
       let z = Math.min((st.w * 0.9) / a.w, (st.h * 0.88) / a.h, base * (scene.maxZoom ?? 1.7));
       z = Math.max(z, base);
       let x = st.w / 2 - z * (a.x + a.w / 2);
       let y = st.h / 2 - z * (a.y + a.h / 2);
       x = Math.min(0, Math.max(st.w - z * W, x));
       y = Math.min(0, Math.max(st.h - z * H, y));
-      if (scene.anchor === 'bottom') { z = base * (scene.maxZoom ?? 1.3); x = st.w / 2 - z * (a.x + a.w / 2); y = st.h * 0.975 - z * (a.y + a.h); }
       setCam({ x, y, z });
-      if (scene.spot !== false) { const m = 10; setSpot({ x: x + z * a.x - m, y: y + z * a.y - m, w: z * a.w + 2 * m, h: z * a.h + 2 * m }); }
-      show();
-    });
+      // Highlight erst, wenn die Kamera steht
+      if (scene.spot !== false && first) { const m = 10; const r = { x: x + z * a.x - m, y: y + z * a.y - m, w: z * a.w + 2 * m, h: z * a.h + 2 * m }; later(() => setSpot(r), wait); }
+      begin();
+    };
+    if (smooth) requestAnimationFrame(set); else set(); // beim Schnitt sofort, damit kein Bild mit alter Kamera entsteht
   };
 
   // Uhr
@@ -338,6 +386,7 @@ function Film({ audio, onEnd, onRestart }: { audio: React.RefObject<HTMLAudioEle
     leaving.current = true;
     pendingLeave.current = scene.leave;
     if (i + 1 >= SCENES.length) return; // Schlussbild bleibt stehen, weiter geht es per Klick
+    setSpot(null);
     setI(i + 1);
   };
 
@@ -345,23 +394,25 @@ function Film({ audio, onEnd, onRestart }: { audio: React.RefObject<HTMLAudioEle
   useEffect(() => {
     if (!settled || leaving.current) return;
     if (!scene.clicks) { if (elapsed >= (scene.dur ?? 5000) && (voDone.current || elapsed >= 16000)) next(); return; }
-    const n = scene.clicks.length;
+    const n = scene.clicks.length, gap = scene.gap ?? CLICK_GAP;
     const k = clicked.current;
     if (k < n) {
-      const at = CLICK_FIRST + k * CLICK_GAP;
+      const at = (scene.first ?? CLICK_FIRST) + k * gap;
       if (moved.current === k && elapsed >= at - CLICK_MOVE) {
         const el = find(scene.clicks[k]);
-        if (el) { const a = appRect(el), c = camRef.current; setCursor((o) => ({ ...o, on: true, x: c.x + c.z * (a.x + a.w * 0.55), y: c.y + c.z * (a.y + a.h * 0.55) })); }
+        if (el) { const q = stagePos(el); setCursor((o) => ({ ...o, on: true, x: q.x, y: q.y })); }
         moved.current = k + 1;
       }
       if (elapsed >= at) {
         find(scene.clicks[k])?.click();
         setCursor((c) => ({ ...c, hit: c.hit + 1 }));
         clicked.current = k + 1;
+        if (k + 1 === n && !scene.keepSpot) setSpot(null);
+        if (scene.reaim && k === 0) later(() => { setMove(true); aim(true, false, scene.reaim); }, 500);
       }
       return;
     }
-    const lastAt = CLICK_FIRST + (n - 1) * CLICK_GAP;
+    const lastAt = (scene.first ?? CLICK_FIRST) + (n - 1) * gap;
     const ok = !scene.done || scene.done(sRef.current);
     if (ok && elapsed >= lastAt + (scene.hold ?? 1300) && (voDone.current || elapsed >= lastAt + 14000)) next();
     else if (!ok && elapsed >= lastAt + 6000) { scene.auto?.(d); next(); }
@@ -392,18 +443,25 @@ function Film({ audio, onEnd, onRestart }: { audio: React.RefObject<HTMLAudioEle
   return (
     <div className={`film side-${side} ${paused ? 'is-paused' : ''} ${full ? 'is-full' : ''}`} data-scene={i} data-settled={settled ? 1 : 0} data-el={Math.round(elapsed)}
       onClick={(e) => { if (e.nativeEvent.isTrusted && !(e.target as HTMLElement).closest('.vbar, .outro')) setPaused((p) => !p); }}>
-      <div className={`set ${vis && !full ? 'is-vis' : ''}`}>
+      <div className="set">
         {!full && (
           <div className="shot-text" key={i}>
             <h2><Words text={scene.title.replace(/\|/g, ' ')} delay={350} /></h2>
           </div>
         )}
         <div className="win-pos">
-          <div className="win" ref={winRef} onScroll={(e) => { e.currentTarget.scrollTop = 0; e.currentTarget.scrollLeft = 0; }}>
-            <div className="cam" style={{ transform: `translate3d(${cam.x}px, ${cam.y}px, 0) scale(${cam.z})`, height: H, ['--dev-scale' as string]: Math.min(1, (H - 24) / 746) }} ref={appRef}>
-              <App embedded />
+          <div className={`stage ${s.scanner ? 'with-device' : ''}`} ref={stageRef}>
+            <div className="win" ref={winRef} onScroll={(e) => { e.currentTarget.scrollTop = 0; e.currentTarget.scrollLeft = 0; }}>
+              <div className={`cam ${move ? 'is-move' : ''}`} style={{ transform: `translate3d(${cam.x}px, ${cam.y}px, 0) scale(${cam.z})`, height: H }} ref={appRef}>
+                <App embedded />
+              </div>
+              <div className={`spot ${spot && !full ? 'is-on' : ''}`} style={spotBox ? { left: spotBox.x, top: spotBox.y, width: spotBox.w, height: spotBox.h } : undefined} aria-hidden="true" />
             </div>
-            <div className={`spot ${spot && !full ? 'is-on' : ''}`} style={spot ? { left: spot.x, top: spot.y, width: spot.w, height: spot.h } : undefined} aria-hidden="true" />
+            {s.scanner && (
+              <div className="film-device" style={{ ['--k' as string]: (st.h * 0.94) / 700 }}>
+                <div className="device" data-tour="device"><Handgeraet /></div>
+              </div>
+            )}
             <div className={`cursor ${cursor.on && !full ? 'is-on' : ''}`} style={{ transform: `translate3d(${cursor.x}px, ${cursor.y}px, 0)` }} aria-hidden="true">
               {cursor.hit > 0 && <i key={cursor.hit} className="cursor-hit" />}
               <svg width="26" height="26" viewBox="0 0 24 24"><path d="M5 3l14 8.5-6.2 1.3L9.6 19z" fill="#fff" stroke="#14261C" strokeWidth="1.4" strokeLinejoin="round" /></svg>
@@ -412,24 +470,45 @@ function Film({ audio, onEnd, onRestart }: { audio: React.RefObject<HTMLAudioEle
         </div>
       </div>
 
-      <div className={`illu-bg ${scene.illu ? 'is-on' : ''}`} aria-hidden="true" />
-      {SCENES.map((sc, n) => sc.illu && (
-        <div key={n} className={`illu ${n === i ? 'is-on' : ''} ${n % 2 ? 'is-flip' : ''}`} aria-hidden={n !== i}>
-          {n === i && (
-            <>
-              <div className={`illu-art ${sc.fx ? `fx-${sc.fx}` : ''}`}>
-                <span className="illu-circle" />
-                <img className="illu-main" src={`/illus/${sc.illu}.webp`} alt="" />
-                {sc.fx === 'scan' && <span className="illu-scan" />}
-                {sc.extra?.map(([name, at, pos]) => <img key={name} className={`illu-extra pos-${pos}`} style={{ animationDelay: `${at}ms, ${at + 900}ms` }} src={`/illus/${name}.webp`} alt="" />)}
+      <div className={`illu-stage ${scene.illu ? 'is-on' : ''}`} aria-hidden={!scene.illu}>
+        <div className="illu-track">
+          {ILLUS.map((n) => {
+            const sc = SCENES[n];
+            const beat2 = n === i && !!sc.title2 && elapsed >= sc.title2[0];
+            const bi = n === i && sc.beats ? sc.beats.reduce((k, b, j) => (elapsed >= b[0] ? j : k), 0) : 0;
+            const beat = sc.beats?.[bi];
+            const title = beat ? beat[1] : beat2 ? sc.title2![1] : sc.title;
+            const art = (sc.beats ? [...sc.beats.slice(0, bi + 1)].reverse().find((b) => b[2])?.[2] : null) ?? sc.illu;
+            if (sc.parts) return (
+              <div key={n} className={`illu is-collage n${sc.parts.length} ${n === i ? 'is-on' : ''}`}>
+                {sc.parts.map(([at, name, text], k) => {
+                  const on = n === i && elapsed >= at;
+                  return (
+                    <div key={name} className={`part ${on ? 'is-in' : ''} ${text ? '' : 'is-solo'}`}>
+                      <span className="part-art"><span className="illu-circle" /><img src={`/illus/${name}.webp`} alt="" /></span>
+                      {text && <h2>{on && <Words text={text} delay={k === 0 ? 500 : 120} step={150} />}</h2>}
+                    </div>
+                  );
+                })}
               </div>
-              <div className="illu-text">
-                <h2><Words text={sc.title} delay={600} step={230} /></h2>
+            );
+            return (
+              <div key={n} className={`illu ${n === i ? 'is-on' : ''}`}>
+                <div className={`illu-art ${sc.fx ? `fx-${sc.fx}` : ''}`}>
+                  <span className="illu-circle" />
+                  <img key={art} className="illu-main" src={`/illus/${art}.webp`} alt="" />
+                  {beat2 && sc.seal && <span className="illu-label"><img src="/qr-etikett.webp" alt="" /><span className="hg-scan-frame"><i /><i /><i /><i /></span><span className="hg-scan-line" /></span>}
+                  {n === i && sc.seal && !beat2 && <span className="illu-seal"><Seal level={3} size={300} /></span>}
+                  {n === i && sc.extra?.map(([name, at, pos]) => <img key={name} className={`illu-extra pos-${pos}`} style={{ animationDelay: `${at}ms` }} src={`/illus/${name}.webp`} alt="" />)}
+                </div>
+                <div className="illu-text">
+                  {n === i && <h2 key={title}><Words text={title} delay={beat2 || bi > 0 ? 60 : 250} step={150} /></h2>}
+                </div>
               </div>
-            </>
-          )}
+            );
+          })}
         </div>
-      ))}
+      </div>
 
       {scene.lines && (
         <div className="nutzen" key={i}>
@@ -467,13 +546,23 @@ function Film({ audio, onEnd, onRestart }: { audio: React.RefObject<HTMLAudioEle
   );
 }
 
-/** Ziel im Scrollbereich der App sichtbar machen, ohne das Fenster selbst zu verschieben. */
-function reveal(el: HTMLElement, z: number) {
+/** Ziel im Scrollbereich der App sichtbar machen. Gibt zurück, um wie viel der Inhalt (in App-Pixeln) noch wandert. */
+function reveal(el: HTMLElement, z: number, smooth: boolean): number {
   const sc = el.closest<HTMLElement>('.drawer, .content');
-  if (!sc) return;
+  if (!sc) return 0;
   const e = el.getBoundingClientRect(), r = sc.getBoundingClientRect();
   const top = (e.top - r.top) / z + sc.scrollTop, h = e.height / z;
-  if (top < sc.scrollTop + 16 || top + h > sc.scrollTop + sc.clientHeight - 16) {
-    sc.scrollTop = Math.max(0, h > sc.clientHeight - 40 ? top - 16 : top - (sc.clientHeight - h) / 2);
-  }
+  if (!(top < sc.scrollTop + 16 || top + h > sc.scrollTop + sc.clientHeight - 16)) return 0;
+  const from = sc.scrollTop;
+  const to = Math.min(Math.max(0, sc.scrollHeight - sc.clientHeight), Math.max(0, h > sc.clientHeight - 40 ? top - 16 : top - (sc.clientHeight - h) / 2));
+  if (!smooth) { sc.scrollTop = to; return 0; }
+  const t0 = performance.now();
+  const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2); // wie cubic-bezier(.65,0,.35,1)
+  const step = (now: number) => {
+    const t = Math.min(1, (now - t0) / MOVE);
+    sc.scrollTop = from + (to - from) * ease(t);
+    if (t < 1 && sc.isConnected) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+  return to - from;
 }

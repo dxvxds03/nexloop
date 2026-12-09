@@ -25,6 +25,7 @@ export function AppShell({ embedded = false }: { embedded?: boolean }) {
   const { s, d, emit } = useStore();
   const [q, setQ] = useState('');
   const active = s.view === 'charge' ? 'chargen' : s.view;
+  const dock = s.scanner && !embedded; // im Film steht das Gerät neben dem Fenster
 
   useEffect(() => emit({ type: 'view', view: s.view }), [s.view]);
 
@@ -44,7 +45,7 @@ export function AppShell({ embedded = false }: { embedded?: boolean }) {
   };
 
   return (
-    <div className={`app ${embedded ? 'is-embedded' : ''}`}>
+    <div className={`app ${embedded ? 'is-embedded' : ''} ${dock ? 'has-device' : ''}`}>
       <aside className="side">
         <div className="side-brand"><Wordmark /></div>
         <div className="tenant">
@@ -99,16 +100,14 @@ export function AppShell({ embedded = false }: { embedded?: boolean }) {
       </div>
 
       {s.drawer && <BatteryDrawer id={s.drawer} />}
-      {s.scanner && (
-        <div className="device-layer" onClick={(e) => e.target === e.currentTarget && d({ type: 'scanner', open: false })}>
-          <div className="device-wrap">
-            <div className="device-cap">
-              <span className="eyebrow">Handgerät · Zebra TC58</span>
-              <button className="icon-btn light" onClick={() => d({ type: 'scanner', open: false })} aria-label="Handgerät schließen">{Icon.x()}</button>
-            </div>
-            <div className="device" data-tour="device"><Handgeraet /></div>
+      {dock && (
+        <aside className="device-dock" aria-label="Handgerät">
+          <div className="device-cap">
+            <span className="eyebrow">Handgerät · Zebra TC58</span>
+            <button className="icon-btn light" onClick={() => d({ type: 'scanner', open: false })} aria-label="Handgerät schließen">{Icon.x()}</button>
           </div>
-        </div>
+          <div className="device" data-tour="device"><Handgeraet /></div>
+        </aside>
       )}
       {s.toast && <div className="toast" key={s.toastKey}>{Icon.check({ size: 16 })} {s.toast}</div>}
     </div>

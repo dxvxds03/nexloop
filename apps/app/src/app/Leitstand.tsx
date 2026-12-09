@@ -26,12 +26,12 @@ export function Leitstand() {
       <section className={`todo card ${open ? 'is-open' : ''}`} data-tour="todo">
         <div className="todo-l">
           <span className={`pill ${open ? 'pill-lime' : 'pill-ok'}`}>{open ? 'Entscheidung offen' : 'Erledigt'}</span>
-          <h2><span className="mono">{CHARGE.id}</span> ist durchgelaufen</h2>
-          <p>{CHARGE.count} Batterien · {fmtKg(CHARGE.weightKg)} · {CHARGE.route} · Scan {CHARGE.scanned}</p>
+          <h2>Neue Lieferung ist gescannt</h2>
+          <p><span className="mono">{CHARGE.id}</span> · {CHARGE.count} Batterien · {fmtKg(CHARGE.weightKg)} · {CHARGE.route} · Scan {CHARGE.scanned}</p>
           <p className="todo-next">{Icon.arrow({ size: 16 })} {nextStep}</p>
         </div>
         <button className="btn btn-primary" onClick={() => d({ type: 'go', view: 'charge' })} data-tour="open-charge">
-          Charge öffnen {Icon.arrow({ size: 16 })}
+          Lieferung öffnen {Icon.arrow({ size: 16 })}
         </button>
       </section>
 

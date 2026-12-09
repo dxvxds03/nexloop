@@ -3,21 +3,18 @@ import { useStore } from '../store';
 import { CHARGE, bById, chargeBatteries, toSort, type Battery } from '../data';
 import { Icon } from '../ui/brand';
 
-const BOXES = ['GB-12', 'GB-13', 'GB-14', 'GB-15', 'GB-16', 'GB-17'];
-
 /** Ansicht auf dem Handgerät (Zebra/Firmenhandy): Aussortier-Auftrag abarbeiten. */
 export function Handgeraet({ camera = false }: { camera?: boolean }) {
   const { s, d, emit } = useStore();
   const open = toSort.filter((b) => !s.sorted.includes(b.id));
   const next = open[0];
-  const [box, setBox] = useState(next?.box ?? 'GB-14');
+  const box = next?.box ?? 'GB-14';
   const [result, setResult] = useState<{ b: Battery | null; code: string; hit: boolean } | null>(null);
   const [cam, setCam] = useState(false);
   const [scanning, setScanning] = useState<Battery | null>(null);
+  const tries = useRef(0);
   const timer = useRef(0);
   useEffect(() => () => clearTimeout(timer.current), []);
-
-  useEffect(() => { if (next && !result) setBox(next.box); }, [next?.id]);
 
   const scan = (code: string) => {
     const b = bById(code) ?? chargeBatteries.find((x) => code.includes(x.id)) ?? null;
@@ -27,10 +24,16 @@ export function Handgeraet({ camera = false }: { camera?: boolean }) {
     if (navigator.vibrate) navigator.vibrate(hit ? 60 : [40, 60, 40]);
   };
 
-  /** Tippen in der Gitterbox steht für das Anvisieren: kurz den Sucher zeigen, dann das Ergebnis. */
+  /** Scannen: Sucher öffnet sich, liest den Code am Siegel, dann kommt das Ergebnis. */
   const aim = (b: Battery) => {
     setScanning(b);
-    timer.current = window.setTimeout(() => { setScanning(null); scan(b.id); }, 800);
+    timer.current = window.setTimeout(() => { setScanning(null); scan(b.id); }, 1500);
+  };
+  /** Ohne echte Kamera: Der erste Griff geht daneben (Nachbar in der Gitterbox), danach liegt die richtige Batterie vor dem Scanner. */
+  const demoScan = () => {
+    if (!next) return;
+    const neighbour = chargeBatteries.find((b) => b.box === next.box && b.verdict !== 'aussortieren' && Math.abs(b.slot - next.slot) === 1);
+    aim(tries.current++ === 0 && neighbour ? neighbour : next);
   };
 
   const confirm = () => {
@@ -74,30 +77,27 @@ export function Handgeraet({ camera = false }: { camera?: boolean }) {
             })}
           </ul>
 
-          {cam ? <CameraScan onCode={(c) => { setCam(false); scan(c); }} onClose={() => setCam(false)} /> : (
+          {cam ? <CameraScan onCode={(c) => { setCam(false); scan(c); }} onClose={() => setCam(false)} /> : next && (
             <div className="hg-box" data-tour="device-box">
               <div className="hg-box-h">
-                <span>Gitterbox</span>
-                <select value={box} onChange={(e) => setBox(e.target.value)} aria-label="Gitterbox wählen">
-                  {BOXES.map((x) => <option key={x}>{x}</option>)}
-                </select>
-                <span className="muted">Batterie antippen = scannen</span>
+                <span>Hier liegt sie</span>
+                <span className="mono hg-where">{next.box} · Platz {next.slot}</span>
               </div>
               <div className="hg-grid">
                 {inBox.map((b) => (
-                  <button key={b.id} className={`hg-cell ${s.sorted.includes(b.id) ? 'is-gone' : ''}`} onClick={() => aim(b)} disabled={s.sorted.includes(b.id)}
-                    data-tour={b.id === next?.id ? 'device-target' : b.slot === 2 ? 'device-miss' : undefined}>
+                  <span key={b.id} className={`hg-cell ${s.sorted.includes(b.id) ? 'is-gone' : ''} ${b.id === next.id ? 'is-target' : ''}`}>
                     <span className="hg-slot">{b.slot}</span>
                     <span className="hg-batt"><i /></span>
-                    <span className="mono">…{b.id.slice(-5)}</span>
-                  </button>
+                  </span>
                 ))}
               </div>
             </div>
           )}
 
           <div className="hg-actions">
-            {camera && <button className="btn btn-dark btn-block" onClick={() => setCam(true)}>{Icon.scan({ size: 18 })} Mit Kamera scannen</button>}
+            {camera
+              ? <button className="btn btn-dark btn-block hg-scan-btn" onClick={() => setCam(true)}>{Icon.scan({ size: 20 })} Siegel scannen</button>
+              : <button className="btn btn-dark btn-block hg-scan-btn" onClick={demoScan} data-tour="device-scan">{Icon.scan({ size: 20 })} Siegel scannen</button>}
           </div>
         </>
       )}
@@ -105,11 +105,11 @@ export function Handgeraet({ camera = false }: { camera?: boolean }) {
       {scanning && (
         <div className="hg-scan" aria-live="polite">
           <div className="hg-scan-view">
-            <img src="/illus/lfp-batterie.webp" alt="" />
+            <img src="/qr-code.webp" alt="" />
             <span className="hg-scan-frame"><i /><i /><i /><i /></span>
             <span className="hg-scan-line" />
           </div>
-          <p>Scanne Batterie …</p>
+          <p>Code am Siegel wird gelesen …</p>
           <span className="mono">{scanning.box} · Platz {scanning.slot}</span>
         </div>
       )}
