@@ -1,6 +1,7 @@
-import { memo, useCallback, useEffect, useRef, useState } from 'react';
+import { memo, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { StoreProvider, useStore, type Action, type State } from '../store';
 import { AppShell } from '../app/App';
+import { Handgeraet } from '../app/Handgeraet';
 import { Icon, Seal, Wordmark } from '../ui/brand';
 
 /*
@@ -98,7 +99,7 @@ const SCENES: Scene[] = [
     auto: (d) => d({ type: 'scanner', open: true }),
   },
   {
-    spot: false, focus: 'device', anchor: 'bottom', clicks: ['device-miss', 'device-confirm', 'device-target', 'device-confirm'], maxZoom: 1.32, voN: 12,
+    spot: false, focus: 'findings', clicks: ['device-scan', 'device-confirm', 'device-scan', 'device-confirm'], maxZoom: 1.5, gap: 2700, voN: 12,
     title: 'Rot bleibt|liegen. *Grün*|kommt raus.',
     enter: (d) => { d({ type: 'go', view: 'charge' }); d({ type: 'scanner', open: true }); },
     done: (s) => s.sorted.includes('NXL-LFP-2027-04812'),
@@ -118,7 +119,7 @@ const SCENES: Scene[] = [
     enter: (d) => { d({ type: 'sortAll' }); d({ type: 'recipe', state: 'gesendet' }); d({ type: 'phase', phase: 'verarbeitung' }); d({ type: 'go', view: 'anlage' }); },
   },
   {
-    cut: true, focus: 'result', dur: 5600, maxZoom: 1.8, voN: 16,
+    cut: true, focus: 'result', dur: 5600, maxZoom: 1.8, voN: 21,
     title: 'Charge|abgeschlossen.|*Null Fehlwürfe.*',
     enter: (d) => { d({ type: 'go', view: 'charge' }); d({ type: 'sortAll' }); d({ type: 'recipe', state: 'gesendet' }); d({ type: 'phase', phase: 'abgeschlossen' }); },
   },
@@ -130,7 +131,8 @@ const SCENES: Scene[] = [
 ];
 
 const ILLUS = SCENES.flatMap((s, n) => (s.illu ? [n] : []));
-const PHOTOS = SCENES.flatMap((s) => (s.illu ? [s.illu, ...(s.extra ?? []).map((e) => e[0])].map((n) => `/illus/${n}.webp`) : []));
+const PHOTOS0 = SCENES.flatMap((s) => (s.illu ? [s.illu, ...(s.extra ?? []).map((e) => e[0])].map((n) => `/illus/${n}.webp`) : []));
+const PHOTOS = [...PHOTOS0, '/qr-etikett.webp', '/qr-code.webp'];
 const voSrc = (n: number) => `/vo/${String(n).padStart(2, '0')}.mp3`;
 const MUSIC = '/musik.mp3';
 const MOVE = 1000; // ms Kamerafahrt, gleich wie in styles.css (.cam.is-move)
@@ -233,6 +235,10 @@ function Film({ audio, onEnd, onRestart }: { audio: React.RefObject<HTMLAudioEle
   const prevFull = useRef(true);
   const lastIllu = useRef(0);
   const timers = useRef<number[]>([]);
+  const [aimReq, setAimReq] = useState(0);
+  const smoothRef = useRef(false);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const lastSpot = useRef<{ x: number; y: number; w: number; h: number } | null>(null);
   const [move, setMove] = useState(false); // Kamera fährt (statt zu springen)
   const [spot, setSpot] = useState<{ x: number; y: number; w: number; h: number } | null>(null);
   const [paused, setPaused] = useState(false);
@@ -256,27 +262,33 @@ function Film({ audio, onEnd, onRestart }: { audio: React.RefObject<HTMLAudioEle
   const base = st.w / W;
   const H = st.h / base; // App-Höhe in App-Pixeln, damit sie das Fenster genau füllt
   elapsedRef.current = elapsed;
+  // Beim Ausblenden bleibt das Highlight an seinem Platz, sonst dunkelt sein Schatten kurz das ganze Fenster ab
+  if (spot) lastSpot.current = spot;
+  const spotBox = spot ?? lastSpot.current;
   if (scene.illu) lastIllu.current = i;
 
-  // Einstellung betreten
-  useEffect(() => {
-    // Von App zu App fährt die Kamera, sonst wird geschnitten (kurz ausblenden, umstellen, einblenden)
+  // Einstellung betreten. Alles, was das Bild ändert, passiert vor dem nächsten Bild auf dem Schirm:
+  // Zustand der App umstellen (hier), dann im selben Durchgang die Kamera setzen (aimReq unten).
+  useLayoutEffect(() => {
     const smooth = !full && !prevFull.current && i > 0 && !scene.cut;
     prevFull.current = full;
+    smoothRef.current = smooth;
     setSettled(false);
     setSpot(null);
     setMove(smooth);
-    if (!smooth) setVis(false);
     setElapsed(0);
     elapsedRef.current = 0;
     clicked.current = 0; moved.current = 0; leaving.current = false;
-    const cut = i === 0 || smooth ? 0 : 230;
-    const tc = window.setTimeout(() => {
-      pendingLeave.current?.(d); pendingLeave.current = undefined;
-      scene.enter?.(d);
-      if (!smooth) setCursor((c) => ({ ...c, on: false }));
-    }, cut);
-    // Sprecher: die Einstellung endet frühestens, wenn der Satz zu Ende ist
+    pendingLeave.current?.(d); pendingLeave.current = undefined;
+    scene.enter?.(d);
+    if (!smooth) { setCursor((c) => ({ ...c, on: false })); setAimReq((n) => n + 1); }
+    else later(() => aim(true, true), 420);
+    return () => { timers.current.forEach(clearTimeout); timers.current = []; };
+  }, [i]);
+  useLayoutEffect(() => { if (aimReq) aim(false, true); }, [aimReq]);
+
+  // Sprecher: die Einstellung endet frühestens, wenn der Satz zu Ende ist
+  useEffect(() => {
     voDone.current = false;
     const end = () => { voDone.current = true; };
     const v = new Audio(scene.voN ? voSrc(scene.voN) : undefined);
@@ -285,13 +297,12 @@ function Film({ audio, onEnd, onRestart }: { audio: React.RefObject<HTMLAudioEle
     v.addEventListener('ended', end); v.addEventListener('error', end);
     vo.current = v;
     const tv = window.setTimeout(() => { if (!paused && scene.voN) v.play().catch(end); }, 500);
-    const t = window.setTimeout(() => aim(smooth, true), cut + (full ? 30 : smooth ? 420 : 220));
-    return () => { clearTimeout(t); clearTimeout(tc); clearTimeout(tv); timers.current.forEach(clearTimeout); timers.current = []; v.pause(); v.removeEventListener('ended', end); v.removeEventListener('error', end); };
+    return () => { clearTimeout(tv); v.pause(); v.removeEventListener('ended', end); v.removeEventListener('error', end); };
   }, [i]);
 
   useEffect(() => { if (settled) { setMove(false); aim(false, false); } }, [st.w, st.h]);
 
-  const find = (name?: string) => (name ? appRef.current?.querySelector<HTMLElement>(`[data-tour="${name}"]`) ?? null : null);
+  const find = (name?: string) => (name ? stageRef.current?.querySelector<HTMLElement>(`[data-tour="${name}"]`) ?? null : null);
   /** Lage eines Elements in App-Koordinaten, unabhängig von Kamera und Neigung des Fensters. */
   const appRect = (el: HTMLElement) => {
     const cr = appRef.current!.getBoundingClientRect(), b = el.getBoundingClientRect();
@@ -300,21 +311,27 @@ function Film({ audio, onEnd, onRestart }: { audio: React.RefObject<HTMLAudioEle
   };
   const later = (f: () => void, ms: number) => { timers.current.push(window.setTimeout(f, ms)); };
 
+  /** Wo der Mauszeiger hin muss, in Koordinaten der Bühne (App-Fenster samt Handgerät daneben). */
+  const stagePos = (el: HTMLElement) => {
+    const st0 = stageRef.current!, sr = st0.getBoundingClientRect(), b = el.getBoundingClientRect();
+    const k = sr.width / st0.offsetWidth;
+    return { x: (b.left - sr.left + b.width * 0.55) / k, y: (b.top - sr.top + b.height * 0.55) / k };
+  };
+
   /** Kamera auf das Ziel der Einstellung richten. smooth = fahren statt springen, first = Beginn der Einstellung. */
   const aim = (smooth: boolean, first: boolean, target = scene.focus) => {
-    const wait = smooth ? MOVE + 80 : 550;
-    if (full) { if (first) later(() => setSettled(true), 500); return; }
+    const wait = smooth ? MOVE + 80 : 420;
+    if (full) { if (first) later(() => setSettled(true), 450); return; }
     const begin = () => {
       if (!first) return;
       if (!smooth) setCursor((c) => ({ ...c, x: st.w * 0.62, y: st.h * 0.8, on: !!scene.clicks }));
       else setCursor((c) => ({ ...c, on: !!scene.clicks }));
-      requestAnimationFrame(() => setVis(true));
       later(() => setSettled(true), wait);
     };
     const el = find(target);
-    if (!appRef.current || !el) { setCam({ x: 0, y: 0, z: base }); begin(); return; }
+    if (!appRef.current || !el || !appRef.current.contains(el)) { if (!smooth) setCam({ x: 0, y: 0, z: base }); begin(); return; }
     const dy = reveal(el, appRef.current.getBoundingClientRect().width / W, smooth);
-    requestAnimationFrame(() => {
+    const set = () => {
       const a = appRect(el);
       a.y -= dy; // dorthin scrollt der Inhalt, während die Kamera fährt
       let z = Math.min((st.w * 0.9) / a.w, (st.h * 0.88) / a.h, base * (scene.maxZoom ?? 1.7));
@@ -323,12 +340,12 @@ function Film({ audio, onEnd, onRestart }: { audio: React.RefObject<HTMLAudioEle
       let y = st.h / 2 - z * (a.y + a.h / 2);
       x = Math.min(0, Math.max(st.w - z * W, x));
       y = Math.min(0, Math.max(st.h - z * H, y));
-      if (scene.anchor === 'bottom') { z = base * (scene.maxZoom ?? 1.3); x = st.w / 2 - z * (a.x + a.w / 2); y = st.h * 0.975 - z * (a.y + a.h); }
       setCam({ x, y, z });
       // Highlight erst, wenn die Kamera steht
       if (scene.spot !== false && first) { const m = 10; const r = { x: x + z * a.x - m, y: y + z * a.y - m, w: z * a.w + 2 * m, h: z * a.h + 2 * m }; later(() => setSpot(r), wait); }
       begin();
-    });
+    };
+    if (smooth) requestAnimationFrame(set); else set(); // beim Schnitt sofort, damit kein Bild mit alter Kamera entsteht
   };
 
   // Uhr
@@ -360,7 +377,7 @@ function Film({ audio, onEnd, onRestart }: { audio: React.RefObject<HTMLAudioEle
       const at = CLICK_FIRST + k * gap;
       if (moved.current === k && elapsed >= at - CLICK_MOVE) {
         const el = find(scene.clicks[k]);
-        if (el) { const a = appRect(el), c = camRef.current; setCursor((o) => ({ ...o, on: true, x: c.x + c.z * (a.x + a.w * 0.55), y: c.y + c.z * (a.y + a.h * 0.55) })); }
+        if (el) { const q = stagePos(el); setCursor((o) => ({ ...o, on: true, x: q.x, y: q.y })); }
         moved.current = k + 1;
       }
       if (elapsed >= at) {
@@ -403,18 +420,25 @@ function Film({ audio, onEnd, onRestart }: { audio: React.RefObject<HTMLAudioEle
   return (
     <div className={`film side-${side} ${paused ? 'is-paused' : ''} ${full ? 'is-full' : ''}`} data-scene={i} data-settled={settled ? 1 : 0} data-el={Math.round(elapsed)}
       onClick={(e) => { if (e.nativeEvent.isTrusted && !(e.target as HTMLElement).closest('.vbar, .outro')) setPaused((p) => !p); }}>
-      <div className={`set ${vis && !full ? 'is-vis' : ''}`}>
+      <div className="set">
         {!full && (
           <div className="shot-text" key={i}>
             <h2><Words text={scene.title.replace(/\|/g, ' ')} delay={350} /></h2>
           </div>
         )}
         <div className="win-pos">
-          <div className="win" ref={winRef} onScroll={(e) => { e.currentTarget.scrollTop = 0; e.currentTarget.scrollLeft = 0; }}>
-            <div className={`cam ${move ? 'is-move' : ''}`} style={{ transform: `translate3d(${cam.x}px, ${cam.y}px, 0) scale(${cam.z})`, height: H, ['--dev-scale' as string]: Math.min(1, (H - 24) / 746) }} ref={appRef}>
-              <App embedded />
+          <div className={`stage ${s.scanner ? 'with-device' : ''}`} ref={stageRef}>
+            <div className="win" ref={winRef} onScroll={(e) => { e.currentTarget.scrollTop = 0; e.currentTarget.scrollLeft = 0; }}>
+              <div className={`cam ${move ? 'is-move' : ''}`} style={{ transform: `translate3d(${cam.x}px, ${cam.y}px, 0) scale(${cam.z})`, height: H }} ref={appRef}>
+                <App embedded />
+              </div>
+              <div className={`spot ${spot && !full ? 'is-on' : ''}`} style={spotBox ? { left: spotBox.x, top: spotBox.y, width: spotBox.w, height: spotBox.h } : undefined} aria-hidden="true" />
             </div>
-            <div className={`spot ${spot && !full ? 'is-on' : ''}`} style={spot ? { left: spot.x, top: spot.y, width: spot.w, height: spot.h } : undefined} aria-hidden="true" />
+            {s.scanner && (
+              <div className="film-device" style={{ ['--k' as string]: (st.h * 0.94) / 700 }}>
+                <div className="device" data-tour="device"><Handgeraet /></div>
+              </div>
+            )}
             <div className={`cursor ${cursor.on && !full ? 'is-on' : ''}`} style={{ transform: `translate3d(${cursor.x}px, ${cursor.y}px, 0)` }} aria-hidden="true">
               {cursor.hit > 0 && <i key={cursor.hit} className="cursor-hit" />}
               <svg width="26" height="26" viewBox="0 0 24 24"><path d="M5 3l14 8.5-6.2 1.3L9.6 19z" fill="#fff" stroke="#14261C" strokeWidth="1.4" strokeLinejoin="round" /></svg>
@@ -434,8 +458,8 @@ function Film({ audio, onEnd, onRestart }: { audio: React.RefObject<HTMLAudioEle
                 <div className={`illu-art ${sc.fx ? `fx-${sc.fx}` : ''}`}>
                   <span className="illu-circle" />
                   <img className="illu-main" src={`/illus/${sc.illu}.webp`} alt="" />
-                  {beat2 && <span className="illu-scan" />}
-                  {n === i && sc.seal && <span className="illu-seal"><Seal level={3} size={300} /></span>}
+                  {beat2 && <span className="illu-label"><img src="/qr-etikett.webp" alt="" /><span className="hg-scan-frame"><i /><i /><i /><i /></span><span className="hg-scan-line" /></span>}
+                  {n === i && sc.seal && !beat2 && <span className="illu-seal"><Seal level={3} size={300} /></span>}
                   {n === i && sc.extra?.map(([name, at, pos]) => <img key={name} className={`illu-extra pos-${pos}`} style={{ animationDelay: `${at}ms` }} src={`/illus/${name}.webp`} alt="" />)}
                 </div>
                 <div className="illu-text">
