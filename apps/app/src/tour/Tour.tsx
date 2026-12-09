@@ -25,6 +25,8 @@ interface Scene {
   outro?: boolean;
   lines?: string[]; // Nutzen in drei Zeilen
   voN?: number; // Nummer der Sprecherdatei
+  voThen?: number; // zweiter Satz direkt danach
+  first?: number; // ms bis zum ersten Klick
   dur?: number; // ms, Einstellungen ohne Klick
   focus?: string; // Kamera-Ziel (data-tour)
   clicks?: string[]; // Ziele, die der Mauszeiger nacheinander anklickt (data-tour)
@@ -50,27 +52,20 @@ const SCENES: Scene[] = [
     illu: 'alte-batterien',
     title: 'Was steckt|*wirklich drin?*',
     extra: [['lupe', 1300, 'tr']],
-    enter: (d) => d({ type: 'reset', state: { view: 'chargen' } }),
+    enter: (d) => d({ type: 'reset', state: { view: 'leitstand' } }),
   },
   { dur: 4200, voN: 2, illu: 'gefahrensymbol', fx: 'shake', title: 'Ein Fehlwurf|wird *teuer.*' },
-  { dur: 6200, voN: 19, illu: 'lfp-batterie', seal: true, title: 'Das Siegel|*liefert die Daten.*', title2: [6300, 'Ein Scan.|*Alle Daten.*'], enter: (d) => d({ type: 'reset', state: { view: 'chargen' } }) },
-  {
-    spot: false, reaim: 'plan-result', focus: 'plan', clicks: ['plan-btn', 'plan-accept'], maxZoom: 1.7, gap: 4200, hold: 2600, voN: 20,
-    title: 'Jede Batterie|ist *anders.*',
-    enter: (d) => d({ type: 'reset', state: { view: 'chargen' } }),
-    done: (s) => s.plan === 'eingeplant',
-    auto: (d) => d({ type: 'plan', plan: 'eingeplant' }),
-  },
+  { dur: 6200, voN: 19, illu: 'lfp-batterie', seal: true, title: 'Das Siegel|*liefert die Daten.*', title2: [6300, 'Ein Scan.|*Alle Daten.*'], enter: (d) => d({ type: 'reset', state: { view: 'leitstand' } }) },
   {
     cut: true, focus: 'todo', clicks: ['open-charge'], maxZoom: 1.9, voN: 5,
     title: 'Der Leitstand|sagt, was|*zu tun* ist.',
-    enter: (d) => d({ type: 'go', view: 'leitstand' }),
+    enter: (d) => d({ type: 'reset', state: { view: 'leitstand' } }),
     done: (s) => s.view === 'charge',
     auto: (d) => d({ type: 'go', view: 'charge' }),
   },
   {
-    focus: 'composition', dur: 5200, maxZoom: 1.9, voN: 6,
-    title: '*41 von 48*|passen|zur Route.',
+    focus: 'composition', dur: 5200, maxZoom: 1.9, voN: 23,
+    title: 'In dieser Lieferung|passen *41 von 48.*',
     enter: (d) => { d({ type: 'go', view: 'charge' }); },
   },
   {
@@ -107,8 +102,15 @@ const SCENES: Scene[] = [
     leave: (d) => { d({ type: 'sortAll' }); d({ type: 'scanner', open: false }); },
   },
   {
-    focus: 'recipe', clicks: ['send-btn'], maxZoom: 2.2, hold: 4600, keepSpot: true, voN: 14,
-    title: 'Das Rezept geht|*verschlüsselt*|raus.',
+    cut: true, spot: false, reaim: 'plan-result', focus: 'plan', clicks: ['plan-btn', 'plan-accept'], maxZoom: 1.7, gap: 4200, hold: 5200, voN: 24,
+    title: 'Aus Batterien|werden *Chargen.*',
+    enter: (d) => { d({ type: 'sortAll' }); d({ type: 'scanner', open: false }); d({ type: 'go', view: 'chargen' }); },
+    done: (s) => s.plan === 'eingeplant',
+    auto: (d) => d({ type: 'plan', plan: 'eingeplant' }),
+  },
+  {
+    cut: true, focus: 'recipe', clicks: ['send-btn'], maxZoom: 2.2, hold: 4600, keepSpot: true, voN: 13, voThen: 14, first: 4600,
+    title: 'Die Anlage weiß|*längst Bescheid.*',
     enter: (d) => { d({ type: 'go', view: 'charge' }); d({ type: 'sortAll' }); d({ type: 'scanner', open: false }); },
     done: (s) => s.recipeState === 'gesendet',
     auto: (d) => d({ type: 'recipe', state: 'gesendet' }),
@@ -119,7 +121,7 @@ const SCENES: Scene[] = [
     enter: (d) => { d({ type: 'sortAll' }); d({ type: 'recipe', state: 'gesendet' }); d({ type: 'phase', phase: 'verarbeitung' }); d({ type: 'go', view: 'anlage' }); },
   },
   {
-    cut: true, focus: 'result', dur: 5600, maxZoom: 1.8, voN: 21,
+    cut: true, focus: 'result', dur: 5600, maxZoom: 1.8, voN: 22,
     title: 'Charge|abgeschlossen.|*Null Fehlwürfe.*',
     enter: (d) => { d({ type: 'go', view: 'charge' }); d({ type: 'sortAll' }); d({ type: 'recipe', state: 'gesendet' }); d({ type: 'phase', phase: 'abgeschlossen' }); },
   },
@@ -137,7 +139,7 @@ const voSrc = (n: number) => `/vo/${String(n).padStart(2, '0')}.mp3`;
 const MUSIC = '/musik.mp3';
 const MOVE = 1000; // ms Kamerafahrt, gleich wie in styles.css (.cam.is-move)
 const CLICK_FIRST = 2300, CLICK_GAP = 1800, CLICK_MOVE = 850;
-const nominal = (s: Scene) => s.dur ?? CLICK_FIRST + ((s.clicks?.length ?? 1) - 1) * (s.gap ?? CLICK_GAP) + (s.hold ?? 1300);
+const nominal = (s: Scene) => s.dur ?? (s.first ?? CLICK_FIRST) + ((s.clicks?.length ?? 1) - 1) * (s.gap ?? CLICK_GAP) + (s.hold ?? 1300);
 const TOTAL = SCENES.reduce((n, s) => n + nominal(s), 0);
 
 /** Satz in Wörter zerlegen, *so* markierte Teile hervorheben, Wörter blenden nacheinander ein. */
@@ -294,10 +296,19 @@ function Film({ audio, onEnd, onRestart }: { audio: React.RefObject<HTMLAudioEle
     const v = new Audio(scene.voN ? voSrc(scene.voN) : undefined);
     v.muted = muted;
     if (!scene.voN) end();
-    v.addEventListener('ended', end); v.addEventListener('error', end);
+    let v2: HTMLAudioElement | null = null;
+    const chain = () => {
+      if (!scene.voThen) return end();
+      v2 = new Audio(voSrc(scene.voThen));
+      v2.muted = v.muted;
+      v2.addEventListener('ended', end); v2.addEventListener('error', end);
+      vo.current = v2;
+      v2.play().catch(end);
+    };
+    v.addEventListener('ended', chain); v.addEventListener('error', end);
     vo.current = v;
     const tv = window.setTimeout(() => { if (!paused && scene.voN) v.play().catch(end); }, 500);
-    return () => { clearTimeout(tv); v.pause(); v.removeEventListener('ended', end); v.removeEventListener('error', end); };
+    return () => { clearTimeout(tv); v.pause(); v2?.pause(); v.removeEventListener('ended', chain); v.removeEventListener('error', end); v2?.removeEventListener('ended', end); };
   }, [i]);
 
   useEffect(() => { if (settled) { setMove(false); aim(false, false); } }, [st.w, st.h]);
@@ -374,7 +385,7 @@ function Film({ audio, onEnd, onRestart }: { audio: React.RefObject<HTMLAudioEle
     const n = scene.clicks.length, gap = scene.gap ?? CLICK_GAP;
     const k = clicked.current;
     if (k < n) {
-      const at = CLICK_FIRST + k * gap;
+      const at = (scene.first ?? CLICK_FIRST) + k * gap;
       if (moved.current === k && elapsed >= at - CLICK_MOVE) {
         const el = find(scene.clicks[k]);
         if (el) { const q = stagePos(el); setCursor((o) => ({ ...o, on: true, x: q.x, y: q.y })); }
@@ -389,7 +400,7 @@ function Film({ audio, onEnd, onRestart }: { audio: React.RefObject<HTMLAudioEle
       }
       return;
     }
-    const lastAt = CLICK_FIRST + (n - 1) * gap;
+    const lastAt = (scene.first ?? CLICK_FIRST) + (n - 1) * gap;
     const ok = !scene.done || scene.done(sRef.current);
     if (ok && elapsed >= lastAt + (scene.hold ?? 1300) && (voDone.current || elapsed >= lastAt + 14000)) next();
     else if (!ok && elapsed >= lastAt + 6000) { scene.auto?.(d); next(); }

@@ -66,7 +66,7 @@ export function BatteryDrawer({ id }: { id: string }) {
           <div className="drawing" data-tour="drawer-drawing">
             <div className="drawing-h"><h4>Zeichnung</h4><span className="muted">vom Hersteller · {b.model}</span></div>
             <OpenDrawing />
-            <p className="drawing-note">{Icon.info({ size: 14 })} Von oben öffnen: Deckel mit 12 Schrauben T25. Die Seite mit dem HV-Anschluss bleibt zu.</p>
+            <p className="drawing-note">{Icon.info({ size: 20 })} Von oben öffnen: Deckel mit 12 Schrauben T25. Die Seite mit dem HV-Anschluss bleibt zu.</p>
           </div>
         )}
 
@@ -95,29 +95,12 @@ function Row({ k, v, mono, strong }: { k: string; v: string; mono?: boolean; str
 
 /** Beispielzeichnung: von welcher Seite sich das Modul öffnen lässt. */
 function OpenDrawing() {
-  const screws = [[78, 107], [112, 94], [146, 81], [186, 84], [232, 91], [278, 98], [322, 105], [300, 117], [270, 129], [246, 135], [190, 126], [120, 115]];
   return (
-    <svg className="drawing-svg" viewBox="0 0 400 250" role="img" aria-label="Zeichnung: Modul von oben öffnen, Seite mit HV-Anschluss geschlossen lassen">
-      <g fill="none" stroke="#14261C" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round">
-        <polygon points="60,110 250,140 250,215 60,185" fill="#fff" />
-        <polygon points="250,140 340,105 340,180 250,215" fill="#F5F7F2" />
-        <polygon points="60,110 150,75 340,105 250,140" fill="#B5E34B" />
-        <path d="M95,121 V190 M130,126 V196 M165,132 V201 M200,137 V207" strokeWidth="1.2" opacity=".45" />
-        <rect x="284" y="134" width="34" height="26" rx="4" transform="skewY(-21) translate(0,116)" fill="#FBEAE8" stroke="#B3261E" />
-      </g>
-      {screws.map(([x, y], i) => <circle key={i} cx={x} cy={y} r="2.6" fill="#14261C" />)}
-      <g stroke="#14261C" strokeWidth="2.4" fill="none" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M200,58 V20 M190,30 L200,18 L210,30" />
-      </g>
-      <g fontFamily="'IBM Plex Mono', monospace" fontSize="11" fill="#14261C">
-        <text x="218" y="26" fontWeight="600">HIER ÖFFNEN</text>
-        <text x="218" y="40" opacity=".65">Deckel · 12 × T25</text>
-        <text x="300" y="212" fill="#B3261E" fontWeight="600">HV-ANSCHLUSS</text>
-        <text x="300" y="226" fill="#B3261E">nicht öffnen</text>
-        <text x="130" y="238" opacity=".65">620 mm</text>
-      </g>
-      <path d="M318,160 L318,198" stroke="#B3261E" strokeWidth="1.4" strokeDasharray="3 3" fill="none" />
-      <path d="M60,198 L250,228 M60,192 V204 M250,222 V234" stroke="#14261C" strokeWidth="1.2" opacity=".55" fill="none" />
-    </svg>
+    <div className="drawing-fig" role="img" aria-label="Explosionszeichnung: Deckel mit 12 Schrauben abnehmen, Seite mit HV-Anschluss geschlossen lassen">
+      <img src="/zeichnung-vc280.webp" alt="" />
+      <span className="dw-label dw-open"><b>Hier öffnen</b>Deckel · 12 × T25</span>
+      <span className="dw-ring" aria-hidden="true" />
+      <span className="dw-label dw-hv"><b>HV-Anschluss</b>nicht öffnen</span>
+    </div>
   );
 }
