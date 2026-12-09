@@ -677,4 +677,35 @@ small { font-size: 12px }
 .illu.is-on .illu-main { animation: illuswap .5s cubic-bezier(.2,1.25,.3,1) both }
 .illu.is-on .fx-shake .illu-main { animation: illuswap .5s cubic-bezier(.2,1.25,.3,1) both }
 @keyframes illuswap { from { opacity: 0; transform: translateY(9%) scale(.86) rotate(-4deg) } 60% { opacity: 1 } to { opacity: 1; transform: none } }
-.illu { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) }
+@media (min-width: 821px) { .illu { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) } }
+
+/* Ruhige Bildwechsel: Zeichnungen blenden im stehenden Kreis ineinander über */
+.illu-main, .illu.is-on .illu-main, .illu.is-on .fx-shake .illu-main { position: absolute; inset: 2%; width: 96%; height: 96%; animation: none; opacity: 0; transform: scale(.97); transition: opacity .45s ease, transform .9s cubic-bezier(.2,.7,.2,1) }
+.illu-main.is-cur, .illu.is-on .illu-main.is-cur { opacity: 1; transform: none }
+.illu { transition: opacity .45s ease }
+/* Leiste und Mauszeiger verschwinden, solange der Film läuft und die Maus ruht */
+.vbar, .vline { transition: opacity .35s ease }
+.film.is-idle .vbar, .film.is-idle:hover .vbar, .film.is-idle .vline { opacity: 0; pointer-events: none }
+.film.is-idle .vbar:focus-within { opacity: 1; pointer-events: auto }
+.film.is-idle { cursor: none }
+@media (max-width: 760px) { .film.is-idle .vbar { opacity: 0 } }
+.illu .w { transform: translateY(.35em); animation-duration: .5s }
+
+/* Kombinierte Zeichnungen: die zweite kommt groß dazu und überlappt die erste */
+.illu-extra { width: 74%; animation: extrain2 .7s cubic-bezier(.2,.8,.2,1) both; filter: drop-shadow(0 14px 26px rgba(20,38,28,.22)) }
+.illu-extra.pos-br { right: -27%; bottom: -12%; left: auto; top: auto }
+@keyframes extrain2 { from { opacity: 0; transform: translateY(8%) scale(.92) } to { opacity: 1; transform: none } }
+.illu-art { margin-right: 8vw }
+
+/* Folienwechsel: Der Kreis steht fest (eigene Ebene). Die alte Zeichnung geht zuerst raus, dann kommt die neue. */
+.illu:not(.illu-ghost) .illu-circle { display: none }
+.illu-ghost { z-index: 0 } .illu:not(.illu-ghost) { z-index: 1 }
+.illu, .illu.is-on { transform: none }
+.illu { opacity: 0; transition: opacity .22s ease-in }
+.illu.is-on { opacity: 1; transition: opacity .3s ease-out .2s }
+.illu.illu-ghost { opacity: 1; transition: none }
+.illu .illu-art, .illu.is-on .illu-art { animation: none }
+.illu:not(.illu-ghost) .illu-art { transform: scale(.88); transition: transform .22s ease-in }
+.illu.is-on:not(.illu-ghost) .illu-art { transform: none; transition: transform .6s cubic-bezier(.2,.85,.25,1) .2s }
+.illu .illu-text { transform: translateY(1.5vh); transition: transform .22s ease-in }
+.illu.is-on .illu-text { transform: none; transition: transform .5s cubic-bezier(.2,.85,.25,1) .2s }

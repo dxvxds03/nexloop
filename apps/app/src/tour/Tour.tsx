@@ -50,17 +50,20 @@ interface Scene {
 
 const SCENES: Scene[] = [
   {
-    dur: 5200, voN: 28, illu: 'gitterbox-gemischt', title: 'Eine Box voller|*alter Batterien.*',
-    beats: [[0, 'Eine Box voller|*alter Batterien.*'], [3300, 'Was steckt|*wirklich drin?*', 'batterie-ohne-etikett']],
+    dur: 5200, voN: 28, illu: 'gitterbox-gemischt', title: 'Eine Gitterbox|voller *alter*|*Batterien.*',
+    beats: [[0, 'Eine Gitterbox|voller *alter*|*Batterien.*'], [3300, 'Was steckt|*wirklich drin?*']],
+    extra: [['batterie-ohne-etikett', 3300, 'br']],
     enter: (d) => d({ type: 'reset', state: { view: 'leitstand' } }),
   },
   {
     dur: 5600, voN: 29, illu: 'geblaehte-batterie', title: 'Eine einzige|*falsche Batterie*',
-    beats: [[0, 'Eine einzige|*falsche Batterie*'], [2400, 'im Schredder,|*und es brennt.*', 'schredder-rauch'], [4500, 'Ein Fehlwurf wird|*richtig teuer.*', 'gefahrensymbol']],
+    beats: [[0, 'Eine einzige|*falsche Batterie*'], [2400, 'im Schredder,|*und es brennt.*'], [4500, 'Ein Fehlwurf|wird *richtig*|*teuer.*']],
+    extra: [['schredder-rauch', 2400, 'br']],
   },
   {
     dur: 5400, voN: 25, illu: 'batteriepass-tablet', title: 'Der Batteriepass|*kommt.*',
-    beats: [[0, 'Der Batteriepass|*kommt.*'], [2200, 'Was Recycling|braucht, steht|*nicht drin.*', 'batteriepass-luecken'], [4100, 'Was Recycling|braucht, steht|*nicht drin.*', 'arbeiter-ratlos']],
+    beats: [[0, 'Der Batteriepass|*kommt.*'], [2200, 'Was Recycling|braucht, steht|*nicht drin.*']],
+    extra: [['batteriepass-luecken', 2200, 'br']],
   },
   { dur: 6200, voN: 19, illu: 'lfp-batterie', seal: true, title: 'Das Siegel|*liefert die Daten.*', title2: [6300, 'Ein Scan.|*Alle Daten.*'], enter: (d) => d({ type: 'reset', state: { view: 'leitstand' } }) },
   {
@@ -256,6 +259,18 @@ function Film({ audio, onEnd, onRestart }: { audio: React.RefObject<HTMLAudioEle
   const [move, setMove] = useState(false); // Kamera fährt (statt zu springen)
   const [spot, setSpot] = useState<{ x: number; y: number; w: number; h: number } | null>(null);
   const [paused, setPaused] = useState(false);
+  // Leiste unten verschwindet, wenn die Maus 3 Sekunden ruht
+  const [idle, setIdle] = useState(false);
+  // vorige Einstellung: ihr Inhalt bleibt stehen, bis sie ausgeblendet ist
+  const nowI = useRef(-1), wasI = useRef(-1);
+  if (nowI.current !== i) { wasI.current = nowI.current; nowI.current = i; }
+  const was = wasI.current;
+  useEffect(() => {
+    let t = window.setTimeout(() => setIdle(true), 3000);
+    const wake = () => { setIdle(false); clearTimeout(t); t = window.setTimeout(() => setIdle(true), 3000); };
+    window.addEventListener('pointermove', wake); window.addEventListener('pointerdown', wake); window.addEventListener('keydown', wake);
+    return () => { clearTimeout(t); window.removeEventListener('pointermove', wake); window.removeEventListener('pointerdown', wake); window.removeEventListener('keydown', wake); };
+  }, []);
   const [muted, setMuted] = useState(false);
   const [elapsed, setElapsed] = useState(0);
   const [cursor, setCursor] = useState({ x: st.w * 0.7, y: st.h * 0.7, on: false, hit: 0 });
@@ -441,7 +456,7 @@ function Film({ audio, onEnd, onRestart }: { audio: React.RefObject<HTMLAudioEle
   const progress = Math.min(1, (before + Math.min(elapsed, nominal(scene))) / TOTAL);
 
   return (
-    <div className={`film side-${side} ${paused ? 'is-paused' : ''} ${full ? 'is-full' : ''}`} data-scene={i} data-settled={settled ? 1 : 0} data-el={Math.round(elapsed)}
+    <div className={`film side-${side} ${paused ? 'is-paused' : ''} ${full ? 'is-full' : ''} ${idle && !paused ? 'is-idle' : ''}`} data-scene={i} data-settled={settled ? 1 : 0} data-el={Math.round(elapsed)}
       onClick={(e) => { if (e.nativeEvent.isTrusted && !(e.target as HTMLElement).closest('.vbar, .outro')) setPaused((p) => !p); }}>
       <div className="set">
         {!full && (
@@ -472,10 +487,12 @@ function Film({ audio, onEnd, onRestart }: { audio: React.RefObject<HTMLAudioEle
 
       <div className={`illu-stage ${scene.illu ? 'is-on' : ''}`} aria-hidden={!scene.illu}>
         <div className="illu-track">
+          <div className="illu is-on illu-ghost"><div className="illu-art"><span className="illu-circle" /></div><div className="illu-text" /></div>
           {ILLUS.map((n) => {
             const sc = SCENES[n];
-            const beat2 = n === i && !!sc.title2 && elapsed >= sc.title2[0];
-            const bi = n === i && sc.beats ? sc.beats.reduce((k, b, j) => (elapsed >= b[0] ? j : k), 0) : 0;
+            const live = n === i, old = n === was && !live;
+            const beat2 = !!sc.title2 && ((live && elapsed >= sc.title2[0]) || old);
+            const bi = !sc.beats ? 0 : live ? sc.beats.reduce((k, b, j) => (elapsed >= b[0] ? j : k), 0) : old ? sc.beats.length - 1 : 0;
             const beat = sc.beats?.[bi];
             const title = beat ? beat[1] : beat2 ? sc.title2![1] : sc.title;
             const art = (sc.beats ? [...sc.beats.slice(0, bi + 1)].reverse().find((b) => b[2])?.[2] : null) ?? sc.illu;
@@ -496,13 +513,15 @@ function Film({ audio, onEnd, onRestart }: { audio: React.RefObject<HTMLAudioEle
               <div key={n} className={`illu ${n === i ? 'is-on' : ''}`}>
                 <div className={`illu-art ${sc.fx ? `fx-${sc.fx}` : ''}`}>
                   <span className="illu-circle" />
-                  <img key={art} className="illu-main" src={`/illus/${art}.webp`} alt="" />
+                  {[...new Set([sc.illu!, ...(sc.beats ?? []).flatMap((b) => (b[2] ? [b[2]] : []))])].map((name) => (
+                    <img key={name} className={`illu-main ${name === art ? 'is-cur' : ''}`} src={`/illus/${name}.webp`} alt="" />
+                  ))}
                   {beat2 && sc.seal && <span className="illu-label"><img src="/qr-etikett.webp" alt="" /><span className="hg-scan-frame"><i /><i /><i /><i /></span><span className="hg-scan-line" /></span>}
-                  {n === i && sc.seal && !beat2 && <span className="illu-seal"><Seal level={3} size={300} /></span>}
-                  {n === i && sc.extra?.map(([name, at, pos]) => <img key={name} className={`illu-extra pos-${pos}`} style={{ animationDelay: `${at}ms` }} src={`/illus/${name}.webp`} alt="" />)}
+                  {(live || old) && sc.seal && !beat2 && <span className="illu-seal"><Seal level={3} size={300} /></span>}
+                  {(live || old) && sc.extra?.map(([name, at, pos]) => <img key={name} className={`illu-extra pos-${pos}`} style={{ animationDelay: `${at}ms` }} src={`/illus/${name}.webp`} alt="" />)}
                 </div>
                 <div className="illu-text">
-                  {n === i && <h2 key={title}><Words text={title} delay={beat2 || bi > 0 ? 60 : 250} step={150} /></h2>}
+                  {(live || old) && <h2 key={title}><Words text={title} delay={beat2 || bi > 0 ? 60 : 250} step={150} /></h2>}
                 </div>
               </div>
             );
