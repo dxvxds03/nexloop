@@ -180,6 +180,8 @@ export function Tour() {
   const [phase, setPhase] = useState<'intro' | 'film' | 'out'>('intro');
   const [run, setRun] = useState(0);
   const audio = useRef<HTMLAudioElement | null>(null);
+  // Ein einziges Sprecher-Element, im Klick freigeschaltet: iOS spielt später erzeugte Audios nicht mehr ab.
+  const voEl = useRef<HTMLAudioElement | null>(null);
   const toApp = useCallback(() => {
     setPhase('out');
     const a = audio.current;
@@ -192,6 +194,11 @@ export function Tour() {
     a.loop = true; a.volume = 0.14;
     a.play().catch(() => {});
     audio.current = a;
+    const first = SCENES.find((x) => x.voN);
+    const v = new Audio(first?.voN ? voSrc(first.voN) : undefined);
+    v.preload = 'auto';
+    v.play().catch(() => {}); v.pause();
+    voEl.current = v;
     setPhase('film');
   };
   const restart = () => { const a = audio.current; if (a) { a.currentTime = 0; a.play().catch(() => {}); } setRun((r) => r + 1); };
@@ -201,7 +208,7 @@ export function Tour() {
       {phase === 'intro' && <Intro onStart={start} />}
       {phase !== 'intro' && (
         <StoreProvider key={run}>
-          <Film audio={audio} onEnd={toApp} onRestart={restart} />
+          <Film audio={audio} voEl={voEl} onEnd={toApp} onRestart={restart} />
         </StoreProvider>
       )}
     </div>
@@ -243,7 +250,7 @@ function useSize() {
   return [ref, sz] as const;
 }
 
-function Film({ audio, onEnd, onRestart }: { audio: React.RefObject<HTMLAudioElement | null>; onEnd: () => void; onRestart: () => void }) {
+function Film({ audio, voEl, onEnd, onRestart }: { audio: React.RefObject<HTMLAudioElement | null>; voEl: React.RefObject<HTMLAudioElement | null>; onEnd: () => void; onRestart: () => void }) {
   const { s, d } = useStore();
   const [i, setI] = useState(0);
   const [narrow, setNarrow] = useState(isNarrow);
@@ -325,22 +332,24 @@ function Film({ audio, onEnd, onRestart }: { audio: React.RefObject<HTMLAudioEle
   useEffect(() => {
     voDone.current = false;
     const end = () => { voDone.current = true; };
-    const v = new Audio(scene.voN ? voSrc(scene.voN) : undefined);
+    const v = voEl.current ?? (voEl.current = new Audio());
+    v.pause();
     v.muted = muted;
-    if (!scene.voN) end();
-    let v2: HTMLAudioElement | null = null;
-    const chain = () => {
-      if (!scene.voThen) return end();
-      v2 = new Audio(voSrc(scene.voThen));
-      v2.muted = v.muted;
-      v2.addEventListener('ended', end); v2.addEventListener('error', end);
-      vo.current = v2;
-      v2.play().catch(end);
-    };
-    v.addEventListener('ended', chain); v.addEventListener('error', end);
+    v.onended = null; v.onerror = null;
     vo.current = v;
-    const tv = window.setTimeout(() => { if (!paused && scene.voN) v.play().catch(end); }, 500);
-    return () => { clearTimeout(tv); v.pause(); v2?.pause(); v.removeEventListener('ended', chain); v.removeEventListener('error', end); v2?.removeEventListener('ended', end); };
+    if (!scene.voN) { end(); return; }
+    const want = voSrc(scene.voN);
+    if (!v.src.endsWith(want)) v.src = want;
+    try { v.currentTime = 0; } catch { /* noch nicht geladen */ }
+    v.onerror = end;
+    v.onended = () => {
+      if (!scene.voThen) return end();
+      v.onended = end;
+      v.src = voSrc(scene.voThen);
+      v.play().catch(end);
+    };
+    const tv = window.setTimeout(() => { if (!paused) v.play().catch(end); }, 500);
+    return () => { clearTimeout(tv); v.pause(); v.onended = null; v.onerror = null; };
   }, [i]);
 
   useEffect(() => { if (settled) { setMove(false); aim(false, false); } }, [st.w, st.h]);
@@ -580,13 +589,14 @@ function reveal(el: HTMLElement, z: number, smooth: boolean): number {
   const from = sc.scrollTop;
   const to = Math.min(Math.max(0, sc.scrollHeight - sc.clientHeight), Math.max(0, h > sc.clientHeight - 40 ? top - 16 : top - (sc.clientHeight - h) / 2));
   if (!smooth) { sc.scrollTop = to; return 0; }
-  const t0 = performance.now();
-  const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2); // wie cubic-bezier(.65,0,.35,1)
-  const step = (now: number) => {
-    const t = Math.min(1, (now - t0) / MOVE);
-    sc.scrollTop = from + (to - from) * ease(t);
-    if (t < 1 && sc.isConnected) requestAnimationFrame(step);
-  };
-  requestAnimationFrame(step);
-  return to - from;
+  // Sofort ans Ziel scrollen und den Inhalt per Transform zurückversetzt einfahren lassen:
+  // läuft wie die Kamerafahrt im Compositor mit derselben Kurve, sonst ruckelt es (vor allem auf iOS).
+  sc.scrollTop = to;
+  const d = sc.scrollTop - from;
+  if (d) for (const c of Array.from(sc.children) as HTMLElement[]) {
+    c.getAnimations().forEach((x) => x.cancel());
+    c.animate([{ transform: `translate3d(0, ${d}px, 0)` }, { transform: 'translate3d(0, 0, 0)' }], { duration: MOVE, easing: 'cubic-bezier(.65,0,.35,1)' });
+  }
+  return d;
+
 }
