@@ -29,28 +29,12 @@ const hasFacts = Astro.slots.has('facts');
 </section>
 <script>
   // Hero-Videos. Darunter liegt immer das erste Videobild (Poster), damit beim Wechsel nichts springt.
-  // Safari: Video als bewegtes Bild (<img src="….mp4">). Das spielt Safari immer ab, auch im Stromsparmodus.
-  // Andere Browser: <video> mit Autoplay, Neustart bei erster Interaktion, falls blockiert.
+  // Alle Browser: <video> mit Autoplay, Neustart bei erster Interaktion, falls blockiert (z. B. Safari im Stromsparmodus).
+  // Kein <img src="….mp4"> mehr: Safari dekodiert das komplett in den Speicher und lädt die Seite neu.
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const ua = navigator.userAgent;
-  const safari = /Safari\//.test(ua) && !/Chrome|Chromium|CriOS|FxiOS|EdgiOS|Edg\/|OPR\/|Android/.test(ua);
   const vids = [...document.querySelectorAll<HTMLVideoElement>('video.ph-vid')];
   if (still) vids.forEach((v) => v.remove());
-  else if (safari) {
-    const gross = matchMedia('(min-width: 900px)').matches;
-    vids.forEach((v) => {
-      const srcs = [...v.querySelectorAll('source')].map((s) => s.getAttribute('src') || '');
-      const src = (gross ? srcs[0] : srcs[1]) || srcs[0];
-      const img = document.createElement('img');
-      img.className = 'ph-vid';
-      for (const a of v.getAttributeNames()) if (a.startsWith('data-astro-cid')) img.setAttribute(a, '');
-      img.alt = '';
-      img.setAttribute('aria-hidden', 'true');
-      img.onerror = () => img.remove();
-      img.src = src;
-      v.replaceWith(img);
-    });
-  } else {
+  else {
     const start = () => vids.forEach((v) => { v.muted = true; v.play().catch(() => {}); });
     start();
     const again = () => { start(); ['pointerdown', 'keydown', 'touchend'].forEach((e) => removeEventListener(e, again)); };
