@@ -677,4 +677,16 @@ small { font-size: 12px }
 .illu.is-on .illu-main { animation: illuswap .5s cubic-bezier(.2,1.25,.3,1) both }
 .illu.is-on .fx-shake .illu-main { animation: illuswap .5s cubic-bezier(.2,1.25,.3,1) both }
 @keyframes illuswap { from { opacity: 0; transform: translateY(9%) scale(.86) rotate(-4deg) } 60% { opacity: 1 } to { opacity: 1; transform: none } }
-.illu { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) }
+@media (min-width: 821px) { .illu { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) } }
+
+/* Ruhige Bildwechsel: Zeichnungen blenden im stehenden Kreis ineinander über */
+.illu-main, .illu.is-on .illu-main, .illu.is-on .fx-shake .illu-main { position: absolute; inset: 2%; width: 96%; height: 96%; animation: none; opacity: 0; transform: scale(.97); transition: opacity .45s ease, transform .9s cubic-bezier(.2,.7,.2,1) }
+.illu-main.is-cur, .illu.is-on .illu-main.is-cur { opacity: 1; transform: none }
+.illu { transition: opacity .45s ease }
+/* Leiste und Mauszeiger verschwinden, solange der Film läuft und die Maus ruht */
+.vbar, .vline { transition: opacity .35s ease }
+.film.is-idle .vbar, .film.is-idle:hover .vbar, .film.is-idle .vline { opacity: 0; pointer-events: none }
+.film.is-idle .vbar:focus-within { opacity: 1; pointer-events: auto }
+.film.is-idle { cursor: none }
+@media (max-width: 760px) { .film.is-idle .vbar { opacity: 0 } }
+.illu .w { transform: translateY(.35em); animation-duration: .5s }

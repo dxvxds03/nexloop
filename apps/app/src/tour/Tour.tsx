@@ -256,6 +256,14 @@ function Film({ audio, onEnd, onRestart }: { audio: React.RefObject<HTMLAudioEle
   const [move, setMove] = useState(false); // Kamera fährt (statt zu springen)
   const [spot, setSpot] = useState<{ x: number; y: number; w: number; h: number } | null>(null);
   const [paused, setPaused] = useState(false);
+  // Leiste unten verschwindet, wenn die Maus 3 Sekunden ruht
+  const [idle, setIdle] = useState(false);
+  useEffect(() => {
+    let t = window.setTimeout(() => setIdle(true), 3000);
+    const wake = () => { setIdle(false); clearTimeout(t); t = window.setTimeout(() => setIdle(true), 3000); };
+    window.addEventListener('pointermove', wake); window.addEventListener('pointerdown', wake); window.addEventListener('keydown', wake);
+    return () => { clearTimeout(t); window.removeEventListener('pointermove', wake); window.removeEventListener('pointerdown', wake); window.removeEventListener('keydown', wake); };
+  }, []);
   const [muted, setMuted] = useState(false);
   const [elapsed, setElapsed] = useState(0);
   const [cursor, setCursor] = useState({ x: st.w * 0.7, y: st.h * 0.7, on: false, hit: 0 });
@@ -441,7 +449,7 @@ function Film({ audio, onEnd, onRestart }: { audio: React.RefObject<HTMLAudioEle
   const progress = Math.min(1, (before + Math.min(elapsed, nominal(scene))) / TOTAL);
 
   return (
-    <div className={`film side-${side} ${paused ? 'is-paused' : ''} ${full ? 'is-full' : ''}`} data-scene={i} data-settled={settled ? 1 : 0} data-el={Math.round(elapsed)}
+    <div className={`film side-${side} ${paused ? 'is-paused' : ''} ${full ? 'is-full' : ''} ${idle && !paused ? 'is-idle' : ''}`} data-scene={i} data-settled={settled ? 1 : 0} data-el={Math.round(elapsed)}
       onClick={(e) => { if (e.nativeEvent.isTrusted && !(e.target as HTMLElement).closest('.vbar, .outro')) setPaused((p) => !p); }}>
       <div className="set">
         {!full && (
@@ -496,7 +504,9 @@ function Film({ audio, onEnd, onRestart }: { audio: React.RefObject<HTMLAudioEle
               <div key={n} className={`illu ${n === i ? 'is-on' : ''}`}>
                 <div className={`illu-art ${sc.fx ? `fx-${sc.fx}` : ''}`}>
                   <span className="illu-circle" />
-                  <img key={art} className="illu-main" src={`/illus/${art}.webp`} alt="" />
+                  {[...new Set([sc.illu!, ...(sc.beats ?? []).flatMap((b) => (b[2] ? [b[2]] : []))])].map((name) => (
+                    <img key={name} className={`illu-main ${name === art ? 'is-cur' : ''}`} src={`/illus/${name}.webp`} alt="" />
+                  ))}
                   {beat2 && sc.seal && <span className="illu-label"><img src="/qr-etikett.webp" alt="" /><span className="hg-scan-frame"><i /><i /><i /><i /></span><span className="hg-scan-line" /></span>}
                   {n === i && sc.seal && !beat2 && <span className="illu-seal"><Seal level={3} size={300} /></span>}
                   {n === i && sc.extra?.map(([name, at, pos]) => <img key={name} className={`illu-extra pos-${pos}`} style={{ animationDelay: `${at}ms` }} src={`/illus/${name}.webp`} alt="" />)}
