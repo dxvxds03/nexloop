@@ -55,6 +55,8 @@ const SCENES: Scene[] = [
     enter: (d) => d({ type: 'reset', state: { view: 'leitstand' } }),
   },
   { dur: 4200, voN: 2, illu: 'gefahrensymbol', fx: 'shake', title: 'Ein Fehlwurf|wird *teuer.*' },
+  { dur: 4600, voN: 25, illu: 'batteriepass-tablet', title: 'Der Batteriepass?|*Das fehlt darin.*' },
+  { dur: 4600, voN: 26, illu: 'mensch-mit-grosser-batterie', title: 'Wohin geht|*mein Material?*' },
   { dur: 6200, voN: 19, illu: 'lfp-batterie', seal: true, title: 'Das Siegel|*liefert die Daten.*', title2: [6300, 'Ein Scan.|*Alle Daten.*'], enter: (d) => d({ type: 'reset', state: { view: 'leitstand' } }) },
   {
     cut: true, focus: 'todo', clicks: ['open-charge'], maxZoom: 1.9, voN: 5,
