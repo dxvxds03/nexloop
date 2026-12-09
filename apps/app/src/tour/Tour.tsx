@@ -17,7 +17,9 @@ const W = 1440; // Breite, in der die App gerendert wird
 interface Scene {
   title: string; // großer Satz, *Wort* = hervorgehoben, | = Zeilenumbruch
   text?: string;
-  illu?: string; // Illustration aus der Bildwelt, im Vollbild auf Lime-Kreis
+  illu?: string; // Illustration aus der Bildwelt, im Vollbild auf Lime-Fläche
+  extra?: [name: string, at: number, pos: string][]; // weitere Illustrationen, die später dazukommen
+  fx?: 'shake' | 'scan'; // Bewegung der Hauptillustration
   vo?: boolean; // hat Sprechertext (public/vo/NN.mp3, NN = Position im Film)
   outro?: boolean;
   lines?: string[]; // Nutzen in drei Zeilen
@@ -26,6 +28,7 @@ interface Scene {
   focus?: string; // Kamera-Ziel (data-tour)
   clicks?: string[]; // Ziele, die der Mauszeiger nacheinander anklickt (data-tour)
   maxZoom?: number;
+  anchor?: 'bottom'; // hohes Ziel: größer zeigen und an der Unterkante ausrichten
   spot?: boolean; // Ziel hervorheben, Rest abdunkeln (Standard: ja)
   hold?: number; // ms nach dem letzten Klick
   enter?: (d: (a: Action) => void) => void;
@@ -39,14 +42,16 @@ const SCENES: Scene[] = [
     dur: 3600,
     illu: 'alte-batterien',
     title: 'Was steckt|*wirklich drin?*',
+    extra: [['lupe', 1300, 'tr']],
     enter: (d) => d({ type: 'reset', state: { view: 'leitstand' } }),
   },
-  { dur: 4200, illu: 'gefahrensymbol', title: 'Ein Fehlwurf|wird *teuer.*' },
-  { dur: 5200, illu: 'batteriepass-tablet', title: 'Ein Scan.|*Alle Daten.*' },
+  { dur: 4200, illu: 'gefahrensymbol', fx: 'shake', title: 'Ein Fehlwurf|wird *teuer.*', extra: [['euro-muenzen', 3300, 'bl']] },
+  { dur: 5200, illu: 'batteriepass-tablet', fx: 'scan', title: 'Ein Scan.|*Alle Daten.*', extra: [['lfp-batterie', 1900, 'bl']] },
   {
     dur: 4600,
     illu: 'lfp-batterie',
     title: 'Jede Charge|ist *anders.*',
+    extra: [['nmc-batterie', 900, 'tr'], ['alte-batterien', 1700, 'bl']],
     enter: (d) => d({ type: 'reset', state: { view: 'leitstand' } }),
   },
   {
@@ -96,7 +101,7 @@ const SCENES: Scene[] = [
     auto: (d) => d({ type: 'scanner', open: true }),
   },
   {
-    spot: false, focus: 'device', clicks: ['device-miss', 'device-confirm', 'device-target', 'device-confirm'], maxZoom: 1.6,
+    spot: false, focus: 'device', anchor: 'bottom', clicks: ['device-miss', 'device-confirm', 'device-target', 'device-confirm'], maxZoom: 1.32,
     title: 'Rot bleibt|liegen. *Grün*|kommt raus.',
     enter: (d) => { d({ type: 'go', view: 'charge' }); d({ type: 'scanner', open: true }); },
     done: (s) => s.sorted.includes('NXL-LFP-2027-04812'),
@@ -135,7 +140,7 @@ const SCENES: Scene[] = [
   { outro: true, dur: 3800, title: 'Jetzt selbst ausprobieren.', enter: (d) => d({ type: 'drawer', id: null }) },
 ];
 
-const PHOTOS = SCENES.flatMap((s) => (s.illu ? [`/illus/${s.illu}.webp`] : []));
+const PHOTOS = SCENES.flatMap((s) => (s.illu ? [s.illu, ...(s.extra ?? []).map((e) => e[0])].map((n) => `/illus/${n}.webp`) : []));
 { let n = 0; for (const sc of SCENES) sc.voN = ++n; }
 const voSrc = (n: number) => `/vo/${String(n).padStart(2, '0')}.mp3`;
 const MUSIC = '/musik.mp3';
@@ -144,7 +149,7 @@ const nominal = (s: Scene) => s.dur ?? CLICK_FIRST + ((s.clicks?.length ?? 1) - 
 const TOTAL = SCENES.reduce((n, s) => n + nominal(s), 0);
 
 /** Satz in Wörter zerlegen, *so* markierte Teile hervorheben, Wörter blenden nacheinander ein. */
-function Words({ text, delay = 0 }: { text: string; delay?: number }) {
+function Words({ text, delay = 0, step = 70 }: { text: string; delay?: number; step?: number }) {
   let hi = false, k = 0;
   const out: React.ReactNode[] = [];
   for (const raw of text.replace(/\|/g, ' | ').split(' ')) {
@@ -153,7 +158,7 @@ function Words({ text, delay = 0 }: { text: string; delay?: number }) {
     if (w.startsWith('*')) { hi = true; w = w.slice(1); }
     const end = w.endsWith('*');
     if (end) w = w.slice(0, -1);
-    out.push(<span key={k} className={`w ${hi ? 'hi' : ''}`} style={{ animationDelay: `${delay + k * 70}ms` }}>{w}</span>, ' ');
+    out.push(<span key={k} className={`w ${hi ? 'hi' : ''}`} style={{ animationDelay: `${delay + k * step}ms` }}>{w}</span>, ' ');
     if (end) hi = false;
     k++;
   }
@@ -162,6 +167,7 @@ function Words({ text, delay = 0 }: { text: string; delay?: number }) {
 
 export function Tour() {
   const [phase, setPhase] = useState<'intro' | 'film' | 'out'>('intro');
+  const [run, setRun] = useState(0);
   const audio = useRef<HTMLAudioElement | null>(null);
   const toApp = useCallback(() => {
     setPhase('out');
@@ -177,39 +183,21 @@ export function Tour() {
     audio.current = a;
     setPhase('film');
   };
+  const restart = () => { const a = audio.current; if (a) { a.currentTime = 0; a.play().catch(() => {}); } setRun((r) => r + 1); };
   useEffect(() => () => { audio.current?.pause(); }, []);
   return (
     <div className={`tour ${phase === 'out' ? 'is-out' : ''}`}>
       {phase === 'intro' && <Intro onStart={start} />}
       {phase !== 'intro' && (
-        <StoreProvider>
-          <Film audio={audio} onEnd={toApp} />
+        <StoreProvider key={run}>
+          <Film audio={audio} onEnd={toApp} onRestart={restart} />
         </StoreProvider>
       )}
     </div>
   );
 }
 
-/** Start- und Endseite im Stil des Website-Heros: Foto im gerundeten Rahmen, große Wortmarke, ein Button. */
-function Hero({ title, cta, onCta, children }: { title: string; cta: string; onCta: () => void; children?: React.ReactNode }) {
-  return (
-    <div className="hero">
-      <div className="hero-frame">
-        <img className="hero-vid" src="/video/recycler.jpg" alt="" aria-hidden="true" />
-        <div className="hero-shade" aria-hidden="true" />
-        <Wordmark animate className="hero-wm" />
-        <div className="hero-body">
-          <h1>{title}</h1>
-          <div className="hero-actions">
-            <button className="cta" onClick={onCta}>{cta}<span className="cta-arr" aria-hidden="true">{Icon.arrow({ size: 18 })}</span></button>
-            {children}
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
+/** Startseite: Wortmarke und ein großer Abspielknopf, sonst nichts. */
 function Intro({ onStart }: { onStart: () => void }) {
   useEffect(() => {
     const k = (e: KeyboardEvent) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onStart(); } };
@@ -217,9 +205,15 @@ function Intro({ onStart }: { onStart: () => void }) {
     return () => removeEventListener('keydown', k);
   }, [onStart]);
   return (
-    <Hero title="Die App für Recycler." cta="Video starten" onCta={onStart}>
-      <a className="cta cta-ghost" href="/app">Direkt zur App</a>
-    </Hero>
+    <div className="cover">
+      <Wordmark animate className="cover-wm" />
+      <button className="play" onClick={onStart} aria-label="Film starten">
+        <span className="play-ring" aria-hidden="true" />
+        {Icon.play({ size: 44 })}
+      </button>
+      <p className="cover-sub">Die App für Recycler · Film, 1:45 min</p>
+      <a className="cover-skip" href="/app">Direkt zur App {Icon.arrow({ size: 15 })}</a>
+    </div>
   );
 }
 
@@ -239,12 +233,14 @@ function useSize() {
   return [ref, sz] as const;
 }
 
-function Film({ audio, onEnd }: { audio: React.RefObject<HTMLAudioElement | null>; onEnd: () => void }) {
+function Film({ audio, onEnd, onRestart }: { audio: React.RefObject<HTMLAudioElement | null>; onEnd: () => void; onRestart: () => void }) {
   const { s, d } = useStore();
   const [i, setI] = useState(0);
   const [winRef, st] = useSize(); // das Fenster, in dem die App läuft
   const [cam, setCam] = useState<Cam>({ x: 0, y: 0, z: st.w / W });
   const [settled, setSettled] = useState(false);
+  const [vis, setVis] = useState(false); // App-Fenster sichtbar (zwischen den Einstellungen kurz ausgeblendet)
+  const pendingLeave = useRef<Scene['leave']>(undefined);
   const [spot, setSpot] = useState<{ x: number; y: number; w: number; h: number } | null>(null);
   const [paused, setPaused] = useState(false);
   const [muted, setMuted] = useState(false);
@@ -271,13 +267,18 @@ function Film({ audio, onEnd }: { audio: React.RefObject<HTMLAudioElement | null
   // Einstellung betreten
   useEffect(() => {
     setSettled(false);
-    setSpot(null);
+    setVis(false);
     setElapsed(0);
     elapsedRef.current = 0;
     clicked.current = 0; moved.current = 0; leaving.current = false;
-    scene.enter?.(d);
-    setCursor((c) => ({ ...c, on: !!scene.clicks }));
-    if (!full) setSide(SCENES.slice(0, i + 1).filter((x) => !x.illu && !x.outro).length % 2 ? 'r' : 'l');
+    // Schnitt: erst ausblenden, dann den Zustand der App umstellen, dann Kamera setzen und einblenden
+    const cut = i === 0 ? 0 : 230;
+    const tc = window.setTimeout(() => {
+      pendingLeave.current?.(d); pendingLeave.current = undefined;
+      scene.enter?.(d);
+      setSpot(null);
+      setCursor((c) => ({ ...c, on: false }));
+    }, cut);
     // Sprecher: die Einstellung endet frühestens, wenn der Satz zu Ende ist
     voDone.current = false;
     const end = () => { voDone.current = true; };
@@ -287,8 +288,8 @@ function Film({ audio, onEnd }: { audio: React.RefObject<HTMLAudioElement | null
     v.addEventListener('ended', end); v.addEventListener('error', end);
     vo.current = v;
     const tv = window.setTimeout(() => { if (!paused && scene.voN) v.play().catch(end); }, 500);
-    const t = window.setTimeout(() => aim(), full ? 50 : 250);
-    return () => { clearTimeout(t); clearTimeout(tv); v.pause(); v.removeEventListener('ended', end); v.removeEventListener('error', end); };
+    const t = window.setTimeout(() => aim(), cut + (full ? 30 : 220));
+    return () => { clearTimeout(t); clearTimeout(tc); clearTimeout(tv); v.pause(); v.removeEventListener('ended', end); v.removeEventListener('error', end); };
   }, [i]);
 
   useEffect(() => { if (settled) aim(); }, [st.w, st.h]);
@@ -302,9 +303,10 @@ function Film({ audio, onEnd }: { audio: React.RefObject<HTMLAudioElement | null
   };
 
   const aim = () => {
-    if (full) { setTimeout(() => setSettled(true), 600); return; }
+    if (full) { setTimeout(() => setSettled(true), 500); return; }
+    const show = () => { setCursor((c) => ({ ...c, x: st.w * 0.62, y: st.h * 0.8, on: !!scene.clicks })); requestAnimationFrame(() => setVis(true)); setTimeout(() => setSettled(true), 550); };
     const el = find(scene.focus);
-    if (!appRef.current || !el) { setCam({ x: 0, y: 0, z: base }); setTimeout(() => setSettled(true), 900); return; }
+    if (!appRef.current || !el) { setCam({ x: 0, y: 0, z: base }); show(); return; }
     reveal(el, appRef.current.getBoundingClientRect().width / W);
     requestAnimationFrame(() => {
       const a = appRect(el);
@@ -314,9 +316,10 @@ function Film({ audio, onEnd }: { audio: React.RefObject<HTMLAudioElement | null
       let y = st.h / 2 - z * (a.y + a.h / 2);
       x = Math.min(0, Math.max(st.w - z * W, x));
       y = Math.min(0, Math.max(st.h - z * H, y));
+      if (scene.anchor === 'bottom') { z = base * (scene.maxZoom ?? 1.3); x = st.w / 2 - z * (a.x + a.w / 2); y = st.h * 0.975 - z * (a.y + a.h); }
       setCam({ x, y, z });
       if (scene.spot !== false) { const m = 10; setSpot({ x: x + z * a.x - m, y: y + z * a.y - m, w: z * a.w + 2 * m, h: z * a.h + 2 * m }); }
-      setTimeout(() => setSettled(true), 1100);
+      show();
     });
   };
 
@@ -333,7 +336,7 @@ function Film({ audio, onEnd }: { audio: React.RefObject<HTMLAudioElement | null
   const next = () => {
     if (leaving.current) return;
     leaving.current = true;
-    scene.leave?.(d);
+    pendingLeave.current = scene.leave;
     if (i + 1 >= SCENES.length) return; // Schlussbild bleibt stehen, weiter geht es per Klick
     setI(i + 1);
   };
@@ -389,7 +392,7 @@ function Film({ audio, onEnd }: { audio: React.RefObject<HTMLAudioElement | null
   return (
     <div className={`film side-${side} ${paused ? 'is-paused' : ''} ${full ? 'is-full' : ''}`} data-scene={i} data-settled={settled ? 1 : 0} data-el={Math.round(elapsed)}
       onClick={(e) => { if (e.nativeEvent.isTrusted && !(e.target as HTMLElement).closest('.vbar, .outro')) setPaused((p) => !p); }}>
-      <div className="set">
+      <div className={`set ${vis && !full ? 'is-vis' : ''}`}>
         {!full && (
           <div className="shot-text" key={i}>
             <h2><Words text={scene.title.replace(/\|/g, ' ')} delay={350} /></h2>
@@ -409,16 +412,19 @@ function Film({ audio, onEnd }: { audio: React.RefObject<HTMLAudioElement | null
         </div>
       </div>
 
+      <div className={`illu-bg ${scene.illu ? 'is-on' : ''}`} aria-hidden="true" />
       {SCENES.map((sc, n) => sc.illu && (
         <div key={n} className={`illu ${n === i ? 'is-on' : ''} ${n % 2 ? 'is-flip' : ''}`} aria-hidden={n !== i}>
           {n === i && (
             <>
-              <div className="illu-art">
+              <div className={`illu-art ${sc.fx ? `fx-${sc.fx}` : ''}`}>
                 <span className="illu-circle" />
-                <img src={`/illus/${sc.illu}.webp`} alt="" />
+                <img className="illu-main" src={`/illus/${sc.illu}.webp`} alt="" />
+                {sc.fx === 'scan' && <span className="illu-scan" />}
+                {sc.extra?.map(([name, at, pos]) => <img key={name} className={`illu-extra pos-${pos}`} style={{ animationDelay: `${at}ms, ${at + 900}ms` }} src={`/illus/${name}.webp`} alt="" />)}
               </div>
               <div className="illu-text">
-                <h2><Words text={sc.title} delay={450} /></h2>
+                <h2><Words text={sc.title} delay={600} step={230} /></h2>
               </div>
             </>
           )}
@@ -432,10 +438,13 @@ function Film({ audio, onEnd }: { audio: React.RefObject<HTMLAudioElement | null
       )}
 
       {scene.outro && (
-        <div className="outro">
-          <Hero title={scene.title} cta="App öffnen" onCta={onEnd}>
-            <a className="cta cta-ghost" href="/">Film nochmal ansehen</a>
-          </Hero>
+        <div className="outro cover">
+          <Wordmark animate className="cover-wm" />
+          <p className="cover-claim">{scene.title}</p>
+          <div className="cover-actions">
+            <button className="cta" onClick={onEnd}>App öffnen<span className="cta-arr" aria-hidden="true">{Icon.arrow({ size: 18 })}</span></button>
+            <button className="cta cta-ghost" onClick={onRestart}>Film nochmal ansehen</button>
+          </div>
         </div>
       )}
 
