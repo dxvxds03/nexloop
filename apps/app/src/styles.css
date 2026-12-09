@@ -668,3 +668,13 @@ small { font-size: 12px }
 .n2 .part:nth-child(1) { margin-right: 14vw } .n2 .part:nth-child(2) { margin-left: 14vw }
 .n3 .part:nth-child(1) { margin-right: 18vw } .n3 .part:nth-child(2) { margin-left: 18vw } .n3 .part:nth-child(3) { margin-left: 6vw; margin-right: 10vw }
 @media (max-width: 760px) { .illu.is-collage { padding: 4vh 6vw 10vh } .part, .part:nth-child(2) { margin: 0 !important } .n2 .part-art, .n3 .part-art { height: 17vh } .part h2 { white-space: normal } }
+
+/* Anfang als Folge einzelner Bilder: der weiße Kreis bleibt stehen, nur Zeichnung und Satz wechseln */
+.illu { transform: none; transition: opacity .28s ease }
+.illu-art, .illu.is-on .illu-art { transform: none; transition: none; animation: none }
+.illu.is-on .illu-art { animation: illufloat 6s ease-in-out infinite alternate }
+@keyframes illufloat { from { transform: scale(1) } to { transform: scale(1.045) } }
+.illu.is-on .illu-main { animation: illuswap .5s cubic-bezier(.2,1.25,.3,1) both }
+.illu.is-on .fx-shake .illu-main { animation: illuswap .5s cubic-bezier(.2,1.25,.3,1) both }
+@keyframes illuswap { from { opacity: 0; transform: translateY(9%) scale(.86) rotate(-4deg) } 60% { opacity: 1 } to { opacity: 1; transform: none } }
+.illu { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) }

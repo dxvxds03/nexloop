@@ -50,17 +50,17 @@ interface Scene {
 
 const SCENES: Scene[] = [
   {
-    dur: 5200, voN: 28, illu: 'gitterbox-gemischt', title: '',
-    parts: [[0, 'gitterbox-gemischt', 'Eine Box voller|*alter Batterien.*'], [3300, 'batterie-ohne-etikett', 'Was steckt|*wirklich drin?*']],
+    dur: 5200, voN: 28, illu: 'gitterbox-gemischt', title: 'Eine Box voller|*alter Batterien.*',
+    beats: [[0, 'Eine Box voller|*alter Batterien.*'], [3300, 'Was steckt|*wirklich drin?*', 'batterie-ohne-etikett']],
     enter: (d) => d({ type: 'reset', state: { view: 'leitstand' } }),
   },
   {
-    dur: 5600, voN: 29, illu: 'geblaehte-batterie', title: '',
-    parts: [[0, 'geblaehte-batterie', 'Eine einzige|*falsche Batterie*'], [2400, 'schredder-rauch', 'im Schredder,|*und es brennt.*'], [4500, 'gefahrensymbol', 'Ein Fehlwurf wird|*richtig teuer.*']],
+    dur: 5600, voN: 29, illu: 'geblaehte-batterie', title: 'Eine einzige|*falsche Batterie*',
+    beats: [[0, 'Eine einzige|*falsche Batterie*'], [2400, 'im Schredder,|*und es brennt.*', 'schredder-rauch'], [4500, 'Ein Fehlwurf wird|*richtig teuer.*', 'gefahrensymbol']],
   },
   {
-    dur: 5400, voN: 25, illu: 'batteriepass-tablet', title: '',
-    parts: [[0, 'batteriepass-tablet', 'Der Batteriepass|*kommt.*'], [2200, 'batteriepass-luecken', 'Was Recycling braucht,|*steht nicht drin.*'], [4100, 'arbeiter-ratlos', '']],
+    dur: 5400, voN: 25, illu: 'batteriepass-tablet', title: 'Der Batteriepass|*kommt.*',
+    beats: [[0, 'Der Batteriepass|*kommt.*'], [2200, 'Was Recycling|braucht, steht|*nicht drin.*', 'batteriepass-luecken'], [4100, 'Was Recycling|braucht, steht|*nicht drin.*', 'arbeiter-ratlos']],
   },
   { dur: 6200, voN: 19, illu: 'lfp-batterie', seal: true, title: 'Das Siegel|*liefert die Daten.*', title2: [6300, 'Ein Scan.|*Alle Daten.*'], enter: (d) => d({ type: 'reset', state: { view: 'leitstand' } }) },
   {
@@ -493,16 +493,16 @@ function Film({ audio, onEnd, onRestart }: { audio: React.RefObject<HTMLAudioEle
               </div>
             );
             return (
-              <div key={n} className={`illu ${n === i ? 'is-on' : ''} ${n % 2 ? 'is-flip' : ''}`}>
+              <div key={n} className={`illu ${n === i ? 'is-on' : ''}`}>
                 <div className={`illu-art ${sc.fx ? `fx-${sc.fx}` : ''}`}>
                   <span className="illu-circle" />
-                  <img key={art} className={`illu-main ${art !== sc.illu ? 'is-swap' : ''}`} src={`/illus/${art}.webp`} alt="" />
+                  <img key={art} className="illu-main" src={`/illus/${art}.webp`} alt="" />
                   {beat2 && sc.seal && <span className="illu-label"><img src="/qr-etikett.webp" alt="" /><span className="hg-scan-frame"><i /><i /><i /><i /></span><span className="hg-scan-line" /></span>}
                   {n === i && sc.seal && !beat2 && <span className="illu-seal"><Seal level={3} size={300} /></span>}
                   {n === i && sc.extra?.map(([name, at, pos]) => <img key={name} className={`illu-extra pos-${pos}`} style={{ animationDelay: `${at}ms` }} src={`/illus/${name}.webp`} alt="" />)}
                 </div>
                 <div className="illu-text">
-                  {n === i && <h2 key={title}><Words text={title} delay={beat2 || bi > 0 ? 0 : 700} step={bi > 0 ? 150 : 230} /></h2>}
+                  {n === i && <h2 key={title}><Words text={title} delay={beat2 || bi > 0 ? 60 : 250} step={150} /></h2>}
                 </div>
               </div>
             );
