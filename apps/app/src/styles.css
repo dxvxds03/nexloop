@@ -696,3 +696,16 @@ small { font-size: 12px }
 .illu-extra.pos-br { right: -27%; bottom: -12%; left: auto; top: auto }
 @keyframes extrain2 { from { opacity: 0; transform: translateY(8%) scale(.92) } to { opacity: 1; transform: none } }
 .illu-art { margin-right: 8vw }
+
+/* Folienwechsel: Der Kreis steht fest (eigene Ebene). Die alte Zeichnung geht zuerst raus, dann kommt die neue. */
+.illu:not(.illu-ghost) .illu-circle { display: none }
+.illu-ghost { z-index: 0 } .illu:not(.illu-ghost) { z-index: 1 }
+.illu, .illu.is-on { transform: none }
+.illu { opacity: 0; transition: opacity .22s ease-in }
+.illu.is-on { opacity: 1; transition: opacity .3s ease-out .2s }
+.illu.illu-ghost { opacity: 1; transition: none }
+.illu .illu-art, .illu.is-on .illu-art { animation: none }
+.illu:not(.illu-ghost) .illu-art { transform: scale(.88); transition: transform .22s ease-in }
+.illu.is-on:not(.illu-ghost) .illu-art { transform: none; transition: transform .6s cubic-bezier(.2,.85,.25,1) .2s }
+.illu .illu-text { transform: translateY(1.5vh); transition: transform .22s ease-in }
+.illu.is-on .illu-text { transform: none; transition: transform .5s cubic-bezier(.2,.85,.25,1) .2s }
