@@ -11,13 +11,14 @@ export interface State {
   sorted: string[];
   recipeState: 'offen' | 'sende' | 'gesendet';
   phase: 'ausgewertet' | 'verarbeitung' | 'abgeschlossen';
+  plan: 'offen' | 'vorschlag' | 'eingeplant';
   toast: string | null;
   toastKey: number;
 }
 
 export const initialState: State = {
   view: 'leitstand', drawer: null, scanner: false, sortSent: false, sorted: [],
-  recipeState: 'offen', phase: 'ausgewertet', toast: null, toastKey: 0,
+  recipeState: 'offen', phase: 'ausgewertet', plan: 'offen', toast: null, toastKey: 0,
 };
 
 export type Action =
@@ -29,6 +30,7 @@ export type Action =
   | { type: 'sortAll' }
   | { type: 'recipe'; state: State['recipeState'] }
   | { type: 'phase'; phase: State['phase'] }
+  | { type: 'plan'; plan: State['plan'] }
   | { type: 'toast'; text: string | null }
   | { type: 'reset'; state?: Partial<State> };
 
@@ -42,6 +44,7 @@ function reducer(s: State, a: Action): State {
     case 'sortAll': return { ...s, sortSent: true, sorted: toSort.map((b) => b.id) };
     case 'recipe': return { ...s, recipeState: a.state };
     case 'phase': return { ...s, phase: a.phase };
+    case 'plan': return { ...s, plan: a.plan };
     case 'toast': return { ...s, toast: a.text, toastKey: s.toastKey + 1 };
     case 'reset': return { ...initialState, ...a.state };
   }
