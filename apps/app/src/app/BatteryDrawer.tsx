@@ -73,13 +73,13 @@ export function BatteryDrawer({ id }: { id: string }) {
         )}
 
         <div className="share" data-tour="drawer-share">
-          <div className="drawing-h"><h4>Wissen aus dem Netzwerk</h4><span className="muted">3 Recycler haben dieses Modell zerlegt</span></div>
+          <div className="drawing-h"><h4>Wissen aus dem NEXLOOP-Netzwerk</h4><span className="muted">3 Recycler haben dieses Modell zerlegt</span></div>
           <ul className="share-list">
             <li><b>Deckel vorher erwärmen</b><small className="muted">Dichtmasse löst sich ab 60 °C · Recycler in Rotterdam</small></li>
             <li><b>Zellverbinder sind verschweißt</b><small className="muted">Trennen statt schrauben · Recycler in Graz</small></li>
           </ul>
           {shared ? (
-            <p className="share-done">{Icon.check({ size: 16 })} Geteilt. Dafür siehst du das Wissen aller anderen im Netzwerk.</p>
+            <p className="share-done">{Icon.check({ size: 16 })} Geteilt. Dafür nutzt du das Wissen aller im NEXLOOP-Netzwerk.</p>
           ) : (
             <button className="btn btn-block share-btn" data-tour="share-btn" onClick={() => setShared(true)}>Eigenes Wissen teilen</button>
           )}

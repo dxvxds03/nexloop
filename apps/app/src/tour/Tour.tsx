@@ -99,7 +99,7 @@ const SCENES: Scene[] = [
   },
   {
     focus: 'drawer-share', clicks: ['share-btn'], maxZoom: 2.2, first: 6000, hold: 2600, voN: 27,
-    title: 'Wer Wissen teilt,|*nutzt das Wissen aller.*',
+    title: 'Wer Wissen teilt, nutzt das|*Wissen aller im NEXLOOP-Netzwerk.*',
     enter: (d) => { d({ type: 'go', view: 'charge' }); d({ type: 'drawer', id: 'NXL-LFP-2027-04812' }); },
     leave: (d) => d({ type: 'drawer', id: null }),
   },
