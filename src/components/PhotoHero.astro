@@ -12,7 +12,7 @@ const hasFacts = Astro.slots.has('facts');
       ? <img class="ph-img ph-poster" src={`/videos/${video}.jpg`} alt={alt} fetchpriority="high" decoding="async" />
       : <Foto name={image} alt={alt} class="ph-img" eager sizes="100vw" pos={pos} />}
     {video && (
-      <video class="ph-vid" poster={`/videos/${video}.jpg`} autoplay muted loop playsinline disablepictureinpicture preload="auto" aria-hidden="true" tabindex="-1">
+      <video class="ph-vid" data-lite={`/videos/${video}-lite.mp4`} poster={`/videos/${video}.jpg`} autoplay muted loop playsinline disablepictureinpicture preload="auto" aria-hidden="true" tabindex="-1">
         <source src={`/videos/${video}-1080.mp4`} type="video/mp4" media="(min-width: 900px)" />
         <source src={`/videos/${video}-720.mp4`} type="video/mp4" />
       </video>
@@ -29,14 +29,33 @@ const hasFacts = Astro.slots.has('facts');
 </section>
 <script>
   // Hero-Videos. Darunter liegt immer das erste Videobild (Poster), damit beim Wechsel nichts springt.
-  // Alle Browser: <video> mit Autoplay, Neustart bei erster Interaktion, falls blockiert (z. B. Safari im Stromsparmodus).
-  // Kein <img src="….mp4"> mehr: Safari dekodiert das komplett in den Speicher und lädt die Seite neu.
+  // Alle Browser: <video> mit Autoplay. Blockiert Safari das (z. B. Stromsparmodus), springt eine kleine
+  // Fassung als bewegtes Bild ein (<img src="…-lite.mp4">, 640x360, 12 fps). Die volle Größe als <img>
+  // sprengt in Safari den Speicher, deshalb nur die Lite-Datei.
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const ua = navigator.userAgent;
+  const safari = /Safari\//.test(ua) && !/Chrome|Chromium|CriOS|FxiOS|EdgiOS|Edg\/|OPR\/|Android/.test(ua);
   const vids = [...document.querySelectorAll<HTMLVideoElement>('video.ph-vid')];
+  const ersatz = (v: HTMLVideoElement) => {
+    if (!v.isConnected || !v.dataset.lite) return;
+    const img = document.createElement('img');
+    img.className = 'ph-vid';
+    for (const a of v.getAttributeNames()) if (a.startsWith('data-astro-cid')) img.setAttribute(a, '');
+    img.alt = '';
+    img.setAttribute('aria-hidden', 'true');
+    img.onerror = () => img.remove();
+    img.src = v.dataset.lite;
+    v.replaceWith(img);
+  };
   if (still) vids.forEach((v) => v.remove());
   else {
-    const start = () => vids.forEach((v) => { v.muted = true; v.play().catch(() => {}); });
+    const start = () => vids.forEach((v) => {
+      if (!v.isConnected) return;
+      v.muted = true;
+      v.play().catch(() => { if (safari) ersatz(v); });
+    });
     start();
+    if (safari) setTimeout(() => vids.forEach((v) => { if (v.isConnected && (v.paused || v.currentTime === 0)) ersatz(v); }), 2000);
     const again = () => { start(); ['pointerdown', 'keydown', 'touchend'].forEach((e) => removeEventListener(e, again)); };
     ['pointerdown', 'keydown', 'touchend'].forEach((e) => addEventListener(e, again, { passive: true }));
     document.addEventListener('visibilitychange', () => { if (!document.hidden) start(); });
