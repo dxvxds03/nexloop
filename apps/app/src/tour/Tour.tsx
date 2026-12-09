@@ -471,7 +471,7 @@ function Film({ audio, onEnd, onRestart }: { audio: React.RefObject<HTMLAudioEle
                 <div className={`illu-art ${sc.fx ? `fx-${sc.fx}` : ''}`}>
                   <span className="illu-circle" />
                   <img className="illu-main" src={`/illus/${sc.illu}.webp`} alt="" />
-                  {beat2 && <span className="illu-label"><img src="/qr-etikett.webp" alt="" /><span className="hg-scan-frame"><i /><i /><i /><i /></span><span className="hg-scan-line" /></span>}
+                  {beat2 && sc.seal && <span className="illu-label"><img src="/qr-etikett.webp" alt="" /><span className="hg-scan-frame"><i /><i /><i /><i /></span><span className="hg-scan-line" /></span>}
                   {n === i && sc.seal && !beat2 && <span className="illu-seal"><Seal level={3} size={300} /></span>}
                   {n === i && sc.extra?.map(([name, at, pos]) => <img key={name} className={`illu-extra pos-${pos}`} style={{ animationDelay: `${at}ms` }} src={`/illus/${name}.webp`} alt="" />)}
                 </div>
