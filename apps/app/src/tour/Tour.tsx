@@ -13,7 +13,9 @@ import { Icon, Seal, Wordmark } from '../ui/brand';
  */
 
 const App = memo(AppShell); // rendert nur neu, wenn sich der Zustand der App ändert
-const W = 1440; // Breite, in der die App gerendert wird
+const WIDE = 1440, NARROW = 560;
+const isNarrow = () => typeof window !== 'undefined' && window.innerWidth < 760;
+let W = isNarrow() ? NARROW : WIDE; // Breite, in der die App gerendert wird (auf dem Handy im mobilen Layout)
 
 interface Scene {
   title: string; // großer Satz, *Wort* = hervorgehoben, | = Zeilenumbruch
@@ -244,6 +246,9 @@ function useSize() {
 function Film({ audio, onEnd, onRestart }: { audio: React.RefObject<HTMLAudioElement | null>; onEnd: () => void; onRestart: () => void }) {
   const { s, d } = useStore();
   const [i, setI] = useState(0);
+  const [narrow, setNarrow] = useState(isNarrow);
+  useEffect(() => { const on = () => setNarrow(isNarrow()); window.addEventListener('resize', on); return () => window.removeEventListener('resize', on); }, []);
+  W = narrow ? NARROW : WIDE;
   const [winRef, st] = useSize(); // das Fenster, in dem die App läuft
   const [cam, setCam] = useState<Cam>({ x: 0, y: 0, z: st.w / W });
   const [settled, setSettled] = useState(false);
@@ -456,7 +461,7 @@ function Film({ audio, onEnd, onRestart }: { audio: React.RefObject<HTMLAudioEle
   const progress = Math.min(1, (before + Math.min(elapsed, nominal(scene))) / TOTAL);
 
   return (
-    <div className={`film side-${side} ${paused ? 'is-paused' : ''} ${full ? 'is-full' : ''} ${idle && !paused ? 'is-idle' : ''}`} data-scene={i} data-settled={settled ? 1 : 0} data-el={Math.round(elapsed)}
+    <div className={`film ${narrow ? 'is-narrow' : ''} side-${side} ${paused ? 'is-paused' : ''} ${full ? 'is-full' : ''} ${idle && !paused ? 'is-idle' : ''}`} data-scene={i} data-settled={settled ? 1 : 0} data-el={Math.round(elapsed)}
       onClick={(e) => { if (e.nativeEvent.isTrusted && !(e.target as HTMLElement).closest('.vbar, .outro')) setPaused((p) => !p); }}>
       <div className="set">
         {!full && (
@@ -467,8 +472,8 @@ function Film({ audio, onEnd, onRestart }: { audio: React.RefObject<HTMLAudioEle
         <div className="win-pos">
           <div className={`stage ${s.scanner ? 'with-device' : ''}`} ref={stageRef}>
             <div className="win" ref={winRef} onScroll={(e) => { e.currentTarget.scrollTop = 0; e.currentTarget.scrollLeft = 0; }}>
-              <div className={`cam ${move ? 'is-move' : ''}`} style={{ transform: `translate3d(${cam.x}px, ${cam.y}px, 0) scale(${cam.z})`, height: H }} ref={appRef}>
-                <App embedded />
+              <div className={`cam ${move ? 'is-move' : ''}`} style={{ transform: `translate3d(${cam.x}px, ${cam.y}px, 0) scale(${cam.z})`, height: H, width: W }} ref={appRef}>
+                <App embedded={narrow ? 'mobile' : true} />
               </div>
               <div className={`spot ${spot && !full ? 'is-on' : ''}`} style={spotBox ? { left: spotBox.x, top: spotBox.y, width: spotBox.w, height: spotBox.h } : undefined} aria-hidden="true" />
             </div>
