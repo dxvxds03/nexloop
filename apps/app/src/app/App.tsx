@@ -21,7 +21,7 @@ const TITLES: Record<View, string> = {
   leitstand: 'Leitstand', chargen: 'Chargen', charge: CHARGE.id, batterien: 'Batterien', anlage: 'Anlage',
 };
 
-export function AppShell({ embedded = false }: { embedded?: boolean }) {
+export function AppShell({ embedded = false }: { embedded?: boolean | 'mobile' }) {
   const { s, d, emit } = useStore();
   const [q, setQ] = useState('');
   const active = s.view === 'charge' ? 'chargen' : s.view;
@@ -45,7 +45,7 @@ export function AppShell({ embedded = false }: { embedded?: boolean }) {
   };
 
   return (
-    <div className={`app ${embedded ? 'is-embedded' : ''} ${dock ? 'has-device' : ''}`}>
+    <div className={`app ${embedded === 'mobile' ? 'is-film-mobile' : embedded ? 'is-embedded' : ''} ${dock ? 'has-device' : ''}`}>
       <aside className="side">
         <div className="side-brand"><Wordmark /></div>
         <div className="tenant">
