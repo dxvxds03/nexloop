@@ -38,6 +38,7 @@ interface Scene {
   gap?: number; // ms zwischen zwei Klicks
   cut?: boolean; // andere Ansicht: schneiden statt fahren
   title2?: [at: number, text: string]; // zweiter Satz in derselben Einstellung
+  parts?: [at: number, illu: string, text: string][]; // zusammengehörige Bilder mit Satz auf einer Seite, erscheinen nacheinander
   beats?: [at: number, text: string, illu?: string][]; // schnelle Bild- und Textwechsel passend zum Sprecher
   seal?: boolean; // Siegel klebt auf der Illustration
   hold?: number; // ms nach dem letzten Klick
@@ -49,23 +50,17 @@ interface Scene {
 
 const SCENES: Scene[] = [
   {
-    dur: 5200, voN: 28,
-    illu: 'gitterbox-gemischt',
-    title: 'Eine Box voller|*alter Batterien.*',
-    beats: [[0, 'Eine Box voller|*alter Batterien.*'], [3300, 'Was steckt|*wirklich drin?*', 'batterie-ohne-etikett']],
+    dur: 5200, voN: 28, illu: 'gitterbox-gemischt', title: '',
+    parts: [[0, 'gitterbox-gemischt', 'Eine Box voller|*alter Batterien.*'], [3300, 'batterie-ohne-etikett', 'Was steckt|*wirklich drin?*']],
     enter: (d) => d({ type: 'reset', state: { view: 'leitstand' } }),
   },
   {
-    dur: 5600, voN: 29, illu: 'geblaehte-batterie', title: 'Eine falsche|*Batterie …*',
-    beats: [[0, 'Eine falsche|*Batterie …*'], [2400, '… und|*es brennt.*', 'schredder-rauch'], [4500, 'Ein Fehlwurf|wird *richtig teuer.*', 'gefahrensymbol']],
+    dur: 5600, voN: 29, illu: 'geblaehte-batterie', title: '',
+    parts: [[0, 'geblaehte-batterie', 'Eine einzige|*falsche Batterie*'], [2400, 'schredder-rauch', 'im Schredder,|*und es brennt.*'], [4500, 'gefahrensymbol', 'Ein Fehlwurf wird|*richtig teuer.*']],
   },
   {
-    dur: 5400, voN: 25, illu: 'batteriepass-tablet', title: 'Der Batteriepass|*kommt.*',
-    beats: [[0, 'Der Batteriepass|*kommt.*'], [2200, 'Was Recycling braucht,|*steht nicht drin.*', 'batteriepass-luecken'], [4100, 'Was Recycling braucht,|*steht nicht drin.*', 'arbeiter-ratlos']],
-  },
-  {
-    dur: 13600, voN: 26, illu: 'mensch-mit-grosser-batterie', title: 'Hersteller wollen|*ihr Material zurück.*',
-    beats: [[0, 'Hersteller wollen|*ihr Material zurück.*'], [3400, 'Für Qualität.|*Für Unabhängigkeit.*'], [6700, 'Verteilt über|*die ganze Welt.*', 'weltkugel-batterien'], [11000, 'Wo landen sie?|*Kaum*|*nachvollziehbar.*', 'kreislauf-luecke']],
+    dur: 5400, voN: 25, illu: 'batteriepass-tablet', title: '',
+    parts: [[0, 'batteriepass-tablet', 'Der Batteriepass|*kommt.*'], [2200, 'batteriepass-luecken', 'Was Recycling braucht,|*steht nicht drin.*'], [4100, 'arbeiter-ratlos', '']],
   },
   { dur: 6200, voN: 19, illu: 'lfp-batterie', seal: true, title: 'Das Siegel|*liefert die Daten.*', title2: [6300, 'Ein Scan.|*Alle Daten.*'], enter: (d) => d({ type: 'reset', state: { view: 'leitstand' } }) },
   {
@@ -150,7 +145,7 @@ const SCENES: Scene[] = [
 ];
 
 const ILLUS = SCENES.flatMap((s, n) => (s.illu ? [n] : []));
-const PHOTOS0 = SCENES.flatMap((s) => (s.illu ? [s.illu, ...(s.extra ?? []).map((e) => e[0]), ...(s.beats ?? []).flatMap((b) => (b[2] ? [b[2]] : []))].map((n) => `/illus/${n}.webp`) : []));
+const PHOTOS0 = SCENES.flatMap((s) => (s.illu ? [s.illu, ...(s.extra ?? []).map((e) => e[0]), ...(s.beats ?? []).flatMap((b) => (b[2] ? [b[2]] : [])), ...(s.parts ?? []).map((q) => q[1])].map((n) => `/illus/${n}.webp`) : []));
 const PHOTOS = [...PHOTOS0, '/qr-etikett.webp', '/qr-code.webp'];
 const voSrc = (n: number) => `/vo/${String(n).padStart(2, '0')}.mp3`;
 const MUSIC = '/musik.mp3';
@@ -476,7 +471,7 @@ function Film({ audio, onEnd, onRestart }: { audio: React.RefObject<HTMLAudioEle
       </div>
 
       <div className={`illu-stage ${scene.illu ? 'is-on' : ''}`} aria-hidden={!scene.illu}>
-        <div className="illu-track" style={{ transform: `translate3d(${-ILLUS.indexOf(scene.illu ? i : lastIllu.current) * 100}vw, 0, 0)` }}>
+        <div className="illu-track">
           {ILLUS.map((n) => {
             const sc = SCENES[n];
             const beat2 = n === i && !!sc.title2 && elapsed >= sc.title2[0];
@@ -484,6 +479,19 @@ function Film({ audio, onEnd, onRestart }: { audio: React.RefObject<HTMLAudioEle
             const beat = sc.beats?.[bi];
             const title = beat ? beat[1] : beat2 ? sc.title2![1] : sc.title;
             const art = (sc.beats ? [...sc.beats.slice(0, bi + 1)].reverse().find((b) => b[2])?.[2] : null) ?? sc.illu;
+            if (sc.parts) return (
+              <div key={n} className={`illu is-collage n${sc.parts.length} ${n === i ? 'is-on' : ''}`}>
+                {sc.parts.map(([at, name, text], k) => {
+                  const on = n === i && elapsed >= at;
+                  return (
+                    <div key={name} className={`part ${on ? 'is-in' : ''} ${text ? '' : 'is-solo'}`}>
+                      <span className="part-art"><span className="illu-circle" /><img src={`/illus/${name}.webp`} alt="" /></span>
+                      {text && <h2>{on && <Words text={text} delay={k === 0 ? 500 : 120} step={150} />}</h2>}
+                    </div>
+                  );
+                })}
+              </div>
+            );
             return (
               <div key={n} className={`illu ${n === i ? 'is-on' : ''} ${n % 2 ? 'is-flip' : ''}`}>
                 <div className={`illu-art ${sc.fx ? `fx-${sc.fx}` : ''}`}>

@@ -651,3 +651,20 @@ small { font-size: 12px }
 
 .illu-main.is-swap { animation: illuswap .32s cubic-bezier(.2,1.3,.3,1) both }
 @keyframes illuswap { from { opacity: 0; transform: scale(.9) rotate(-3deg) } to { opacity: 1; transform: none } }
+
+/* Anfang: Seiten blenden weich über, zusammengehörige Bilder stehen gemeinsam auf einer Seite */
+.illu-track { display: block; transition: none }
+.illu { position: absolute; inset: 0; opacity: 0; transform: translateY(2.5vh) scale(.985); transition: opacity .45s ease, transform .7s cubic-bezier(.2,.7,.2,1) }
+.illu.is-on { opacity: 1; transform: none }
+.illu.is-collage { display: flex; flex-direction: column; justify-content: center; gap: 1.5vh; padding: 3vh 8vw 7vh }
+.part { display: flex; align-items: center; gap: 3vw; opacity: 0; transform: translateY(3vh) scale(.94); transition: opacity .4s ease, transform .6s cubic-bezier(.2,1.2,.3,1) }
+.part.is-in { opacity: 1; transform: none }
+.part:nth-child(2) { flex-direction: row-reverse; text-align: right }
+.part-art { position: relative; flex: 0 0 auto; aspect-ratio: 1; display: grid; place-items: center }
+.part-art img { position: relative; width: 92%; height: 92%; object-fit: contain }
+.part h2 { margin: 0; line-height: 1; letter-spacing: -0.035em; font-weight: 800; white-space: nowrap; min-height: 2em }
+.n2 .part-art { height: 38vh } .n2 .part h2 { font-size: clamp(30px, 5vw, 92px) }
+.n3 .part-art { height: 26.5vh } .n3 .part h2 { font-size: clamp(26px, 4.1vw, 76px) }
+.n2 .part:nth-child(1) { margin-right: 14vw } .n2 .part:nth-child(2) { margin-left: 14vw }
+.n3 .part:nth-child(1) { margin-right: 18vw } .n3 .part:nth-child(2) { margin-left: 18vw } .n3 .part:nth-child(3) { margin-left: 6vw; margin-right: 10vw }
+@media (max-width: 760px) { .illu.is-collage { padding: 4vh 6vw 10vh } .part, .part:nth-child(2) { margin: 0 !important } .n2 .part-art, .n3 .part-art { height: 17vh } .part h2 { white-space: normal } }
