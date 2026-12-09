@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { useStore } from '../store';
 import { bById, mById } from '../data';
 import { Icon, Seal } from '../ui/brand';
@@ -5,6 +6,7 @@ import { VERDICT } from './ChargeDetail';
 
 export function BatteryDrawer({ id }: { id: string }) {
   const { s, d } = useStore();
+  const [shared, setShared] = useState(false);
   const b = bById(id);
   if (!b) return null;
   const m = mById(b.manufacturerId);
@@ -69,6 +71,19 @@ export function BatteryDrawer({ id }: { id: string }) {
             <p className="drawing-note">{Icon.info({ size: 20 })} Von oben öffnen: Deckel mit 12 Schrauben T25. Die Seite mit dem HV-Anschluss bleibt zu.</p>
           </div>
         )}
+
+        <div className="share" data-tour="drawer-share">
+          <div className="drawing-h"><h4>Wissen aus dem Netzwerk</h4><span className="muted">3 Recycler haben dieses Modell zerlegt</span></div>
+          <ul className="share-list">
+            <li><b>Deckel vorher erwärmen</b><small className="muted">Dichtmasse löst sich ab 60 °C · Recycler in Rotterdam</small></li>
+            <li><b>Zellverbinder sind verschweißt</b><small className="muted">Trennen statt schrauben · Recycler in Graz</small></li>
+          </ul>
+          {shared ? (
+            <p className="share-done">{Icon.check({ size: 16 })} Geteilt. Dafür siehst du das Wissen aller anderen im Netzwerk.</p>
+          ) : (
+            <button className="btn btn-block share-btn" data-tour="share-btn" onClick={() => setShared(true)}>Eigenes Wissen teilen</button>
+          )}
+        </div>
 
         <div className="disasm">
           <h4>Demontage</h4>

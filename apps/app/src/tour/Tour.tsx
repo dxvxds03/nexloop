@@ -86,6 +86,11 @@ const SCENES: Scene[] = [
     focus: 'drawer-drawing', dur: 5000, maxZoom: 2.3, voN: 9,
     title: 'Mit Zeichnung: *hier öffnen.*',
     enter: (d) => { d({ type: 'go', view: 'charge' }); d({ type: 'drawer', id: 'NXL-LFP-2027-04812' }); },
+  },
+  {
+    focus: 'drawer-share', clicks: ['share-btn'], maxZoom: 2.2, first: 6000, hold: 2600, voN: 27,
+    title: 'Wer Wissen teilt,|*bekommt alles zurück.*',
+    enter: (d) => { d({ type: 'go', view: 'charge' }); d({ type: 'drawer', id: 'NXL-LFP-2027-04812' }); },
     leave: (d) => d({ type: 'drawer', id: null }),
   },
   {
