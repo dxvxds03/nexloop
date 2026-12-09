@@ -65,7 +65,7 @@ const SCENES: Scene[] = [
   },
   {
     dur: 13600, voN: 26, illu: 'mensch-mit-grosser-batterie', title: 'Hersteller wollen|*ihr Material zurück.*',
-    beats: [[0, 'Hersteller wollen|*ihr Material zurück.*'], [3400, 'Für Qualität.|*Für Unabhängigkeit.*'], [6700, 'Verteilt über|*die ganze Welt.*', 'weltkugel-batterien'], [11000, 'Wo landen sie?|*Kaum nachvollziehbar.*', 'kreislauf-luecke']],
+    beats: [[0, 'Hersteller wollen|*ihr Material zurück.*'], [3400, 'Für Qualität.|*Für Unabhängigkeit.*'], [6700, 'Verteilt über|*die ganze Welt.*', 'weltkugel-batterien'], [11000, 'Wo landen sie?|*Kaum*|*nachvollziehbar.*', 'kreislauf-luecke']],
   },
   { dur: 6200, voN: 19, illu: 'lfp-batterie', seal: true, title: 'Das Siegel|*liefert die Daten.*', title2: [6300, 'Ein Scan.|*Alle Daten.*'], enter: (d) => d({ type: 'reset', state: { view: 'leitstand' } }) },
   {
