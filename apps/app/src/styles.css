@@ -690,3 +690,9 @@ small { font-size: 12px }
 .film.is-idle { cursor: none }
 @media (max-width: 760px) { .film.is-idle .vbar { opacity: 0 } }
 .illu .w { transform: translateY(.35em); animation-duration: .5s }
+
+/* Kombinierte Zeichnungen: die zweite kommt groß dazu und überlappt die erste */
+.illu-extra { width: 74%; animation: extrain2 .7s cubic-bezier(.2,.8,.2,1) both; filter: drop-shadow(0 14px 26px rgba(20,38,28,.22)) }
+.illu-extra.pos-br { right: -27%; bottom: -12%; left: auto; top: auto }
+@keyframes extrain2 { from { opacity: 0; transform: translateY(8%) scale(.92) } to { opacity: 1; transform: none } }
+.illu-art { margin-right: 8vw }

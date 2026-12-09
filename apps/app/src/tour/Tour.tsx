@@ -50,17 +50,20 @@ interface Scene {
 
 const SCENES: Scene[] = [
   {
-    dur: 5200, voN: 28, illu: 'gitterbox-gemischt', title: 'Eine Box voller|*alter Batterien.*',
-    beats: [[0, 'Eine Box voller|*alter Batterien.*'], [3300, 'Was steckt|*wirklich drin?*', 'batterie-ohne-etikett']],
+    dur: 5200, voN: 28, illu: 'gitterbox-gemischt', title: 'Eine Gitterbox|voller *alter*|*Batterien.*',
+    beats: [[0, 'Eine Gitterbox|voller *alter*|*Batterien.*'], [3300, 'Was steckt|*wirklich drin?*']],
+    extra: [['batterie-ohne-etikett', 3300, 'br']],
     enter: (d) => d({ type: 'reset', state: { view: 'leitstand' } }),
   },
   {
     dur: 5600, voN: 29, illu: 'geblaehte-batterie', title: 'Eine einzige|*falsche Batterie*',
-    beats: [[0, 'Eine einzige|*falsche Batterie*'], [2400, 'im Schredder,|*und es brennt.*', 'schredder-rauch'], [4500, 'Ein Fehlwurf wird|*richtig teuer.*', 'gefahrensymbol']],
+    beats: [[0, 'Eine einzige|*falsche Batterie*'], [2400, 'im Schredder,|*und es brennt.*'], [4500, 'Ein Fehlwurf|wird *richtig*|*teuer.*']],
+    extra: [['schredder-rauch', 2400, 'br']],
   },
   {
     dur: 5400, voN: 25, illu: 'batteriepass-tablet', title: 'Der Batteriepass|*kommt.*',
-    beats: [[0, 'Der Batteriepass|*kommt.*'], [2200, 'Was Recycling|braucht, steht|*nicht drin.*', 'batteriepass-luecken'], [4100, 'Was Recycling|braucht, steht|*nicht drin.*', 'arbeiter-ratlos']],
+    beats: [[0, 'Der Batteriepass|*kommt.*'], [2200, 'Was Recycling|braucht, steht|*nicht drin.*']],
+    extra: [['batteriepass-luecken', 2200, 'br']],
   },
   { dur: 6200, voN: 19, illu: 'lfp-batterie', seal: true, title: 'Das Siegel|*liefert die Daten.*', title2: [6300, 'Ein Scan.|*Alle Daten.*'], enter: (d) => d({ type: 'reset', state: { view: 'leitstand' } }) },
   {
