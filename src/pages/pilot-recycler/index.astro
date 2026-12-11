@@ -138,8 +138,13 @@ const faq = [
   .lp-hero-label { margin-bottom: 8px }
 
   /* Abschnittslabels auf dieser Seite größer und kräftiger, damit Problem → Idee → Ablauf sofort lesbar ist. */
-  .eyebrow { font-size: clamp(16px, 1.5vw, 19px); font-weight: 700; letter-spacing: .06em; color: var(--ink); background: var(--lime); padding: 7px 16px; border-radius: 999px; justify-self: start; align-self: start; width: fit-content; line-height: 1.3 }
-  .eyebrow::before { display: none }
+  /* Selektoren bewusst spezifischer als global.css (zweispaltiger Abschnittskopf setzt padding-top) und PhotoHero (weiße Schrift). */
+  .eyebrow, .section .section-head > .eyebrow, .eyebrow.lp-hero-label.lp-hero-label {
+    display: inline-flex; align-items: center; justify-content: center; width: fit-content; justify-self: start; align-self: start;
+    font-size: clamp(16px, 1.5vw, 19px); font-weight: 700; letter-spacing: .06em; line-height: 1.2;
+    color: var(--ink); background: var(--lime); padding: 8px 14px 8px 16px; border-radius: 999px; max-width: none;
+  }
+  .eyebrow::before { display: none !important }
 
   .lp-problems { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(20px, 3vw, 40px) }
   .lp-problems li { display: grid; gap: 14px; align-content: start }
