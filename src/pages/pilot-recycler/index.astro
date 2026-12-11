@@ -1,0 +1,178 @@
+---
+// Kompakte Landingpage für Recycler zum Teilen (z. B. LinkedIn) im Rahmen der Validierung.
+// Bewusst ohne Navigation: ein Ziel (Pilotinteresse melden), ein Ausweg (Mehr Informationen → /recycler/).
+// Gezählt wird der Klick auf /pilot-recycler/danke/ (Event „anfrage“, von=lp-recycler) plus cta_click je Button.
+import Site from '../../layouts/Site.astro';
+import Cta from '../../components/Cta.astro';
+import PhotoHero from '../../components/PhotoHero.astro';
+
+const problems = [
+  { t: '„LFP“ oder „NMC“ ist keine Rezeptur', d: 'Auf dem Etikett steht die Chemiefamilie. Variante, Binder und Dotierung entscheiden aber über Vorbehandlung und Ausbeute.' },
+  { t: 'Aufbau zeigt sich erst beim Öffnen', d: 'Wie Zellen und Module verschraubt, verschweißt oder verklebt sind, ist vorher meist unbekannt.' },
+  { t: 'Abweichungen fallen zu spät auf', d: 'Was nicht zur Deklaration passt, fällt oft erst in der Anlage auf statt im Wareneingang.' },
+];
+
+const gets = [
+  ['Genaue Zellchemie', 'Kathoden- und Anodenmaterial mit Variante, Binder, Elektrolyt'],
+  ['Aufbau und Zerlegung', 'Verbindungstechnik, Reihenfolge, Werkzeug'],
+  ['Sicherheitshinweise', 'ob vor der Verarbeitung entladen werden muss'],
+  ['Vorschlag zur Chargenbildung', 'welche Anlieferungen zusammen verarbeitet werden können'],
+];
+
+const steps = [
+  { t: 'Batterie scannen', d: 'Im Wareneingang den QR-Code der Batterie scannen oder die ID eingeben.' },
+  { t: 'Daten sehen', d: 'Chemie, Aufbau und Sicherheitshinweise erscheinen sofort, freigegeben vom Hersteller.' },
+  { t: 'Charge bilden', d: 'NEXLOOP schlägt vor, welche Batterien gemeinsam in die Verarbeitung gehen.' },
+];
+
+const faq = [
+  { q: 'Kann ich NEXLOOP schon buchen?', a: 'Nein. NEXLOOP ist ein studentisches Projekt an der Universität Paderborn. Mit dieser Seite prüfen wir, ob Recycler so ein Angebot brauchen, bevor es gebaut wird.' },
+  { q: 'Was passiert, wenn ich auf „Pilotinteresse melden“ klicke?', a: 'Wir zählen den Klick anonym, ohne Cookies und ohne dass Sie Daten eingeben müssen. So sehen wir, wie groß das Interesse ist.' },
+  { q: 'Was ist mit dem Batteriepass?', a: 'Der digitale Batteriepass ist ab dem 18. Februar 2027 Pflicht, aber nur für neu in Verkehr gebrachte E-Auto-, Industrie- (über 2 kWh) und LV-Batterien. Was heute und in den nächsten Jahren bei Recyclern ankommt, hat in aller Regel keinen. Quelle: Verordnung (EU) 2023/1542, Art. 77.' },
+  { q: 'Woher kommen die Daten?', a: 'Von den Batterieherstellern. Sie geben ihre Recyclingdaten einmal je Batteriemodell frei. Recycler sehen nur die Daten zu Batterien, die tatsächlich bei ihnen angeliefert wurden.' },
+];
+---
+<Site
+  title="Pilot für Recycler – studentisches Validierungsprojekt"
+  description="NEXLOOP ist ein studentisches Validierungsprojekt der Universität Paderborn: Wir prüfen, ob Batterierecycler Zelldaten der Hersteller pro Charge brauchen."
+  segment="recycler"
+  noindex
+>
+  <div class="lp-note" role="note">
+    <div class="wrap">
+      <strong>Studentisches Validierungsprojekt der Universität Paderborn.</strong>
+      <span>NEXLOOP ist noch kein buchbares Angebot, sondern eine Idee, deren Bedarf wir prüfen.</span>
+    </div>
+  </div>
+
+  <PhotoHero image="industriebatterien-pruefung" pos="60% 50%" size="m">
+    <span class="eyebrow lp-hero-label">Für Batterierecycler</span>
+    <h1>Die Zelldaten, <span class="mark">die Ihnen fehlen.</span></h1>
+    <p class="lede">Chemie, Aufbau und Sicherheitshinweise pro angelieferter Batterie, direkt vom Hersteller. Würde Ihnen das helfen?</p>
+    <div class="actions">
+      <Cta href="/pilot-recycler/danke/" id="lp-recycler-hero-pilot" pos="hero">Pilotinteresse melden</Cta>
+    </div>
+  </PhotoHero>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Das Problem</span>
+        <h2>Jede Batterie kommt ohne Beipackzettel.</h2>
+      </div>
+      <ol class="lp-problems">
+        {problems.map((p, i) => (
+          <li><span class="n-circle">{String(i + 1).padStart(2, '0')}</span><div><h3>{p.t}</h3><p>{p.d}</p></div></li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section bg-mist">
+    <div class="wrap lp-split">
+      <div class="section-head" style="margin-bottom:0">
+        <span class="eyebrow">Die Idee</span>
+        <h2>Daten pro Batterie, <span class="soft">bevor sie geöffnet wird.</span></h2>
+        <p class="lede">Hersteller hinterlegen die Recyclingdaten ihrer Batterien. Sie als Recycler rufen genau die Angaben ab, die Sie für die angelieferte Charge brauchen.</p>
+      </div>
+      <ul class="lp-checks">
+        {gets.map(([t, d]) => <li><strong>{t}</strong><span>{d}</span></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">So würde es laufen</span>
+        <h2>In drei Schritten zur Charge.</h2>
+      </div>
+      <ol class="lp-steps">
+        {steps.map((s, i) => (
+          <li><span class="step-n mono">0{i + 1}</span><h3>{s.t}</h3><p>{s.d}</p></li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section bg-mist">
+    <div class="wrap lp-faq-wrap">
+      <div class="section-head">
+        <span class="eyebrow">Gut zu wissen</span>
+        <h2>Ehrlich gesagt.</h2>
+      </div>
+      <div class="lp-faq">
+        {faq.map((f, i) => (
+          <details class="lp-faq-item" open={i === 0}>
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-lime glow">
+    <div class="wrap">
+      <div class="section-head" style="margin-bottom:0">
+        <h2>Würden Sie das nutzen?</h2>
+        <p class="lede">Ein Klick hilft uns zu messen, ob es Bedarf gibt. Sie müssen keine Daten angeben.</p>
+        <div class="actions lp-actions">
+          <Cta href="/pilot-recycler/danke/" id="lp-recycler-ende-pilot" pos="ende" variant="dark">Pilotinteresse melden</Cta>
+          <a class="textlink" href="/recycler/" data-cta="lp-recycler-ende-mehr" data-cta-pos="ende">Mehr Informationen für Recycler</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Site>
+
+<style is:global>
+  /* Nur auf dieser Seite: Kopfzeile ohne Navigation und ohne Kopf-Button, Fußzeile ohne „Jetzt anfragen“. */
+  header.site-header nav.nav, header.site-header a.cta, header.site-header details.mobile, footer.site-footer .nlbox { display: none }
+</style>
+
+<style>
+  .lp-note { background: var(--ink); color: var(--white); font-size: 15px; padding-block: 10px }
+  .lp-note .wrap { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline }
+  .lp-note strong { color: var(--lime) }
+  .lp-hero-label { margin-bottom: 8px }
+
+  /* Abschnittslabels auf dieser Seite größer und kräftiger, damit Problem → Idee → Ablauf sofort lesbar ist. */
+  .eyebrow { font-size: clamp(16px, 1.5vw, 19px); font-weight: 700; letter-spacing: .06em; color: var(--ink); background: var(--lime); padding: 7px 16px; border-radius: 999px; justify-self: start; align-self: start; width: fit-content; line-height: 1.3 }
+  .eyebrow::before { display: none }
+
+  .lp-problems { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(20px, 3vw, 40px) }
+  .lp-problems li { display: grid; gap: 14px; align-content: start }
+  .lp-problems h3 { margin-bottom: 6px }
+  .lp-problems p { color: var(--muted) }
+
+  .lp-split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 5vw, 72px); align-items: center }
+  .lp-checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; font-size: 18px }
+  .lp-checks li { padding-left: 40px; position: relative; display: grid; gap: 2px }
+  .lp-checks li span { color: var(--muted); font-size: 16px }
+  .lp-checks li::before { content: "✓"; position: absolute; left: 0; top: .1em; width: 26px; height: 26px; border-radius: 50%; background: var(--lime); color: var(--ink); display: grid; place-items: center; font-size: 13px; font-weight: 800; line-height: 1 }
+
+  .lp-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); border-top: 2px solid var(--lime) }
+  .lp-steps li { padding: 24px 24px 8px 0; display: grid; gap: 10px; align-content: start; position: relative }
+  .lp-steps li::before { content: ""; position: absolute; top: -8px; left: 0; width: 14px; height: 14px; border-radius: 50%; background: var(--lime) }
+  .lp-steps p { color: var(--muted) }
+  .step-n { color: var(--leaf); font-size: 13px }
+
+  .lp-faq-wrap { display: grid; grid-template-columns: 1fr 2fr; gap: clamp(24px, 4vw, 56px); align-items: start }
+  .lp-faq { display: grid; gap: 10px }
+  .lp-faq-item { background: var(--white); border-radius: var(--r-m); padding: 18px 22px }
+  .lp-faq-item summary { cursor: pointer; font-weight: 700; font-size: 18px; list-style: none; display: flex; justify-content: space-between; gap: 16px }
+  .lp-faq-item summary::-webkit-details-marker { display: none }
+  .lp-faq-item summary::after { content: "+"; font-weight: 800; color: var(--leaf) }
+  .lp-faq-item[open] summary::after { content: "−" }
+  .lp-faq-item p { margin-top: 10px; color: var(--muted) }
+
+  .lp-actions { display: flex; flex-wrap: wrap; gap: 16px 28px; align-items: center }
+  .bg-lime .lede { color: var(--ink) }
+  .lp-actions .textlink { color: var(--ink); border-bottom-color: var(--ink) }
+
+  @media (max-width: 860px) {
+    .lp-problems, .lp-split, .lp-faq-wrap { grid-template-columns: 1fr }
+    .lp-steps { grid-template-columns: 1fr; row-gap: 20px }
+  }
+</style>
